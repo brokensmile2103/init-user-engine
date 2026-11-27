@@ -3,7 +3,7 @@
  * Plugin Name: Init User Engine
  * Plugin URI: https://inithtml.com/plugin/init-user-engine/
  * Description: Lightweight, gamified user engine with EXP, wallet, check-in, VIP, inbox, and referral – powered by REST API and Vanilla JS.
- * Version: 1.7.9
+ * Version: 1.8.0
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-user-engine
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
 // Constant Definitions
 // =======================
 
-define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.7.9' );
+define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.0' );
 define( 'INIT_PLUGIN_SUITE_IUE_SLUG',           'init-user-engine' );
 define( 'INIT_PLUGIN_SUITE_IUE_OPTION',         'init_plugin_suite_user_engine_settings' );
 define( 'INIT_PLUGIN_SUITE_IUE_NAMESPACE',      'inituser/v1' );
@@ -49,6 +49,8 @@ require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'streak-restore.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'shortcode.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'rest-api.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'log.php';
+require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'daily-tasks.php';
+require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'toast.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'write-behind.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'inbox.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'bulk-jobs.php';
@@ -353,6 +355,16 @@ function init_plugin_suite_user_engine_enqueue_loggedin_assets() {
             'daily_task_title'         => __( 'Daily Tasks', 'init-user-engine' ),
             'daily_task_empty'         => __( 'No daily tasks found.', 'init-user-engine' ),
             'daily_task_load_error'    => __( 'Failed to load daily tasks.', 'init-user-engine' ),
+            /* translators: %1$d: tasks done, %2$d: total tasks. Keep the placeholders. */
+            'daily_task_summary'       => __( '%1$d/%2$d done today', 'init-user-engine' ),
+            'daily_task_reset'         => __( 'Tasks reset at midnight.', 'init-user-engine' ),
+            'daily_task_claim'         => __( 'Claim', 'init-user-engine' ),
+            'daily_task_claim_all'     => __( 'Claim all', 'init-user-engine' ),
+            'daily_task_claimed'       => __( 'Claimed', 'init-user-engine' ),
+            'daily_task_done'          => __( 'Done', 'init-user-engine' ),
+            'daily_task_auto'          => __( 'Auto', 'init-user-engine' ),
+            'daily_task_go'            => __( 'Go', 'init-user-engine' ),
+            'daily_task_claim_success' => __( 'Reward claimed!', 'init-user-engine' ),
             'inbox_title'              => __( 'Inbox', 'init-user-engine' ),
             'no_messages'              => __( 'No messages in your inbox.', 'init-user-engine' ),
             'no_messages_in_filter'    => __( 'No messages in this category.', 'init-user-engine' ),

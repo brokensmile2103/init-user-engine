@@ -128,6 +128,7 @@ function init_plugin_suite_user_engine_sanitize_settings( $input ) {
 	$output['require_login'] 			 = ! empty( $input['require_login'] ) ? 1 : 0;
 
 	$output['hide_admin_bar_subscriber'] = ! empty( $input['hide_admin_bar_subscriber'] ) ? 1 : 0;
+	$output['block_wp_admin_subscriber'] = ! empty( $input['block_wp_admin_subscriber'] ) ? 1 : 0;
 	$output['disable_gravatar'] 		 = ! empty( $input['disable_gravatar'] ) ? 1 : 0;
 	$output['disable_captcha'] 			 = ! empty( $input['disable_captcha'] ) ? 1 : 0;
 	$output['disable_registration'] 	 = ! empty( $input['disable_registration'] ) ? 1 : 0;
@@ -159,6 +160,22 @@ function init_plugin_suite_user_engine_sanitize_settings( $input ) {
 	$output['online_coin']          	 = absint( $input['online_coin'] ?? 100 );
 	$output['online_exp']           	 = absint( $input['online_exp'] ?? 50 );
 	$output['online_cash']          	 = absint( $input['online_cash'] ?? 0 );
+
+	// 1.8.0: Daily Tasks + Toast.
+	$output['daily_tasks_enabled']       = ! empty( $input['daily_tasks_enabled'] ) ? 1 : 0;
+	foreach ( array(
+		'task_comment' => array( 'target' => 3, 'coin' => 10, 'exp' => 20, 'cash' => 0 ),
+		'task_read'    => array( 'target' => 0, 'coin' => 10, 'exp' => 20, 'cash' => 0 ),
+		'daily_bonus'  => array( 'coin' => 0, 'exp' => 0, 'cash' => 0 ),
+	) as $iue_prefix => $iue_defaults ) {
+		foreach ( $iue_defaults as $iue_field => $iue_default ) {
+			$iue_value = absint( $input[ $iue_prefix . '_' . $iue_field ] ?? $iue_default );
+			$output[ $iue_prefix . '_' . $iue_field ] = 'target' === $iue_field ? min( 1000, $iue_value ) : $iue_value;
+		}
+	}
+	$iue_toast_pos             = (string) ( $input['toast_position'] ?? 'bottom-left' );
+	$output['toast_position']  = array_key_exists( $iue_toast_pos, init_plugin_suite_user_engine_toast_positions() ) ? $iue_toast_pos : 'bottom-left';
+	$output['toast_duration']  = max( 2, min( 30, absint( $input['toast_duration'] ?? 6 ) ) );
 
 	$output['custom_register_url']  	 = esc_url_raw( $input['custom_register_url'] ?? '' );
 	$output['custom_lostpass_url']  	 = esc_url_raw( $input['custom_lostpass_url'] ?? '' );
@@ -343,6 +360,21 @@ function init_plugin_suite_user_engine_render_settings_page() {
 							/>
 							<?php esc_html_e( 'Hide admin bar on frontend for users with Subscriber role.', 'init-user-engine' ); ?>
 						</label>
+					</td>
+				</tr>
+
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Block wp-admin (Subscriber)', 'init-user-engine' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox"
+								name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[block_wp_admin_subscriber]"
+								value="1"
+								<?php checked( $options['block_wp_admin_subscriber'] ?? 0, 1 ); ?>
+							/>
+							<?php esc_html_e( 'Send users with Subscriber role to the homepage when they open wp-admin.', 'init-user-engine' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( 'Applies to users who cannot edit posts. AJAX, REST API and admin-post.php requests keep working, so front-end features are not affected. Members edit their profile from the front-end dashboard instead.', 'init-user-engine' ); ?></p>
 					</td>
 				</tr>
 
@@ -901,6 +933,123 @@ function init_plugin_suite_user_engine_render_settings_page() {
 						<input type="number" min="0" name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[online_cash]"
 							value="<?php echo esc_attr( $options['online_cash'] ?? 0 ); ?>" />
 						<p class="description"><?php esc_html_e( 'Cash rewarded for being active online.', 'init-user-engine' ); ?></p>
+					</td>
+				</tr>
+
+				<tr>
+					<th colspan="2"><h2><?php esc_html_e( 'Daily Tasks', 'init-user-engine' ); ?></h2></th>
+				</tr>
+
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Enable Claimable Tasks', 'init-user-engine' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" id="iue-daily-tasks-enabled"
+								name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[daily_tasks_enabled]"
+								value="1"
+								<?php checked( $options['daily_tasks_enabled'] ?? 0, 1 ); ?>
+							/>
+							<?php esc_html_e( 'Add tasks with a progress bar and a reward members claim from the Daily Tasks window.', 'init-user-engine' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( 'Progress resets every day (site time zone). Check-in and Online Reward stay in the list as automatic tasks. Themes and plugins can add their own tasks with the init_plugin_suite_user_engine_daily_task_definitions filter.', 'init-user-engine' ); ?></p>
+					</td>
+				</tr>
+<?php
+$iue_dt_groups = array(
+	'task_comment' => array(
+		'label'    => __( 'Comment Task', 'init-user-engine' ),
+		'target'   => __( 'Comments needed per day. 0 = off.', 'init-user-engine' ),
+		'defaults' => array( 'target' => 3, 'coin' => 10, 'exp' => 20, 'cash' => 0 ),
+	),
+	'task_read'    => array(
+		'label'    => __( 'Read Task', 'init-user-engine' ),
+		'target'   => __( 'Different posts to open per day. 0 = off.', 'init-user-engine' ),
+		'defaults' => array( 'target' => 0, 'coin' => 10, 'exp' => 20, 'cash' => 0 ),
+	),
+	'daily_bonus'  => array(
+		'label'    => __( 'All-done Bonus', 'init-user-engine' ),
+		'target'   => '',
+		'defaults' => array( 'coin' => 0, 'exp' => 0, 'cash' => 0 ),
+	),
+);
+foreach ( $iue_dt_groups as $iue_dt_prefix => $iue_dt_group ) :
+	?>
+				<tr class="iue-daily-task-row">
+					<th scope="row"><?php echo esc_html( $iue_dt_group['label'] ); ?></th>
+					<td>
+						<div class="iue-inline-fields">
+							<?php if ( '' !== $iue_dt_group['target'] ) : ?>
+							<label>
+								<span><?php esc_html_e( 'Goal', 'init-user-engine' ); ?></span>
+								<input type="number" min="0" step="1" class="small-text"
+									name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION . '[' . $iue_dt_prefix . '_target]' ); ?>"
+									value="<?php echo esc_attr( $options[ $iue_dt_prefix . '_target' ] ?? $iue_dt_group['defaults']['target'] ); ?>" />
+							</label>
+							<?php endif; ?>
+							<?php
+							foreach ( array(
+								'coin' => init_plugin_suite_user_engine_get_coin_label(),
+								'exp'  => __( 'EXP', 'init-user-engine' ),
+								'cash' => init_plugin_suite_user_engine_get_cash_label(),
+							) as $iue_dt_type => $iue_dt_label ) :
+								?>
+							<label>
+								<span><?php echo esc_html( $iue_dt_label ); ?></span>
+								<input type="number" min="0" step="1" class="small-text"
+									name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION . '[' . $iue_dt_prefix . '_' . $iue_dt_type . ']' ); ?>"
+									value="<?php echo esc_attr( $options[ $iue_dt_prefix . '_' . $iue_dt_type ] ?? $iue_dt_group['defaults'][ $iue_dt_type ] ); ?>" />
+							</label>
+							<?php endforeach; ?>
+						</div>
+						<p class="description">
+							<?php
+							if ( 'daily_bonus' === $iue_dt_prefix ) {
+								esc_html_e( 'Paid once a member has checked in, claimed the online reward and claimed every other task today. All 0 = off.', 'init-user-engine' );
+							} else {
+								echo esc_html( $iue_dt_group['target'] );
+								if ( 'task_comment' === $iue_dt_prefix ) {
+									echo ' ' . esc_html__( 'Paid on top of the Comment Reward above.', 'init-user-engine' );
+								} else {
+									echo ' ' . esc_html__( 'Counts posts of the "post" type (filter: init_plugin_suite_user_engine_daily_task_read_post_types).', 'init-user-engine' );
+								}
+							}
+							?>
+						</p>
+					</td>
+				</tr>
+<?php endforeach; ?>
+
+				<tr>
+					<th colspan="2"><h2><?php esc_html_e( 'Toast Notifications', 'init-user-engine' ); ?></h2></th>
+				</tr>
+
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Position', 'init-user-engine' ); ?></th>
+					<td>
+						<select name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[toast_position]">
+							<?php
+							foreach ( init_plugin_suite_user_engine_toast_positions() as $iue_pos => $iue_pos_label ) {
+								printf(
+									'<option value="%1$s" %2$s>%3$s</option>',
+									esc_attr( $iue_pos ),
+									selected( $options['toast_position'] ?? 'bottom-left', $iue_pos, false ),
+									esc_html( $iue_pos_label )
+								);
+							}
+							?>
+						</select>
+						<p class="description"><?php esc_html_e( 'Where short messages (rewards, errors, copied links…) appear. Left and right are swapped on right-to-left languages. On phones they span the screen width.', 'init-user-engine' ); ?></p>
+					</td>
+				</tr>
+
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Duration', 'init-user-engine' ); ?></th>
+					<td>
+						<input type="number" min="2" max="30" step="1" class="small-text"
+							name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[toast_duration]"
+							value="<?php echo esc_attr( $options['toast_duration'] ?? 6 ); ?>" />
+						<?php esc_html_e( 'seconds', 'init-user-engine' ); ?>
+						<p class="description"><?php esc_html_e( 'How long a message stays. The timer pauses while the pointer is over it.', 'init-user-engine' ); ?></p>
 					</td>
 				</tr>
 

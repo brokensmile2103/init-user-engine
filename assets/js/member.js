@@ -900,15 +900,118 @@ function loadCheckinRestoreModal(offer, handlers) {
     });
 }
 
-// DAILY TASK
+// DAILY TASK (1.8.0: progress, claim, bonus)
+const IUE_TASK_ICONS = {
+    task: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
+    star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+    heart: '<path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
+    gift: '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7S10.5 3 8 3a2 2 0 0 0 0 4M12 7s1.5-4 4-4a2 2 0 0 1 0 4"/>',
+    fire: '<path d="M12 21c4 0 7-2.8 7-6.8 0-3.4-2.2-5.5-4-7.7-.5 2-1.6 3-2.8 3.4C12.6 7 11 4.3 8.5 3c.3 3-2.4 5.2-3.3 7.4A6.8 6.8 0 0 0 12 21z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6v2m0 8v2"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+    bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+    pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/>',
+    paw: '<circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-3 0-6 4.5-6 6.5 0 1.5 1.3 2 2.5 2 1.5 0 2.3-.8 3.5-.8s2 .8 3.5.8c1.2 0 2.5-.5 2.5-2 0-2-3-6.5-6-6.5z"/>',
+    dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="16" r="1"/><circle cx="12" cy="12" r="1"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>'
+};
+
+function iueTaskIcon(name) {
+    const path = IUE_TASK_ICONS[name] || IUE_TASK_ICONS.task;
+    return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+}
+
+function iueTaskRewards(rewards) {
+    const r = rewards || {};
+    const d = InitUserEngineData;
+    const parts = [];
+    if (r.coin > 0) parts.push(`<span class="iue-dt-chip iue-dt-chip-coin">+${iueFmt(r.coin)} ${iueEsc(d.label_coin || 'Coin')}</span>`);
+    if (r.exp > 0) parts.push(`<span class="iue-dt-chip iue-dt-chip-exp">+${iueFmt(r.exp)} EXP</span>`);
+    if (r.cash > 0) parts.push(`<span class="iue-dt-chip iue-dt-chip-cash">+${iueFmt(r.cash)} ${iueEsc(d.label_cash || 'Cash')}</span>`);
+    return parts.join('');
+}
+
+// The badge may count more than claimable rewards (themes add their own reminders),
+// so after a claim it goes down by the number of rewards claimed.
+function iueDecreaseDailyTaskBadge(claimed) {
+    document.querySelectorAll('.iue-menu-link[data-action="daily-task"]').forEach(link => {
+        let badge = link.querySelector('.iue-badge');
+        if (!badge) return;
+        const count = Math.max(0, (parseInt(badge.textContent, 10) || 0) - claimed);
+        if (count > 0) badge.textContent = String(count);
+        else badge.remove();
+    });
+}
+
+function renderDailyTasks(container, tasks) {
+    const t = InitUserEngineData.i18n || {};
+    const list = Array.isArray(tasks) ? tasks : [];
+
+    if (list.length === 0) return renderError(container, iueEsc(t.daily_task_empty || 'No daily tasks found.'));
+
+    const counted = list.filter(x => x.mode !== 'bonus');
+    const doneCount = counted.filter(x => x.status === 'done' || x.status === 'claimed').length;
+    const claimable = list.filter(x => x.status === 'claimable').length;
+    const pct = counted.length ? Math.round(doneCount / counted.length * 100) : 0;
+    const summary = String(t.daily_task_summary || '%1$d/%2$d done').replace('%1$d', doneCount).replace('%2$d', counted.length);
+
+    const head = `
+        <div class="iue-dt-head">
+            <div class="iue-dt-head-text">
+                <strong>${iueEsc(summary)}</strong>
+                <span>${iueEsc(t.daily_task_reset || '')}</span>
+            </div>
+            ${claimable > 1 ? `<button type="button" class="iue-dt-btn iue-dt-claim-all" data-task="all">${iueEsc(t.daily_task_claim_all || 'Claim all')}</button>` : ''}
+            <div class="iue-dt-head-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+        </div>`;
+
+    const items = list.map(task => {
+        const status = task.status || (task.completed ? 'done' : 'pending');
+        const target = Math.max(1, parseInt(task.target, 10) || 1);
+        const progress = Math.min(target, parseInt(task.progress, 10) || 0);
+        const showBar = target > 1;
+        const key = iueEsc(task.key || '');
+        let action = '';
+
+        if (status === 'claimable') {
+            action = `<button type="button" class="iue-dt-btn iue-dt-claim" data-task="${key}">${iueEsc(t.daily_task_claim || 'Claim')}</button>`;
+        } else if (status === 'claimed' || status === 'done') {
+            action = `<span class="iue-dt-state iue-dt-state-done">${iueTaskIcon('check')}<span>${iueEsc(status === 'claimed' ? (t.daily_task_claimed || 'Claimed') : (t.daily_task_done || 'Done'))}</span></span>`;
+        } else if (task.url) {
+            action = `<a class="iue-dt-btn iue-dt-btn-ghost" href="${iueEsc(task.url)}">${iueEsc(t.daily_task_go || 'Go')}</a>`;
+        } else if (task.mode === 'auto') {
+            action = `<span class="iue-dt-state">${iueEsc(t.daily_task_auto || 'Auto')}</span>`;
+        } else if (!showBar) {
+            action = `<span class="iue-dt-state">${progress}/${target}</span>`;
+        }
+
+        return `
+            <div class="iue-dt-item iue-dt-${iueEsc(status)}${task.mode === 'bonus' ? ' iue-dt-bonus' : ''}" data-task="${key}">
+                <span class="iue-dt-icon">${iueTaskIcon(task.icon)}</span>
+                <div class="iue-dt-main">
+                    <div class="iue-dt-title">${iueEsc(task.title || 'Untitled task')}${task.vip_only ? ' <span class="iue-dt-vip">VIP</span>' : ''}</div>
+                    ${task.description ? `<div class="iue-dt-desc">${iueEsc(task.description)}</div>` : ''}
+                    ${showBar ? `<div class="iue-dt-progress"><div class="iue-dt-bar"><span style="width:${Math.round(progress / target * 100)}%"></span></div><em>${progress}/${target}</em></div>` : ''}
+                    <div class="iue-dt-rewards">${iueTaskRewards(task.rewards || (task.reward ? { [task.reward.type === 'cash' ? 'cash' : 'coin']: task.reward.amount } : {}))}</div>
+                </div>
+                <div class="iue-dt-action">${action}</div>
+            </div>`;
+    }).join('');
+
+    container.innerHTML = `<div class="iue-dt">${head}<div class="iue-dt-list">${items}</div></div>`;
+}
+
 function loadDailyTasks() {
     const endpoint = `${InitUserEngineData.rest_url}/daily-tasks`;
-    const headers = {
-        'Content-Type': 'application/json',
-        'X-WP-Nonce': InitUserEngineData.nonce
-    };
+    const t = InitUserEngineData.i18n || {};
 
-    showUserEngineModal(InitUserEngineData.i18n.daily_task_title, `
+    showUserEngineModal(t.daily_task_title, `
         <div class="iue-loading">
             <svg width="30" height="30" viewBox="0 0 25 25" fill="none">
                 <path d="M4.5 12.5a8 8 0 1 0 8-8" stroke="currentColor" stroke-width="1"/>
@@ -918,54 +1021,73 @@ function loadDailyTasks() {
     fetch(endpoint, {
         method: 'GET',
         credentials: 'include',
-        headers
+        headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': InitUserEngineData.nonce }
     })
     .then(res => res.json())
     .then(res => {
         const container = document.querySelector('#iue-modal .iue-modal-body');
         if (!container) return;
-
-        if (!Array.isArray(res)) return renderError(container, 'Invalid response format.');
-        if (res.length === 0) return renderError(container, 'No daily tasks found.');
-
-        const listEl = document.createElement('div');
-        listEl.className = 'iue-transaction-list'; // dùng chung class
-        listEl.innerHTML = res.map(renderDailyTaskItem).join('');
-
-        container.innerHTML = '';
-        container.appendChild(listEl);
+        if (!Array.isArray(res)) return renderError(container, iueEsc(t.daily_task_load_error || 'Failed to load daily tasks.'));
+        renderDailyTasks(container, res);
+        bindDailyTaskClaims(container);
     })
     .catch(err => {
         console.error('[Init User Engine] Failed to load daily tasks:', err);
         const container = document.querySelector('#iue-modal .iue-modal-body');
-        if (container) renderError(container, 'Failed to load daily tasks.');
+        if (container) renderError(container, iueEsc(t.daily_task_load_error || 'Failed to load daily tasks.'));
     });
 }
 
-function renderDailyTaskItem(task) {
-    const {
-        title = 'Unknown task',
-        completed = false,
-        reward = { type: 'coin', amount: 0 }
-    } = task;
+function bindDailyTaskClaims(container) {
+    if (container.__iueDtBound) return;
+    container.__iueDtBound = true;
 
-    const label = reward.type === 'cash'
-        ? InitUserEngineData.label_cash || 'Cash'
-        : InitUserEngineData.label_coin || 'Coin';
+    container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.iue-dt-claim, .iue-dt-claim-all');
+        if (!btn || btn.disabled || !container.querySelector('.iue-dt')) return;
+        e.preventDefault();
+        claimDailyTask(container, btn.getAttribute('data-task'), btn);
+    });
+}
 
-    const amountStr = iueFmt(reward.amount || 0);
-    const statusEl = completed
-        ? `<span class="iue-amount-positive">+${amountStr} ${label}</span>`
-        : `<span class="iue-amount-negative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><g stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="m9 9 6 6m0-6-6 6" stroke-linecap="round"/></g></svg></span>`;
+function claimDailyTask(container, key, btn) {
+    const t = InitUserEngineData.i18n || {};
+    container.querySelectorAll('.iue-dt-claim, .iue-dt-claim-all').forEach(b => { b.disabled = true; });
+    btn.classList.add('is-loading');
 
-    return `
-        <div class="iue-transaction-item">
-            <div class="iue-trans-row">
-                <span class="iue-trans-message">${title}</span>
-                ${statusEl}
-            </div>
-        </div>
-    `;
+    fetch(`${InitUserEngineData.rest_url}/daily-tasks/claim`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': InitUserEngineData.nonce },
+        body: JSON.stringify({ key })
+    })
+    .then(res => res.json().then(data => ({ ok: res.ok, data })))
+    .then(({ ok, data }) => {
+        if (!ok || !data || data.status !== 'claimed') {
+            InitUserEngineToast.show(iueEsc((data && data.message) || t.error || 'Error!'), 'error');
+            container.querySelectorAll('.iue-dt-claim, .iue-dt-claim-all').forEach(b => { b.disabled = false; });
+            btn.classList.remove('is-loading');
+            return;
+        }
+
+        IUEBalance.set({ coin: data.coin, cash: data.cash });
+        if (typeof data.level !== 'undefined') updateUserLevelBadge(data.level);
+        if (Array.isArray(data.tasks)) renderDailyTasks(container, data.tasks);
+        iueDecreaseDailyTaskBadge(Array.isArray(data.claimed) ? data.claimed.length : 0);
+
+        const gained = iueTaskRewards(data.rewards).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        InitUserEngineToast.show(iueEsc(gained || t.reward_claimed || ''), 'success', { title: t.daily_task_claim_success || t.reward_claimed });
+
+        document.dispatchEvent(new CustomEvent('iue:daily-task:claimed', { detail: data }));
+        if (parseInt(data.level_up_count || 0, 10) > 0) {
+            document.dispatchEvent(new CustomEvent('iue:level:up', { detail: data }));
+        }
+    })
+    .catch(() => {
+        InitUserEngineToast.show(iueEsc(t.error || 'Error!'), 'error');
+        container.querySelectorAll('.iue-dt-claim, .iue-dt-claim-all').forEach(b => { b.disabled = false; });
+        btn.classList.remove('is-loading');
+    });
 }
 
 // INBOX
@@ -1889,59 +2011,7 @@ function loadReferral() {
     });
 } 
 
-// TOAST
-window.InitUserEngineToast = (function () {
-    function showToast(message = '', type = 'info', duration = 7000) {
-        const containerId = 'iue-toast-container';
-        let container = document.getElementById(containerId);
-
-        if (!container) {
-            container = document.createElement('div');
-            container.id = containerId;
-            container.className = 'iue-toast-container';
-            document.body.appendChild(container);
-        }
-
-        const toast = document.createElement('div');
-        toast.className = `iue-toast iue-toast-${type}`;
-        toast.innerHTML = `
-            <div class="iue-toast-icon">${getIcon(type)}</div>
-            <div class="iue-toast-message">${message}</div>
-            <button class="iue-toast-close" aria-label="Close">&times;</button>
-        `;
-
-        container.appendChild(toast);
-
-        requestAnimationFrame(() => {
-            toast.classList.add('iue-toast-show');
-        });
-
-        toast.querySelector('.iue-toast-close').addEventListener('click', () => {
-            removeToast(toast);
-        });
-
-        setTimeout(() => removeToast(toast), duration);
-    }
-
-    function removeToast(toast) {
-        toast.classList.remove('iue-toast-show');
-        toast.addEventListener('transitionend', () => toast.remove());
-    }
-
-    function getIcon(type) {
-        switch (type) {
-            case 'success': return `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 16.17L4.83 12 3.41 13.41 9 19l12-12-1.41-1.41z"/></svg>`;
-            case 'error':   return `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15h-1v-1h2v1h-1zm0-4h-1V7h2v6h-1z"/></svg>`;
-            case 'warning': return `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>`;
-            case 'info':
-            default:        return `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M11 9h2V7h-2v2zm0 8h2v-6h-2v6zm1-16C6.48 1 2 5.48 2 11s4.48 10 10 10 10-4.48 10-10S17.52 1 12 1z"/></svg>`;
-        }
-    }
-
-    return {
-        show: showToast
-    };
-})();
+// TOAST → assets/js/toast.js (1.8.0, loaded for guests too)
 
 // TRANSACTION
 function loadTransactionHistory(page = 1) {

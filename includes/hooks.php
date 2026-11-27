@@ -483,6 +483,90 @@ add_filter( 'show_admin_bar', function ( $show ) {
 	return $show;
 });
 
+/**
+ * Block wp-admin for members without the edit_posts capability (Subscriber).
+ *
+ * admin-ajax.php, admin-post.php, async-upload.php, cron and REST requests are
+ * left alone so front-end features keep working.
+ *
+ * @since 1.8.0
+ *
+ * @return void
+ */
+function init_plugin_suite_user_engine_block_wp_admin() {
+	if ( ! is_admin() || ! is_user_logged_in() ) {
+		return;
+	}
+
+	if ( wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return;
+	}
+
+	global $pagenow;
+	if ( in_array( (string) $pagenow, array( 'admin-ajax.php', 'admin-post.php', 'async-upload.php' ), true ) ) {
+		return;
+	}
+
+	$options = get_option( INIT_PLUGIN_SUITE_IUE_OPTION, array() );
+	$block   = ! empty( $options['block_wp_admin_subscriber'] ) && ! current_user_can( 'edit_posts' );
+
+	/**
+	 * Filters whether the current user is sent away from wp-admin.
+	 *
+	 * @since 1.8.0
+	 *
+	 * @param bool    $block Whether to block. True when the option is on and the user cannot edit_posts.
+	 * @param WP_User $user  Current user.
+	 */
+	if ( ! apply_filters( 'init_plugin_suite_user_engine_block_wp_admin', $block, wp_get_current_user() ) ) {
+		return;
+	}
+
+	/**
+	 * Filters where a blocked member is sent.
+	 *
+	 * @since 1.8.0
+	 *
+	 * @param string  $url  Redirect URL. Default home page.
+	 * @param WP_User $user Current user.
+	 */
+	$url = (string) apply_filters( 'init_plugin_suite_user_engine_block_wp_admin_redirect', home_url( '/' ), wp_get_current_user() );
+
+	wp_safe_redirect( $url ? $url : home_url( '/' ) );
+	exit;
+}
+add_action( 'admin_init', 'init_plugin_suite_user_engine_block_wp_admin', 1 );
+
+/**
+ * Send blocked members to the home page after logging in through wp-login.php,
+ * instead of letting WordPress send them to wp-admin and bouncing them.
+ *
+ * @since 1.8.0
+ *
+ * @param string           $redirect_to           Redirect destination.
+ * @param string           $requested_redirect_to Requested destination.
+ * @param WP_User|WP_Error $user                  Logged-in user or error.
+ * @return string
+ */
+function init_plugin_suite_user_engine_block_wp_admin_login_redirect( $redirect_to, $requested_redirect_to, $user ) {
+	if ( ! ( $user instanceof WP_User ) || $user->has_cap( 'edit_posts' ) ) {
+		return $redirect_to;
+	}
+
+	$options = get_option( INIT_PLUGIN_SUITE_IUE_OPTION, array() );
+	if ( empty( $options['block_wp_admin_subscriber'] ) ) {
+		return $redirect_to;
+	}
+
+	$admin = admin_url();
+	if ( '' === (string) $redirect_to || 0 === strpos( (string) $redirect_to, $admin ) ) {
+		return home_url( '/' );
+	}
+
+	return $redirect_to;
+}
+add_filter( 'login_redirect', 'init_plugin_suite_user_engine_block_wp_admin_login_redirect', 20, 3 );
+
 // Award EXP + coin when user submits a multi-criteria review
 add_action( 'init_plugin_suite_review_system_after_criteria_review', function ( $post_id, $user_id, $avg_score, $content, $scores ) {
 	if ( ! $user_id ) return;

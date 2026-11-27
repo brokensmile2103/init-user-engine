@@ -211,3 +211,16 @@ jQuery(function ($) {
 		});
 	});
 })();
+
+// 1.8.0: dim the Daily Tasks rows while claimable tasks are off.
+(function () {
+	const toggle = document.getElementById('iue-daily-tasks-enabled');
+	if (!toggle) return;
+	const sync = () => {
+		document.querySelectorAll('.iue-daily-task-row').forEach((row) => {
+			row.classList.toggle('iue-is-off', !toggle.checked);
+		});
+	};
+	toggle.addEventListener('change', sync);
+	sync();
+})();

@@ -4,7 +4,7 @@
 
 **Pure JavaScript. Real-time REST API. Built for frontend-first WordPress.**
 
-[![Version](https://img.shields.io/badge/stable-v1.8.0-blue.svg)](https://wordpress.org/plugins/init-user-engine/)
+[![Version](https://img.shields.io/badge/stable-v1.8.1-blue.svg)](https://wordpress.org/plugins/init-user-engine/)
 [![License](https://img.shields.io/badge/license-GPLv2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 ![Made with ❤️ in HCMC](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F%20in%20HCMC-blue)
 
@@ -22,7 +22,7 @@ You get full control over user interactions: check-in, VIP purchase, Coin/EXP re
 - Failed logins reopen the login modal on the current page with an inline error message, instead of redirecting to `wp-login.php`
 - "Forgot password?" form inside the login modal using the native WordPress reset flow (optional, on by default; a custom Lost Password URL always wins)
 - Optional protection of the native WordPress login/register/lost-password forms using the same Turnstile setup
-- Optional "Require Login to Access Site" mode that gates the entire frontend behind the login modal
+- Optional "Require Login to Access Site" mode with a customizable Login Lock Page (several designs, automatic logo/title/tagline, admin preview)
 - Option to temporarily disable new registrations, plus custom Register / Lost Password URLs
 - Block members from **Users** (row link or bulk action): they are signed out everywhere and cannot log in until unblocked
 - EXP & level system with streaks, milestones, and bonuses
@@ -43,7 +43,7 @@ You get full control over user interactions: check-in, VIP purchase, Coin/EXP re
 - Custom avatar upload & preview, with configurable upload policy (everyone / VIP only / disabled), max file size and three avatar sizes (HiDPI `srcset`); optional Gravatar disable
 - Admin panel to send targeted notifications, plus a per-user overview metabox on the profile screen
 - Automatic cleanup of a user's EXP log and Inbox when the account is permanently deleted (Coin/Cash transaction history is intentionally kept for reconciliation)
-- Theme override support: copy any template to `your-theme/init-user-engine/`
+- Theme override support: copy any template (including the Login Lock Page) to `your-theme/init-user-engine/`
 - REST API for all user actions – no reloads, no delays
 - Fully i18n-ready with JS-based validation & messages (Vietnamese translation included)
 - Lightweight, modern UI – no jQuery, no dependencies
@@ -131,6 +131,8 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `init_plugin_suite_user_engine_body_vip_classes` – Add, remove, or modify VIP-related CSS classes applied to the `<body>` element  
 - `init_plugin_suite_user_engine_theme_colors` – Modify theme color system (primary and active colors)  
 - `init_plugin_suite_user_engine_require_login_bypass` – Exclude a specific request from the "Require Login to Access Site" gate  
+- `init_plugin_suite_user_engine_login_lock_styles` – Add or remove Login Lock Page designs  
+- `init_plugin_suite_user_engine_login_lock_data` – Modify the content passed to the Login Lock Page templates  
 - `init_plugin_suite_user_engine_admin_user_extra_stats` – Add extra stat items to the per-user overview metabox in wp-admin  
 - `init_plugin_suite_user_engine_lostpassword_modal_enabled` – Enable or disable the lost password form inside the login modal  
 - `init_plugin_suite_user_engine_user_lock_ttl` – Change how long a per-user lock may live (default 30 seconds)  
@@ -169,6 +171,7 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `init_plugin_suite_user_engine_display_name_unlocked` – After an admin lets a member change their display name again
 - `init_plugin_suite_user_engine_password_changed` – After a member changed their password in the profile modal
 - `init_plugin_suite_user_engine_user_blocked` / `_user_unblocked` – After a member is blocked / unblocked (user ID, admin ID)
+- `init_plugin_suite_user_engine_before_login_lock` / `_login_lock_before_form` / `_login_lock_after_form` – Around the Login Lock Page and its forms
 - `init_plugin_suite_user_engine_security_event` – A dangerous request was refused (endpoint, action, status, context IDs). The plugin logs nothing; a theme or security plugin can
 
 ### JavaScript events
@@ -197,6 +200,7 @@ JS API: `window.InitUserEngineBalance` – `set()`, `get()`, `refresh()`
 4. Done — the dashboard and all modals load automatically  
 5. Optional: enable streak recovery in **Init User Engine → Settings → Streak Recovery**  
 6. Optional: set a display name change limit in **Init User Engine → Settings → Display Name**
+7. Optional: make the site members-only in **Init User Engine → Login Lock Page**
 
 ## License
 

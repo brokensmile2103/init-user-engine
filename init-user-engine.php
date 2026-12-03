@@ -3,7 +3,7 @@
  * Plugin Name: Init User Engine
  * Plugin URI: https://inithtml.com/plugin/init-user-engine/
  * Description: Lightweight, gamified user engine with EXP, wallet, check-in, VIP, inbox, and referral – powered by REST API and Vanilla JS.
- * Version: 1.8.0
+ * Version: 1.8.1
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-user-engine
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
 // Constant Definitions
 // =======================
 
-define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.0' );
+define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.1' );
 define( 'INIT_PLUGIN_SUITE_IUE_SLUG',           'init-user-engine' );
 define( 'INIT_PLUGIN_SUITE_IUE_OPTION',         'init_plugin_suite_user_engine_settings' );
 define( 'INIT_PLUGIN_SUITE_IUE_NAMESPACE',      'inituser/v1' );
@@ -55,6 +55,7 @@ require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'write-behind.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'inbox.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'bulk-jobs.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'hooks.php';
+require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'login-lock.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'vip.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'referral.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'redeem-codes-handler.php';
@@ -80,7 +81,8 @@ if ( is_admin() ) {
 add_action( 'wp_enqueue_scripts', 'init_plugin_suite_user_engine_enqueue_guest_assets' );
 
 function init_plugin_suite_user_engine_enqueue_guest_assets() {
-    if ( is_user_logged_in() ) {
+    // 1.8.1: admin preview of the Login Lock Page loads the guest assets too.
+    if ( is_user_logged_in() && ! init_plugin_suite_user_engine_is_login_lock_preview() ) {
         return;
     }
 
@@ -174,7 +176,13 @@ function init_plugin_suite_user_engine_enqueue_guest_assets() {
 // Login modal
 add_action( 'wp_footer', 'init_plugin_suite_user_engine_render_login_modal' );
 function init_plugin_suite_user_engine_render_login_modal() {
-    if ( is_user_logged_in() ) return;
+    // 1.8.1: Login Lock Page designs print the forms inside the page (same element IDs).
+    if ( init_plugin_suite_user_engine_login_lock_is_inline() ) {
+        return;
+    }
+    if ( is_user_logged_in() && ! init_plugin_suite_user_engine_is_login_lock_preview() ) {
+        return;
+    }
 
     ?>
     <div id="init-user-engine-login-modal">
@@ -197,7 +205,9 @@ function init_plugin_suite_user_engine_render_login_modal() {
 // Logged-in
 add_action( 'wp_enqueue_scripts', 'init_plugin_suite_user_engine_enqueue_loggedin_assets' );
 function init_plugin_suite_user_engine_enqueue_loggedin_assets() {
-    if ( ! is_user_logged_in() ) return;
+    if ( ! is_user_logged_in() || init_plugin_suite_user_engine_is_login_lock_preview() ) {
+        return;
+    }
 
     $settings = get_option( INIT_PLUGIN_SUITE_IUE_OPTION, [] );
 

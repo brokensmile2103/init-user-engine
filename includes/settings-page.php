@@ -22,6 +22,16 @@ add_action( 'admin_menu', function () {
 		'init_plugin_suite_user_engine_render_settings_page'
 	);
 
+	// 1.8.1: Trang khóa đăng nhập (Require Login + mẫu thiết kế) — includes/login-lock.php.
+	add_submenu_page(
+		INIT_PLUGIN_SUITE_IUE_SLUG,
+		__( 'Login Lock Page', 'init-user-engine' ),
+		__( 'Login Lock Page', 'init-user-engine' ),
+		'manage_options',
+		'init-user-engine-login-lock',
+		'init_plugin_suite_user_engine_render_login_lock_settings_page'
+	);
+
 	add_submenu_page(
 		INIT_PLUGIN_SUITE_IUE_SLUG,
 		__( 'Send Notification', 'init-user-engine' ),
@@ -89,6 +99,12 @@ add_action( 'admin_init', function () {
 
 // Sanitize input
 function init_plugin_suite_user_engine_sanitize_settings( $input ) {
+	// 1.8.1: trang "Login Lock Page" dùng chung option này nhưng chỉ gửi các trường của nó
+	// → giữ nguyên mọi cài đặt khác (xem includes/login-lock.php).
+	if ( init_plugin_suite_user_engine_is_login_lock_screen_input( $input ) ) {
+		return init_plugin_suite_user_engine_sanitize_login_lock_screen( $input );
+	}
+
 	$output = [];
 
 	$output['theme_color'] 				 = sanitize_hex_color( $input['theme_color'] ?? '#0073aa' );
@@ -125,7 +141,6 @@ function init_plugin_suite_user_engine_sanitize_settings( $input ) {
 		$output[ $iue_key ] = init_plugin_suite_user_engine_clamp_profile_limit( $input[ $iue_key ] ?? '', $iue_bound['default'], $iue_bound['cap'] );
 	}
 
-	$output['require_login'] 			 = ! empty( $input['require_login'] ) ? 1 : 0;
 
 	$output['hide_admin_bar_subscriber'] = ! empty( $input['hide_admin_bar_subscriber'] ) ? 1 : 0;
 	$output['block_wp_admin_subscriber'] = ! empty( $input['block_wp_admin_subscriber'] ) ? 1 : 0;
@@ -232,6 +247,9 @@ function init_plugin_suite_user_engine_sanitize_settings( $input ) {
 	// 1.7.2: Buffer writes in object cache (xem includes/write-behind.php).
 	$output['buffer_log_writes'] = ! empty( $input['buffer_log_writes'] ) ? 1 : 0;
 
+	// 1.8.1: Require Login + Trang khóa đăng nhập nằm ở trang riêng → giữ nguyên giá trị đã lưu.
+	$output = array_merge( $output, init_plugin_suite_user_engine_login_lock_values_for_main_screen( $input ) );
+
 	return $output;
 }
 
@@ -315,34 +333,6 @@ function init_plugin_suite_user_engine_render_settings_page() {
 								</small>
 								<small style="color:#7a0000; display:block; margin-top:2px;">
 									<?php esc_html_e( 'Recommendation: enable only one direction, or ensure the product of both rates is strictly less than 1.', 'init-user-engine' ); ?>
-								</small>
-							</span>
-						</p>
-					</td>
-				</tr>
-
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Require Login to Access Site', 'init-user-engine' ); ?></th>
-					<td>
-						<label>
-							<input type="checkbox"
-								name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[require_login]"
-								value="1"
-								<?php checked( $options['require_login'] ?? 0, 1 ); ?>
-							/>
-							<?php esc_html_e( 'Require users to log in before viewing any page on the site.', 'init-user-engine' ); ?>
-						</label>
-						<p class="description" role="alert" style="margin-top:8px;">
-							<span style="display:inline-block; padding:8px 10px; border-radius:6px; background:#f0f6fc; border:1px solid #c5d9ed;">
-								<strong style="color:#0a4b78; font-weight:700;">
-									<?php esc_html_e( 'Note — the entire site becomes private.', 'init-user-engine' ); ?>
-								</strong>
-								<br>
-								<small style="color:#0a4b78; display:block; margin-top:2px;">
-									<?php esc_html_e( 'When enabled, this site is accessible to logged-in users only. Visitors who are not logged in will see a blank, theme-colored page with the login form instead of any page content, until they sign in.', 'init-user-engine' ); ?>
-								</small>
-								<small style="color:#0a4b78; display:block; margin-top:2px;">
-									<?php esc_html_e( 'REST API, AJAX, cron, and feed requests are not affected and continue to work normally.', 'init-user-engine' ); ?>
 								</small>
 							</span>
 						</p>

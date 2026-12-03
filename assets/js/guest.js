@@ -39,26 +39,34 @@ window.iueRenderTurnstile = function (elId, widgetVarName) {
 
 document.addEventListener('DOMContentLoaded', function () {
 	const avatar  = document.getElementById('init-user-engine-avatar');
-	const modal   = document.getElementById('init-user-engine-login-modal');
+	// 1.8.1: các mẫu Trang khóa đăng nhập (card, split, glass, minimal...) in form ngay
+	// trong trang (#iue-lock-form) thay vì modal. Mọi logic bên dưới dùng chung cho cả 2.
+	const inlineRoot = document.getElementById('iue-lock-form');
+	const modal   = document.getElementById('init-user-engine-login-modal') || inlineRoot;
 	const closeBtn= document.getElementById('init-user-engine-modal-close');
+	const isInline = !!inlineRoot && modal === inlineRoot;
 
-	// Modal và nút đóng luôn được render qua wp_footer nên bắt buộc phải có.
+	// Modal và nút đóng luôn được render qua wp_footer nên bắt buộc phải có (trừ khi form nằm trong trang).
 	// Avatar là tùy chọn: một số trang (vd. trang yêu cầu đăng nhập) không có avatar để bấm.
-	if (!modal || !closeBtn) return;
+	if (!modal || (!closeBtn && !isInline)) return;
 
 	// SVG (giữ nguyên nếu cần dùng chỗ khác)
 	const svgEye = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle fill="none" stroke="currentColor" cx="10" cy="10" r="3.45"></circle><path fill="none" stroke="currentColor" d="m19.5,10c-2.4,3.66-5.26,7-9.5,7h0,0,0c-4.24,0-7.1-3.34-9.49-7C2.89,6.34,5.75,3,9.99,3h0,0,0c4.25,0,7.11,3.34,9.5,7Z"></path></svg>`;
 	const svgEyeOff = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" d="m7.56,7.56c.62-.62,1.49-1.01,2.44-1.01,1.91,0,3.45,1.54,3.45,3.45,0,.95-.39,1.82-1.01,2.44"></path><path fill="none" stroke="currentColor" d="m19.5,10c-2.4,3.66-5.26,7-9.5,7h0,0,0c-4.24,0-7.1-3.34-9.49-7C2.89,6.34,5.75,3,9.99,3h0,0,0c4.25,0,7.11,3.34,9.5,7Z"></path><line fill="none" stroke="currentColor" x1="2.5" y1="2.5" x2="17.5" y2="17.5"></line></svg>`;
 
-	function openLoginModal() {
-		modal.classList.add('open');
-		document.body.classList.add('init-user-engine-modal-open');
+	// options.focus = false: không focus ô tài khoản (dùng cho form trong trang trên điện thoại).
+	function openLoginModal(options) {
+		const opts = (options && typeof options === 'object' && !(options instanceof Event)) ? options : {};
+		if (!isInline) {
+			modal.classList.add('open');
+			document.body.classList.add('init-user-engine-modal-open');
+		}
 		const user = document.getElementById('user_login');
 		const pass = document.getElementById('user_pass');
 		const i18n = window.InitUserEngineData?.i18n || {};
 		if (user) {
 			user.placeholder = i18n.placeholder_username || 'Username or Email Address';
-			user.focus();
+			if (opts.focus !== false) user.focus({ preventScroll: isInline });
 		}
 		if (pass) {
 			pass.placeholder = i18n.placeholder_password || 'Password';
@@ -82,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	if (avatar) {
 		avatar.addEventListener('click', function (e) { e.preventDefault(); openLoginModal(); });
 	}
-	if (!isRequireLoginGate) {
+	if (closeBtn && !isRequireLoginGate) {
 		closeBtn.addEventListener('click', closeModal);
 	}
 
@@ -164,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		register:     viewI18n.title_register     || 'Register',
 		lostpassword: viewI18n.title_lostpassword || 'Lost Password',
 	};
-	const viewHeaderTitle = modal.querySelector('.iue-header h3');
+	const viewHeaderTitle = modal.querySelector('.iue-header h3, [data-iue-view-title]');
 	const registerLink    = document.getElementById('iue-register-link');
 	const lostPassLink    = document.getElementById('iue-lostpass-link');
 	const textBackToLogin = viewI18n.back_to_login || 'Back to login';

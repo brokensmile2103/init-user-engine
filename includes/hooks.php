@@ -637,42 +637,16 @@ function init_plugin_suite_user_engine_maybe_require_login() {
 }
 
 /**
- * In ra trang trống của cổng đăng nhập và mở modal đăng nhập có sẵn.
- * CSS/JS được tách sang 2 file riêng (assets/css/require-login.css và
- * assets/js/require-login.js) thay vì in inline để tuân thủ WPCS.
+ * In ra Trang khóa đăng nhập (1.8.1: chọn được nhiều mẫu thiết kế, xem
+ * includes/login-lock.php và templates/login-lock/). Mẫu "Classic" giữ nguyên
+ * giao diện cũ: trang trống màu chủ đề + modal đăng nhập có sẵn.
  */
 function init_plugin_suite_user_engine_render_require_login_gate() {
-	add_action( 'wp_enqueue_scripts', 'init_plugin_suite_user_engine_enqueue_require_login_assets', 20 );
-
-	nocache_headers();
-
-	$login_url = wp_login_url( home_url( add_query_arg( [] ) ) );
-	?><!DOCTYPE html>
-	<html <?php language_attributes(); ?>>
-	<head>
-		<meta charset="<?php bloginfo( 'charset' ); ?>">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title><?php echo esc_html( get_bloginfo( 'name' ) ); ?></title>
-		<?php wp_head(); ?>
-	</head>
-	<body <?php body_class( 'iue-require-login' ); ?>>
-		<div class="iue-require-login-gate">
-			<span class="iue-require-login-spinner" aria-hidden="true"></span>
-			<p><?php esc_html_e( 'This site is available to logged-in members only.', 'init-user-engine' ); ?></p>
-			<noscript>
-				<p>
-					<a href="<?php echo esc_url( $login_url ); ?>"><?php esc_html_e( 'Click here to log in', 'init-user-engine' ); ?></a>
-				</p>
-			</noscript>
-		</div>
-		<?php wp_footer(); ?>
-	</body>
-	</html>
-	<?php
+	init_plugin_suite_user_engine_render_login_lock_page();
 }
 
 /**
- * Enqueue CSS/JS riêng cho trang cổng đăng nhập. Phụ thuộc vào script/style
+ * Enqueue CSS/JS riêng cho mẫu "Classic" của trang cổng đăng nhập. Phụ thuộc vào script/style
  * "guest" hiện có (đã tự động được enqueue vì is_user_logged_in() === false)
  * để dùng chung biến CSS màu chủ đề và hàm window.openLoginModal.
  */

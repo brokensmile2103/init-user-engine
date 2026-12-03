@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ What you get:
 - Custom avatar support with upload & preview modal
 - Send custom notifications to selected users or all members from wp-admin
 - Optional "Require Login to Access Site" mode that gates the entire frontend behind the built-in login modal
+- Login Lock Page with 5 designs (Classic Window, Centered Card, Split Screen, Glass, Minimal) that show your logo, title, tagline and a notice automatically – and can be overridden by your theme
 - Optional one-step "Login After Register" so new users land on the site already signed in
 
 This plugin is the core user system behind the [Init Plugin Suite](https://en.inithtml.com/init-plugin-suite-minimalist-powerful-and-free-wordpress-plugins/) – optimized for frontend-first interaction, extensibility, and real-time gamification.
@@ -58,6 +59,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 - "Forgot password?" form right inside the login modal, using the native WordPress reset flow (can be turned off; a custom Lost Password URL always takes priority)  
 - Custom redirect URLs for "Register" and "Lost password" links  
 - Optional "Require Login to Access Site" mode that gates the entire frontend behind the built-in login modal  
+- **Login Lock Page** designs for that mode: Classic Window, Centered Card, Split Screen, Glass and Minimal. Logo, title, tagline and notice are filled in automatically (Site Logo / Site Icon, site title, tagline) unless you type your own; optional background image, light / dark / auto color scheme, admin preview of every design, and theme override files (`your-theme/init-user-engine/login-lock.php`, `login-lock/{design}.php`, `login-lock/form.php`)  
 - Block members from **Users** (row link or bulk action) or from their profile: a blocked member is signed out of every device and cannot log in until an administrator unblocks them  
 - Ability to temporarily disable new registrations without affecting other plugins or WordPress core
 
@@ -108,7 +110,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 
 == Screenshots ==
 
-1. General settings: theme color, Coin/Cash labels, exchange rates, require login, admin bar, captcha, registration and lost password options.
+1. General settings: theme color, Coin/Cash labels, exchange rates, admin bar, captcha, registration and lost password options.
 2. Display Name settings: how many days members wait between two display name changes.
 3. Profile Field Limits: maximum characters of the Edit Profile fields.
 4. Avatar settings: upload policy, original GIF for VIPs, avatar sizes, max upload size and Gravatar control.
@@ -129,6 +131,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 19. Inbox modal showing system messages, rewards, and user notifications.
 20. Transaction history modal showing all reward activities (check-in, referral, online time...).
 21. Referral modal with shareable code/link, social sharing buttons, and referral history.
+22. Login Lock Page settings: Require Login to Access Site, design picker with preview, color scheme, logo, title, tagline, notice and background image.
 
 == Installation ==
 
@@ -181,6 +184,8 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 - `init_plugin_suite_user_engine_avatar_mimes` – File types accepted for avatar uploads (default jpg, png, gif, webp; SVG is never accepted)
 - `init_plugin_suite_user_engine_avatar_upload_rate_limit` – Avatar uploads allowed per hour (default 10, `0` = no limit)
 - `init_plugin_suite_user_engine_avatar_sizes` – Avatar sizes in pixels cut from each new upload (default from the settings: 50, 80, 150; each from 16 to 512)
+- `init_plugin_suite_user_engine_login_lock_styles` – Add or remove Login Lock Page designs (`label`, `description`, `inline`); ship the template `your-theme/init-user-engine/login-lock/{key}.php`
+- `init_plugin_suite_user_engine_login_lock_data` – Modify the logo, title, tagline, notice, footer and background passed to the Login Lock Page templates
 
 === Actions ===
 
@@ -204,6 +209,8 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 - `init_plugin_suite_user_engine_after_update_profile` – After a member saved the Edit Profile modal (user ID, submitted data without passwords)
 - `init_plugin_suite_user_engine_password_changed` – After a member changed their password from the Edit Profile modal (user ID)
 - `init_plugin_suite_user_engine_user_blocked` / `init_plugin_suite_user_engine_user_unblocked` – After a member is blocked / unblocked (user ID, admin ID)
+- `init_plugin_suite_user_engine_before_login_lock` – Before the Login Lock Page is printed (page data)
+- `init_plugin_suite_user_engine_login_lock_before_form` / `init_plugin_suite_user_engine_login_lock_after_form` – Around the forms of the Login Lock Page designs (page data)
 - `init_plugin_suite_user_engine_security_event` – When a dangerous request is refused: a logged-in member calling an admin action of the plugin without permission, or an endpoint the interface never offers them (endpoint, action, status code, context IDs). The plugin records nothing itself; a theme or security plugin can log it
 
 === REST API Endpoints ===
@@ -236,6 +243,9 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 The frontend is written in modular Vanilla JS with minimal HTML structure.  
 Override styles via your theme or inject custom JS as needed.
 
+= Can I change the page visitors see when "Require Login to Access Site" is on? =  
+Yes. Go to **User Engine → Login Lock Page**, turn on **Require Login to Access Site**, pick a design and press **Preview** to see it without logging out. To change the HTML, copy a file from the plugin's `templates/login-lock/` folder (or `templates/login-lock.php` for the whole page) into `your-theme/init-user-engine/` and edit it there.
+
 = Where is user data stored? =  
 - `user_meta`: EXP, level, Coin, Cash, VIP, referral  
 - `wp_init_user_engine_inbox`: inbox messages (custom DB table)
@@ -251,6 +261,23 @@ Go to **Users → Init User Engine → Send Notification** in wp-admin.
 You can search users, customize message type, link, priority, and even set expiration.
 
 == Changelog ==
+
+= 1.8.1 – December 4, 2026 =
+- New: **Login Lock Page** settings screen (User Engine → Login Lock Page, above Send Notification). **Require Login to Access Site** moved here from Settings → General as the first option; the design options below it are dimmed while it is off. Saved values are kept, and saving either screen never resets the other
+- New: the page visitors see while **Require Login to Access Site** is on now has 5 designs:
+  - **Classic Window** – the theme-colored page with the login window on top (same as before, and the default, so nothing changes after updating)
+  - **Centered Card** – logo, title, tagline, notice and the form in one card over a soft background
+  - **Split Screen** – a large brand panel (background image or a Theme Color gradient) next to the form; stacks on phones
+  - **Glass** – a frosted glass card over your background image or a moving gradient
+  - **Minimal** – a plain page with a large heading
+- New: automatic content. Logo (Site Logo of the theme → Site Icon → first letter of the site title), title (site title), tagline (Settings → General) and notice are filled in by themselves; type your own text, or untick any of them (and the copyright line) to hide it. The notice accepts links, bold and italic
+- New: Color Scheme (Auto / Light / Dark) and an optional Background Image picked from the Media Library
+- New: **Preview** link for every design in Settings. It opens the page as visitors see it, without logging out; forms are not sent in the preview
+- New: theme overrides. Copy `templates/login-lock.php` (whole page), `templates/login-lock/{design}.php` or `templates/login-lock/form.php` (the shared form panel) into `your-theme/init-user-engine/`
+- New (developers): filters `init_plugin_suite_user_engine_login_lock_styles` (add your own design) and `init_plugin_suite_user_engine_login_lock_data`; actions `init_plugin_suite_user_engine_before_login_lock`, `init_plugin_suite_user_engine_login_lock_before_form`, `init_plugin_suite_user_engine_login_lock_after_form`
+- Improved: the Login Lock Page tells search engines not to index it, and no longer prints a second `<title>` with themes that manage the title themselves
+- Improved: `guest.js` can run the login / register / lost password forms inside a page (`#iue-lock-form`), not only in the popup window. `window.openLoginModal()` accepts `{ focus: false }`
+- Translations: POT file updated, Vietnamese translation updated
 
 = 1.8.0 – November 27, 2026 =
 - New: **Block wp-admin (Subscriber)** (Settings → General, under Hide Admin Bar). Users who cannot edit posts are sent to the homepage when they open wp-admin, and after logging in through `wp-login.php`. `admin-ajax.php`, `admin-post.php`, `async-upload.php`, REST API and cron keep working, so front-end features are not affected. Off by default. Filters `init_plugin_suite_user_engine_block_wp_admin` and `init_plugin_suite_user_engine_block_wp_admin_redirect`
@@ -275,6 +302,8 @@ You can search users, customize message type, link, priority, and even set expir
 - Fix: with "reduce motion" turned on in the system, a toast could stay on screen forever (it waited for an animation that never ran)
 - Fix: an old-API daily task whose check was a class method (`[ $object, 'method' ]`) was always shown as not done
 - Translations: POT file updated, Vietnamese translation updated (also fixes 3 plural entries that stopped `msgfmt` from compiling the file)
+
+View full changelog (all versions): [Init User Engine – Changelog](https://en.inithtml.com/plugin/init-user-engine/)
 
 == License ==
 

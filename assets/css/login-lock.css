@@ -1,0 +1,1007 @@
+/* ==========================================================================
+   Init User Engine – Login Lock Page (1.8.1)
+   Designs: card, split, glass, minimal. Classic uses require-login.css.
+
+   Colors come from --iue-theme-color / --iue-theme-active-color (Settings →
+   Theme Color). Themes can change any --iue-lock-* variable below.
+   ========================================================================== */
+
+/* ---------- Page ---------- */
+html:has(body.iue-login-lock) {
+	margin-top: 0 !important;
+}
+
+body.iue-login-lock {
+	margin: 0;
+	min-height: 100vh;
+	min-height: 100dvh;
+	background: #f4f5f7;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Tokens ---------- */
+.iue-lock {
+	--iue-lock-accent: var(--iue-theme-color, #0073aa);
+	--iue-lock-accent-2: var(--iue-theme-active-color, #005177);
+	--iue-lock-accent-text: var(--iue-lock-accent);
+	--iue-lock-accent-soft: rgba(0, 115, 170, 0.12);
+	--iue-lock-accent-soft: color-mix(in srgb, var(--iue-lock-accent) 13%, transparent);
+	--iue-lock-page: #f4f5f7;
+	--iue-lock-surface: #fff;
+	--iue-lock-field: #f3f4f6;
+	--iue-lock-field-hover: #eceef1;
+	--iue-lock-text: #14161a;
+	--iue-lock-muted: #5f6672;
+	--iue-lock-faint: #8a909b;
+	--iue-lock-border: rgba(15, 23, 42, 0.09);
+	--iue-lock-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 24px 60px -18px rgba(15, 23, 42, 0.22);
+	--iue-lock-radius: 22px;
+	--iue-lock-field-radius: 12px;
+	--iue-lock-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+	position: relative;
+	box-sizing: border-box;
+	min-height: 100vh;
+	min-height: 100dvh;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	color: var(--iue-lock-text);
+	background: var(--iue-lock-page);
+	font-family: var(--iue-lock-font);
+	font-size: 16px;
+	line-height: 1.5;
+	text-align: start;
+}
+
+.iue-lock *,
+.iue-lock *::before,
+.iue-lock *::after {
+	box-sizing: border-box;
+}
+
+.iue-lock--scheme-dark {
+	--iue-lock-accent-soft: rgba(255, 255, 255, 0.08);
+	--iue-lock-accent-soft: color-mix(in srgb, var(--iue-lock-accent) 24%, transparent);
+	--iue-lock-accent-text: #8ab4f8;
+	--iue-lock-accent-text: color-mix(in srgb, var(--iue-lock-accent) 55%, #fff);
+	--iue-lock-page: #0d0f13;
+	--iue-lock-surface: #16191f;
+	--iue-lock-field: #20242c;
+	--iue-lock-field-hover: #262b34;
+	--iue-lock-text: #eef0f3;
+	--iue-lock-muted: #a3a9b4;
+	--iue-lock-faint: #747b87;
+	--iue-lock-border: rgba(255, 255, 255, 0.08);
+	--iue-lock-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 30px 70px -20px rgba(0, 0, 0, 0.7);
+
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	.iue-lock--scheme-auto {
+		--iue-lock-accent-soft: rgba(255, 255, 255, 0.08);
+		--iue-lock-accent-soft: color-mix(in srgb, var(--iue-lock-accent) 24%, transparent);
+		--iue-lock-accent-text: #8ab4f8;
+		--iue-lock-accent-text: color-mix(in srgb, var(--iue-lock-accent) 55%, #fff);
+		--iue-lock-page: #0d0f13;
+		--iue-lock-surface: #16191f;
+		--iue-lock-field: #20242c;
+		--iue-lock-field-hover: #262b34;
+		--iue-lock-text: #eef0f3;
+		--iue-lock-muted: #a3a9b4;
+		--iue-lock-faint: #747b87;
+		--iue-lock-border: rgba(255, 255, 255, 0.08);
+		--iue-lock-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 30px 70px -20px rgba(0, 0, 0, 0.7);
+
+		color-scheme: dark;
+	}
+
+	body.iue-login-lock {
+		background: #0d0f13;
+	}
+}
+
+body.iue-login-lock:has(.iue-lock--scheme-light) {
+	background: #f4f5f7;
+}
+
+body.iue-login-lock:has(.iue-lock--scheme-dark) {
+	background: #0d0f13;
+}
+
+/* ---------- Shared parts ---------- */
+.iue-lock :where(h1, h2, p) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-family: inherit;
+	text-transform: none;
+	background: none;
+}
+
+.iue-lock a {
+	color: var(--iue-lock-accent-text);
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.iue-lock a:hover,
+.iue-lock a:focus-visible {
+	text-decoration: underline;
+}
+
+.iue-lock-logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.iue-lock-logo--image img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 180px;
+	max-height: 56px;
+	object-fit: contain;
+}
+
+.iue-lock-logo--text {
+	width: 56px;
+	height: 56px;
+	border-radius: 16px;
+	color: #fff;
+	background: linear-gradient(135deg, var(--iue-lock-accent), var(--iue-lock-accent-2));
+	box-shadow: 0 10px 24px -8px var(--iue-lock-accent);
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+
+.iue-lock-title {
+	color: var(--iue-lock-text);
+	font-size: clamp(24px, 3.2vw, 30px);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.025em;
+}
+
+.iue-lock-tagline {
+	color: var(--iue-lock-muted);
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.iue-lock-message {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	color: var(--iue-lock-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.iue-lock-message-icon {
+	flex-shrink: 0;
+	margin-top: 2px;
+	color: var(--iue-lock-accent-text);
+}
+
+.iue-lock-message--pill {
+	padding: 10px 14px;
+	border-radius: 12px;
+	color: var(--iue-lock-text);
+	background: var(--iue-lock-accent-soft);
+}
+
+.iue-lock-footer {
+	color: var(--iue-lock-faint);
+	font-size: 13px;
+	text-align: center;
+}
+
+/* ---------- Form panel ---------- */
+.iue-lock-form {
+	position: relative;
+	width: 100%;
+}
+
+.iue-lock .iue-lock-form-title {
+	margin: 0 0 18px;
+	color: var(--iue-lock-text);
+	font-size: 18px;
+	font-weight: 650;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+}
+
+.iue-lock .iue-lock-form form,
+.iue-lock .iue-lock-form p {
+	margin: 0;
+}
+
+.iue-lock .iue-lock-form .login-username,
+.iue-lock .iue-lock-form .login-password,
+.iue-lock .iue-lock-form .iue-form-group {
+	margin: 0 0 14px;
+}
+
+.iue-lock .iue-lock-form label {
+	display: inline-block;
+	margin: 0 0 6px;
+	color: var(--iue-lock-text);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.iue-lock .iue-lock-form .iue-form-group br {
+	display: none;
+}
+
+.iue-lock .iue-lock-form label + input,
+.iue-lock .iue-lock-form .iue-form-group label {
+	display: block;
+}
+
+.iue-lock .iue-login-form input[type="text"],
+.iue-lock .iue-login-form input[type="password"],
+.iue-lock .iue-lostpassword-form input[type="text"],
+.iue-lock .iue-register-form input[type="text"],
+.iue-lock .iue-register-form input[type="number"],
+.iue-lock .iue-register-form input[type="email"],
+.iue-lock .iue-register-form input[type="password"] {
+	display: block;
+	width: 100%;
+	height: 48px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid transparent;
+	border-radius: var(--iue-lock-field-radius);
+	color: var(--iue-lock-text);
+	background: var(--iue-lock-field);
+	box-shadow: none;
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 1.2;
+	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.iue-lock .iue-lock-form input::placeholder {
+	color: var(--iue-lock-faint);
+	opacity: 1;
+}
+
+.iue-lock .iue-lock-form input[type="text"]:hover,
+.iue-lock .iue-lock-form input[type="password"]:hover,
+.iue-lock .iue-lock-form input[type="email"]:hover,
+.iue-lock .iue-lock-form input[type="number"]:hover {
+	background: var(--iue-lock-field-hover);
+}
+
+.iue-lock .iue-login-form input[type="text"]:focus,
+.iue-lock .iue-login-form input[type="password"]:focus,
+.iue-lock .iue-lostpassword-form input[type="text"]:focus,
+.iue-lock .iue-register-form input[type="text"]:focus,
+.iue-lock .iue-register-form input[type="number"]:focus,
+.iue-lock .iue-register-form input[type="email"]:focus,
+.iue-lock .iue-register-form input[type="password"]:focus {
+	border-color: var(--iue-lock-accent);
+	background: var(--iue-lock-surface);
+	box-shadow: 0 0 0 4px var(--iue-lock-accent-soft);
+	outline: none;
+}
+
+.iue-lock .iue-lock-form .iue-password-wrapper .iue-password-toggle {
+	right: 8px;
+	color: var(--iue-lock-faint);
+}
+
+.iue-lock .iue-lock-form .iue-password-wrapper input {
+	padding-right: 44px;
+}
+
+[dir="rtl"] .iue-lock .iue-lock-form .iue-password-wrapper .iue-password-toggle {
+	right: auto;
+	left: 8px;
+}
+
+[dir="rtl"] .iue-lock .iue-lock-form .iue-password-wrapper input {
+	padding-right: 14px;
+	padding-left: 44px;
+}
+
+.iue-lock .iue-login-form .login-remember {
+	margin: 4px 0 18px;
+	color: var(--iue-lock-muted);
+	font-size: 14px;
+}
+
+.iue-lock .iue-login-form .login-remember label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	color: var(--iue-lock-muted);
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.iue-lock .iue-login-form input[type="submit"],
+.iue-lock .iue-register-form button.iue-submit,
+.iue-lock .iue-lostpassword-form button.iue-submit {
+	display: block;
+	width: 100%;
+	height: 50px;
+	margin: 0;
+	padding: 0 20px;
+	border: 0;
+	border-radius: var(--iue-lock-field-radius);
+	color: #fff;
+	background: linear-gradient(135deg, var(--iue-lock-accent), var(--iue-lock-accent-2));
+	box-shadow: 0 10px 24px -10px var(--iue-lock-accent);
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 650;
+	letter-spacing: 0.01em;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.iue-lock .iue-lock-form .iue-reset-link,
+.iue-lock .iue-lock-form .iue-register-link {
+	margin-top: 14px;
+	font-size: 14px;
+	text-align: center;
+}
+
+.iue-lock .iue-lock-form .iue-register-link {
+	margin-top: 22px;
+	padding-top: 18px;
+	border-top: 1px solid var(--iue-lock-border);
+}
+
+.iue-lock .iue-lock-form .iue-reset-link a {
+	color: var(--iue-lock-muted);
+}
+
+.iue-lock .iue-lock-form .iue-reset-link a:hover {
+	color: var(--iue-lock-text);
+}
+
+.iue-lock .iue-lock-form .iue-register-link a {
+	color: var(--iue-lock-accent-text);
+	font-weight: 600;
+}
+
+.iue-lock .iue-lostpassword-intro {
+	margin: 0 0 14px;
+	color: var(--iue-lock-muted);
+	font-size: 14px;
+}
+
+.iue-lock .iue-captcha-question {
+	display: inline-block;
+	margin: 0 0 8px;
+	color: var(--iue-lock-text);
+	font-weight: 600;
+}
+
+.iue-lock .iue-register-message {
+	margin: 0 0 14px;
+	border-radius: 10px;
+	font-size: 14px;
+}
+
+.iue-lock--scheme-dark .iue-register-message.loading { background: #252a33; color: #d7dbe2; }
+.iue-lock--scheme-dark .iue-register-message.success { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+.iue-lock--scheme-dark .iue-register-message.error   { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+
+@media (prefers-color-scheme: dark) {
+	.iue-lock--scheme-auto .iue-register-message.loading { background: #252a33; color: #d7dbe2; }
+	.iue-lock--scheme-auto .iue-register-message.success { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+	.iue-lock--scheme-auto .iue-register-message.error   { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+}
+
+/* ==========================================================================
+   Backdrop blobs (card + glass)
+   ========================================================================== */
+.iue-lock-backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.iue-lock-blob {
+	position: absolute;
+	display: block;
+	border-radius: 50%;
+	filter: blur(70px);
+	opacity: 0.55;
+	will-change: transform;
+}
+
+.iue-lock-blob--1 {
+	top: -14%;
+	left: -10%;
+	width: 52vmax;
+	height: 52vmax;
+	background: var(--iue-lock-accent);
+	animation: iueLockFloatA 22s ease-in-out infinite alternate;
+}
+
+.iue-lock-blob--2 {
+	right: -14%;
+	bottom: -20%;
+	width: 46vmax;
+	height: 46vmax;
+	background: var(--iue-lock-accent-2);
+	animation: iueLockFloatB 26s ease-in-out infinite alternate;
+}
+
+.iue-lock-blob--3 {
+	top: 30%;
+	right: 18%;
+	width: 26vmax;
+	height: 26vmax;
+	background: #f9a8d4;
+	background: color-mix(in srgb, var(--iue-lock-accent) 45%, #f472b6);
+	opacity: 0.35;
+	animation: iueLockFloatA 30s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes iueLockFloatA {
+	from { transform: translate3d(0, 0, 0) scale(1); }
+	to   { transform: translate3d(6vw, 5vh, 0) scale(1.12); }
+}
+
+@keyframes iueLockFloatB {
+	from { transform: translate3d(0, 0, 0) scale(1.05); }
+	to   { transform: translate3d(-7vw, -6vh, 0) scale(0.95); }
+}
+
+/* ==========================================================================
+   Design: Centered Card
+   ========================================================================== */
+.iue-lock--card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	padding: 48px 20px 28px;
+}
+
+.iue-lock--card .iue-lock-blob {
+	opacity: 0.22;
+}
+
+.iue-lock--card .iue-lock-blob--3 {
+	opacity: 0.14;
+}
+
+.iue-lock-card {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	width: 100%;
+	max-width: 420px;
+	padding: 36px 32px 30px;
+	border: 1px solid var(--iue-lock-border);
+	border-radius: var(--iue-lock-radius);
+	background: var(--iue-lock-surface);
+	box-shadow: var(--iue-lock-shadow);
+	animation: iueLockRise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.iue-lock--card .iue-lock-brand {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	text-align: center;
+}
+
+.iue-lock--card .iue-lock-brand .iue-lock-logo {
+	margin-bottom: 6px;
+}
+
+.iue-lock--card .iue-lock-form-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.iue-lock--card .iue-lock-footer {
+	position: relative;
+	z-index: 1;
+}
+
+@keyframes iueLockRise {
+	from { opacity: 0; transform: translateY(14px) scale(0.985); }
+	to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Design: Split Screen
+   ========================================================================== */
+.iue-lock--split {
+	display: grid;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+
+.iue-lock-aside {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 40px;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding: 44px 52px;
+	overflow: hidden;
+	color: #fff;
+	background:
+		radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+		linear-gradient(150deg, var(--iue-lock-accent) 0%, var(--iue-lock-accent-2) 100%);
+	isolation: isolate;
+}
+
+.iue-lock--has-image .iue-lock-aside {
+	background:
+		linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.55) 100%),
+		var(--iue-lock-image) center / cover no-repeat,
+		var(--iue-lock-accent);
+}
+
+.iue-lock-aside-art {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.iue-lock--has-image .iue-lock-aside-art {
+	display: none;
+}
+
+.iue-lock-ring {
+	position: absolute;
+	display: block;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 50%;
+}
+
+.iue-lock-ring--1 {
+	right: -18%;
+	bottom: -22%;
+	width: 70%;
+	aspect-ratio: 1;
+	box-shadow: 0 0 0 60px rgba(255, 255, 255, 0.04), 0 0 0 120px rgba(255, 255, 255, 0.03);
+}
+
+.iue-lock-ring--2 {
+	top: 12%;
+	right: 10%;
+	width: 18%;
+	aspect-ratio: 1;
+	background: rgba(255, 255, 255, 0.08);
+	animation: iueLockFloatB 18s ease-in-out infinite alternate;
+}
+
+.iue-lock-aside .iue-lock-logo--text {
+	color: var(--iue-lock-accent-2);
+	background: #fff;
+	box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35);
+}
+
+.iue-lock-aside .iue-lock-logo--image img {
+	max-height: 48px;
+}
+
+.iue-lock-aside-body {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 520px;
+}
+
+.iue-lock-aside .iue-lock-title {
+	color: #fff;
+	font-size: clamp(32px, 4.4vw, 52px);
+	line-height: 1.08;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+
+.iue-lock-aside .iue-lock-tagline {
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 17px;
+}
+
+.iue-lock-aside .iue-lock-message {
+	align-self: flex-start;
+	margin-top: 8px;
+	color: #fff;
+	background: rgba(255, 255, 255, 0.14);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+
+.iue-lock-aside .iue-lock-message-icon {
+	color: #fff;
+}
+
+.iue-lock-aside .iue-lock-message a {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.iue-lock-aside .iue-lock-footer {
+	color: rgba(255, 255, 255, 0.7);
+	text-align: start;
+}
+
+.iue-lock-main {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 28px;
+	background: var(--iue-lock-surface);
+}
+
+.iue-lock-main-inner {
+	width: 100%;
+	max-width: 380px;
+	animation: iueLockRise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.iue-lock--split .iue-lock-form-title {
+	margin-bottom: 24px;
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+}
+
+@media (max-width: 860px) {
+	.iue-lock--split {
+		grid-template-columns: 1fr;
+		overflow: visible;
+	}
+
+	.iue-lock-aside {
+		gap: 18px;
+		min-height: 0;
+		padding: 28px 24px 30px;
+	}
+
+	.iue-lock-aside .iue-lock-title {
+		font-size: 28px;
+	}
+
+	.iue-lock-aside .iue-lock-tagline {
+		font-size: 15px;
+	}
+
+	.iue-lock-aside .iue-lock-footer {
+		display: none;
+	}
+
+	.iue-lock-main {
+		align-items: flex-start;
+		padding: 30px 24px 44px;
+	}
+}
+
+/* ==========================================================================
+   Design: Glass
+   ========================================================================== */
+.iue-lock--glass {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	padding: 48px 20px 28px;
+	background: #1b1033;
+	background: linear-gradient(160deg, var(--iue-lock-accent-2), color-mix(in srgb, var(--iue-lock-accent-2) 55%, #000));
+}
+
+.iue-lock--glass .iue-lock-blob {
+	opacity: 0.8;
+}
+
+.iue-lock--glass.iue-lock--has-image {
+	background: var(--iue-lock-image) center / cover no-repeat, #111;
+}
+
+.iue-lock--glass.iue-lock--has-image .iue-lock-backdrop {
+	background: rgba(0, 0, 0, 0.18);
+}
+
+.iue-lock--glass.iue-lock--has-image .iue-lock-blob {
+	display: none;
+}
+
+.iue-lock-glass {
+	--iue-lock-surface: rgba(255, 255, 255, 0.94);
+	--iue-lock-field: rgba(255, 255, 255, 0.6);
+	--iue-lock-field-hover: rgba(255, 255, 255, 0.8);
+	--iue-lock-border: rgba(255, 255, 255, 0.55);
+
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	width: 100%;
+	max-width: 420px;
+	padding: 30px 30px 26px;
+	border: 1px solid rgba(255, 255, 255, 0.55);
+	border-radius: 26px;
+	background: rgba(255, 255, 255, 0.62);
+	box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+	-webkit-backdrop-filter: blur(22px) saturate(160%);
+	backdrop-filter: blur(22px) saturate(160%);
+	animation: iueLockRise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.iue-lock--scheme-dark .iue-lock-glass {
+	--iue-lock-surface: rgba(30, 33, 40, 0.92);
+	--iue-lock-field: rgba(255, 255, 255, 0.08);
+	--iue-lock-field-hover: rgba(255, 255, 255, 0.12);
+	--iue-lock-border: rgba(255, 255, 255, 0.12);
+
+	border-color: rgba(255, 255, 255, 0.14);
+	background: rgba(17, 19, 24, 0.55);
+	box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+	.iue-lock--scheme-auto .iue-lock-glass {
+		--iue-lock-surface: rgba(30, 33, 40, 0.92);
+		--iue-lock-field: rgba(255, 255, 255, 0.08);
+		--iue-lock-field-hover: rgba(255, 255, 255, 0.12);
+		--iue-lock-border: rgba(255, 255, 255, 0.12);
+
+		border-color: rgba(255, 255, 255, 0.14);
+		background: rgba(17, 19, 24, 0.55);
+		box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	}
+}
+
+.iue-lock--glass .iue-lock-brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.iue-lock--glass .iue-lock-brand-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.iue-lock--glass .iue-lock-title {
+	font-size: 22px;
+}
+
+.iue-lock--glass .iue-lock-tagline {
+	font-size: 14px;
+}
+
+.iue-lock--glass .iue-lock-logo--image img {
+	max-width: 120px;
+	max-height: 48px;
+}
+
+.iue-lock--glass .iue-lock-logo--text {
+	width: 48px;
+	height: 48px;
+	border-radius: 14px;
+	font-size: 22px;
+}
+
+.iue-lock--glass .iue-lock-message--pill {
+	background: rgba(255, 255, 255, 0.5);
+}
+
+.iue-lock--scheme-dark.iue-lock--glass .iue-lock-message--pill {
+	background: rgba(255, 255, 255, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+	.iue-lock--scheme-auto.iue-lock--glass .iue-lock-message--pill {
+		background: rgba(255, 255, 255, 0.07);
+	}
+}
+
+.iue-lock--glass .iue-lock-form-title {
+	font-size: 16px;
+}
+
+.iue-lock--glass > .iue-lock-footer {
+	position: relative;
+	z-index: 1;
+	color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+   Design: Minimal
+   ========================================================================== */
+.iue-lock--minimal {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding: 28px 24px;
+	background: var(--iue-lock-surface);
+}
+
+.iue-lock-top {
+	display: flex;
+	align-items: center;
+	min-height: 40px;
+}
+
+.iue-lock--minimal .iue-lock-logo--image img {
+	max-height: 40px;
+}
+
+.iue-lock--minimal .iue-lock-logo--text {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	font-size: 19px;
+	box-shadow: none;
+}
+
+.iue-lock-center {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	width: 100%;
+	max-width: 400px;
+	margin: 0 auto;
+	padding: 40px 0;
+	animation: iueLockRise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.iue-lock-message--eyebrow {
+	align-items: center;
+	margin-bottom: 14px;
+	color: var(--iue-lock-accent-text);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.iue-lock-message--eyebrow .iue-lock-message-icon {
+	margin-top: 0;
+}
+
+.iue-lock--minimal .iue-lock-title {
+	font-size: clamp(30px, 5vw, 40px);
+	letter-spacing: -0.035em;
+}
+
+.iue-lock--minimal .iue-lock-tagline {
+	margin-top: 8px;
+}
+
+.iue-lock--minimal .iue-lock-form {
+	margin-top: 32px;
+}
+
+.iue-lock--minimal .iue-lock-form-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.iue-lock--minimal .iue-login-form input[type="text"],
+.iue-lock--minimal .iue-login-form input[type="password"],
+.iue-lock--minimal .iue-lostpassword-form input[type="text"],
+.iue-lock--minimal .iue-register-form input[type="text"],
+.iue-lock--minimal .iue-register-form input[type="number"],
+.iue-lock--minimal .iue-register-form input[type="email"],
+.iue-lock--minimal .iue-register-form input[type="password"] {
+	border-color: var(--iue-lock-border);
+	background: transparent;
+}
+
+.iue-lock--minimal .iue-login-form input[type="submit"],
+.iue-lock--minimal .iue-register-form button.iue-submit,
+.iue-lock--minimal .iue-lostpassword-form button.iue-submit {
+	background: var(--iue-lock-accent);
+	box-shadow: none;
+}
+
+.iue-lock--minimal .iue-lock-footer {
+	text-align: center;
+}
+
+/* ==========================================================================
+   Preview bar (admins only)
+   ========================================================================== */
+.iue-lock-preview-bar {
+	position: fixed;
+	top: 12px;
+	left: 50%;
+	z-index: 100001;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	max-width: calc(100% - 24px);
+	padding: 8px 14px;
+	border-radius: 999px;
+	color: #fff;
+	background: rgba(17, 19, 24, 0.88);
+	box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+	font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	transform: translateX(-50%);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+
+.iue-lock-preview-bar strong {
+	padding: 2px 8px;
+	border-radius: 999px;
+	color: #111;
+	background: #fcd34d;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+	.iue-lock-preview-bar {
+		top: auto;
+		bottom: 12px;
+		border-radius: 14px;
+	}
+}
+
+/* ==========================================================================
+   Small screens / motion
+   ========================================================================== */
+@media (max-width: 480px) {
+	.iue-lock--card,
+	.iue-lock--glass {
+		justify-content: flex-start;
+		padding: 28px 14px 22px;
+	}
+
+	.iue-lock-card,
+	.iue-lock-glass {
+		padding: 26px 20px 22px;
+		border-radius: 18px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.iue-lock-blob,
+	.iue-lock-ring,
+	.iue-lock-card,
+	.iue-lock-glass,
+	.iue-lock-main-inner,
+	.iue-lock-center {
+		animation: none !important;
+	}
+}

@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -261,6 +261,13 @@ Go to **Users → Init User Engine → Send Notification** in wp-admin.
 You can search users, customize message type, link, priority, and even set expiration.
 
 == Changelog ==
+
+= 1.8.2 – December 11, 2026 =
+- New: **Lazy Mini Dashboard** (Settings → General, on by default). The header now prints only the avatar; the mini dashboard is fetched the first time the member opens it (or hovers / focuses the avatar), so every page is lighter and faster to build. The online reward countdown, unread dot and keyboard shortcuts keep working without opening it
+- New: `GET /inituser/v1/dashboard` returns the dashboard HTML rendered from `dashboard.php`, so a theme override in `your-theme/init-user-engine/dashboard.php` is used exactly as before
+- New (developers): filter `init_plugin_suite_user_engine_lazy_dashboard` (return false to print the dashboard in the page as before), filters `init_plugin_suite_user_engine_dashboard_args` and `init_plugin_suite_user_engine_dashboard_placeholder`, action `init_plugin_suite_user_engine_before_dashboard_render`, helper `init_plugin_suite_user_engine_dashboard_page_url()` (the page the member is on, for active menu items), JS event `iue:dashboard:loaded` and `window.InitUserEngineDashboard` (`load()`, `open()`, `isLoaded()`)
+- Improved: the Experience Log (Alt + E) opens right away without loading the dashboard; the number shortcuts (Alt + 1…9) load it first when needed
+- Translations: POT file updated, Vietnamese translation updated
 
 = 1.8.1 – December 4, 2026 =
 - New: **Login Lock Page** settings screen (User Engine → Login Lock Page, above Send Notification). **Require Login to Access Site** moved here from Settings → General as the first option; the design options below it are dimmed while it is off. Saved values are kept, and saving either screen never resets the other

@@ -18,22 +18,159 @@ function initApplyDarkTheme() {
     }
 }
 
+// =====================================================================
+// 1.8.2: LAZY MINI DASHBOARD
+//
+// With "Lazy Mini Dashboard" on, the header only has an empty .iue-dashboard[data-iue-lazy]
+// placeholder. The real dashboard (dashboard.php, theme override included) comes from
+// GET /dashboard the first time it is needed, replaces the placeholder and fires
+// 'iue:dashboard:loaded' on document (detail { dashboard }).
+//
+// Public API: window.InitUserEngineDashboard.load() / .open() -> Promise<Element|null>,
+// .isLoaded(). The element is replaced once, so never keep a reference to the placeholder.
+// =====================================================================
+const IUEDashboard = (() => {
+    let pending = null;
+
+    function current() {
+        return document.querySelector('.iue-dashboard');
+    }
+
+    function isLazy(el) {
+        return !!(el && el.hasAttribute('data-iue-lazy'));
+    }
+
+    function showError(el) {
+        const t = (window.InitUserEngineData && InitUserEngineData.i18n) || {};
+        el.setAttribute('aria-busy', 'false');
+        el.classList.add('iue-dashboard-failed');
+        el.innerHTML = '<div class="iue-dashboard-error" role="alert"><p></p><button type="button" class="iue-dashboard-retry"></button></div>';
+        el.querySelector('p').textContent = t.dashboard_load_error || 'Could not load your dashboard.';
+
+        const retry = el.querySelector('.iue-dashboard-retry');
+        retry.textContent = t.dashboard_retry || 'Try again';
+        retry.addEventListener('click', (e) => {
+            // Keep the dropdown open: the outside-click handler must not see this click.
+            e.stopPropagation();
+            load();
+        });
+    }
+
+    function showLoading(el) {
+        if (!el.classList.contains('iue-dashboard-failed')) return;
+        el.classList.remove('iue-dashboard-failed');
+        el.innerHTML = '<div class="iue-dashboard-loading" role="status"><span class="iue-dashboard-spinner" aria-hidden="true"></span></div>';
+    }
+
+    function ready(el) {
+        initApplyDarkTheme();
+        initUserEngineIcons(el);
+        initUserEngineBadges(el);
+        if (typeof iueCheckinSync === 'function') iueCheckinSync();
+        document.dispatchEvent(new CustomEvent('iue:dashboard:loaded', { detail: { dashboard: el } }));
+    }
+
+    function load() {
+        const el = current();
+        if (!el) return Promise.resolve(null);
+        if (!isLazy(el)) return Promise.resolve(el);
+        if (pending) return pending;
+
+        const data = window.InitUserEngineData || {};
+        showLoading(el);
+        el.setAttribute('aria-busy', 'true');
+
+        pending = fetch(iueRestUrl('/dashboard', { url: window.location.href }), {
+            method: 'GET',
+            credentials: 'include',
+            cache: 'no-store',
+            headers: { 'X-WP-Nonce': data.nonce || '' }
+        })
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error('http ' + res.status))))
+            .then((json) => {
+                const tpl = document.createElement('template');
+                tpl.innerHTML = (json && typeof json.html === 'string' ? json.html : '').trim();
+
+                const fresh = tpl.content.querySelector('.iue-dashboard');
+                if (!fresh) throw new Error('empty dashboard');
+
+                const placeholder = current();
+                if (!isLazy(placeholder)) return placeholder; // replaced meanwhile
+
+                if (placeholder.classList.contains('open')) fresh.classList.add('open');
+                placeholder.replaceWith(tpl.content);
+                ready(fresh);
+                return fresh;
+            })
+            .catch((err) => {
+                console.error('[InitUserEngine] Dashboard failed to load', err);
+                const placeholder = current();
+                if (isLazy(placeholder)) showError(placeholder);
+                return null;
+            })
+            .finally(() => { pending = null; });
+
+        return pending;
+    }
+
+    function open() {
+        const el = current();
+        if (el) el.classList.add('open');
+        return load();
+    }
+
+    function isLoaded() {
+        const el = current();
+        return !!el && !isLazy(el);
+    }
+
+    return { load, open, isLoaded };
+})();
+
+window.InitUserEngineDashboard = IUEDashboard;
+
+// Open / close the mini dashboard (loads it first when lazy).
+function iueToggleDashboard() {
+    const dashboard = document.querySelector('.iue-dashboard');
+    if (!dashboard) return;
+
+    if (dashboard.classList.toggle('open')) {
+        IUEDashboard.load();
+    }
+}
+
 // Toggle mini dashboard
 function initDashboardToggle() {
     const avatar = document.getElementById('init-user-engine-avatar');
-    const dashboard = document.querySelector('.iue-dashboard');
-    if (!avatar || !dashboard) return;
+    if (!avatar || !document.querySelector('.iue-dashboard')) return;
 
     avatar.addEventListener('click', function (e) {
         e.stopPropagation();
-        dashboard.classList.toggle('open');
+        iueToggleDashboard();
     });
 
+    // The dashboard element is replaced when it loads: look it up on every click.
     document.addEventListener('click', function (e) {
-        if (!avatar.contains(e.target) && !dashboard.contains(e.target)) {
+        const dashboard = document.querySelector('.iue-dashboard');
+        if (dashboard && !avatar.contains(e.target) && !dashboard.contains(e.target)) {
             dashboard.classList.remove('open');
         }
     });
+
+    // Lazy: start loading as soon as the member shows intent, so it is usually ready on click.
+    if (!document.querySelector('.iue-dashboard[data-iue-lazy]')) return;
+
+    let hoverTimer = null;
+    const prefetch = () => {
+        clearTimeout(hoverTimer);
+        IUEDashboard.load();
+    };
+    avatar.addEventListener('mouseenter', () => {
+        hoverTimer = setTimeout(prefetch, 120);
+    });
+    avatar.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
+    avatar.addEventListener('focusin', prefetch);
+    avatar.addEventListener('touchstart', prefetch, { passive: true });
 }
 
 // Handle menu clicks (mở modal sau này)
@@ -111,10 +248,7 @@ document.addEventListener('keydown', function (e) {
 
     if (key === 'u') {
         e.preventDefault();
-        const dashboard = document.querySelector('.iue-dashboard');
-        if (dashboard) {
-            dashboard.classList.toggle('open');
-        }
+        iueToggleDashboard();
         return;
     }
 
@@ -180,10 +314,19 @@ document.addEventListener('keydown', function (e) {
 
     if (/^[1-9]$/.test(key)) {
         const index = parseInt(key, 10) - 1;
-        const menuLinks = document.querySelectorAll('.iue-menu-link');
-        if (menuLinks[index]) {
+        const clickLink = () => {
+            const menuLinks = document.querySelectorAll('.iue-menu-link');
+            if (menuLinks[index]) menuLinks[index].click();
+        };
+
+        if (IUEDashboard.isLoaded()) {
+            if (document.querySelectorAll('.iue-menu-link')[index]) {
+                e.preventDefault();
+                clickLink();
+            }
+        } else if (document.querySelector('.iue-dashboard')) {
             e.preventDefault();
-            menuLinks[index].click();
+            IUEDashboard.load().then((el) => { if (el) clickLink(); });
         }
     }
 });
@@ -616,14 +759,20 @@ document.addEventListener('click', (e) => {
 });
 
 // CHECKIN
-function initCheckin() {
-    const checkinBox = document.querySelector('.iue-checkin-box');
-    if (!checkinBox) return;
+// 1.8.2: the countdown no longer needs the dashboard in the page. State comes from
+// .iue-checkin-box, or from the lazy placeholder (.iue-dashboard[data-iue-lazy], same
+// data-checkin / data-rewarded attributes); every element is looked up when used, so the box
+// fetched later by the lazy dashboard simply picks up the running countdown (iueCheckinSync).
+var iueCheckinSync = null;
 
-    const button      = checkinBox.querySelector('.iue-checkin-button');
-    const timer       = checkinBox.querySelector('.iue-checkin-timer');
-    const countdownEl = timer.querySelector('.iue-timer-countdown');
-    const streakEl    = checkinBox.querySelector('.iue-checkin-streak');
+function initCheckin() {
+    const stateEl = () => document.querySelector('.iue-checkin-box') || document.querySelector('.iue-dashboard[data-iue-lazy]');
+    if (!stateEl()) return;
+
+    const box         = () => document.querySelector('.iue-checkin-box');
+    const inBox       = (sel) => { const b = box(); return b ? b.querySelector(sel) : null; };
+    const button      = () => inBox('.iue-checkin-button');
+    const timer       = () => inBox('.iue-checkin-timer');
 
     const STORAGE_KEY_REMAINING = 'iue_checkin_remaining_seconds';
     const STORAGE_KEY_DATE      = 'iue_checkin_date';
@@ -631,6 +780,7 @@ function initCheckin() {
 
     let countdownInterval = null;
     let remainingSeconds  = 0;
+    let started           = false; // countdown logic already ran in this page (running or done)
 
     function clearCountdown() {
         if (countdownInterval) clearInterval(countdownInterval);
@@ -638,9 +788,16 @@ function initCheckin() {
     }
 
     function updateCountdownDisplay(seconds) {
+        const countdownEl = inBox('.iue-timer-countdown');
+        if (!countdownEl) return;
         const min = String(Math.floor(seconds / 60)).padStart(2, '0');
         const sec = String(seconds % 60).padStart(2, '0');
         countdownEl.textContent = `${min}:${sec}`;
+    }
+
+    function showTimer(show) {
+        timer()?.classList.toggle('iue-hidden', !show);
+        if (show) button()?.classList.add('iue-hidden');
     }
 
     // Chỉ lưu khi unload/hidden, không lưu mỗi giây
@@ -669,8 +826,8 @@ function initCheckin() {
 
     function startCountdown(initialSeconds) {
         clearCountdown();
-        timer.classList.remove('iue-hidden');
-        button.classList.add('iue-hidden');
+        started = true;
+        showTimer(true);
 
         remainingSeconds = initialSeconds;
         updateCountdownDisplay(remainingSeconds);
@@ -685,7 +842,7 @@ function initCheckin() {
             } else {
                 clearCountdown();
                 clearStoredTime();
-                timer.classList.add('iue-hidden');
+                showTimer(false);
                 claimReward();
             }
         }, 1000);
@@ -695,6 +852,12 @@ function initCheckin() {
         // (Firefox, Safari) bỏ qua back/forward cache → bấm Back phải tải lại toàn bộ trang.
         document.addEventListener('visibilitychange', saveRemainingTime);
         window.addEventListener('pagehide', saveRemainingTime);
+    }
+
+    function setState(name, value) {
+        [box(), document.querySelector('.iue-dashboard[data-iue-lazy]')].forEach((el) => {
+            if (el) el.dataset[name] = value;
+        });
     }
 
     function claimReward() {
@@ -709,6 +872,7 @@ function initCheckin() {
         .then(res => res.json())
         .then(data => {
             if (data.status === 'reward_claimed') {
+                setState('rewarded', '1');
                 IUEBalance.set({ coin: data.coin, cash: data.cash });
                 if (typeof data.level !== 'undefined') updateUserLevelBadge(data.level);
 
@@ -727,8 +891,10 @@ function initCheckin() {
     }
 
     function checkExistingCountdown() {
-        const checkin = checkinBox.dataset.checkin === '1';
-        const rewarded = checkinBox.dataset.rewarded === '1';
+        const el = stateEl();
+        if (!el) return false;
+        const checkin = el.dataset.checkin === '1';
+        const rewarded = el.dataset.rewarded === '1';
         if (!checkin || rewarded) return false;
 
         const remaining = getRemainingTime();
@@ -744,7 +910,20 @@ function initCheckin() {
         }
     }
 
-    if (checkExistingCountdown()) return;
+    // Lazy dashboard just arrived: show the countdown that is already running.
+    iueCheckinSync = function () {
+        if (!box()) return;
+        if (countdownInterval) {
+            showTimer(true);
+            updateCountdownDisplay(remainingSeconds);
+        } else if (started) {
+            showTimer(false); // reward already claimed in this page
+        } else {
+            checkExistingCountdown();
+        }
+    };
+
+    checkExistingCountdown();
 
     // POST /checkin. Optional flags used by the streak restore flow:
     //   prompt_restore        ask for an offer instead of checking in when days were missed
@@ -763,8 +942,9 @@ function initCheckin() {
     }
 
     function applyCheckinSuccess(data) {
-        checkinBox.dataset.checkin = '1';
-        streakEl.textContent = data.streak;
+        setState('checkin', '1');
+        const streakEl = inBox('.iue-checkin-streak');
+        if (streakEl) streakEl.textContent = data.streak;
 
         IUEBalance.set({ coin: data.coin, cash: data.cash });
         if (typeof data.level !== 'undefined') updateUserLevelBadge(data.level);
@@ -783,36 +963,42 @@ function initCheckin() {
         startCountdown(COUNTDOWN);
     }
 
-    button.addEventListener('click', () => {
-        const idleLabel = button.textContent;
+    // Delegated: the button may arrive later with the lazy dashboard.
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.iue-checkin-box .iue-checkin-button');
+        if (!btn || btn.disabled) return;
 
-        button.disabled = true;
-        button.textContent = InitUserEngineData.i18n.checking_in || '...';
+        const idleLabel = btn.textContent;
+
+        btn.disabled = true;
+        btn.textContent = InitUserEngineData.i18n.checking_in || '...';
 
         requestCheckin({ prompt_restore: true })
         .then(data => {
             if (data.status === 'success') {
+                // Stays disabled (hidden by the countdown), as before 1.8.2.
+                btn.textContent = idleLabel;
                 applyCheckinSuccess(data);
             } else if (data.status === 'restore_available') {
                 // Missed a few days: let the user choose before anything is charged.
-                button.disabled = false;
-                button.textContent = idleLabel;
+                btn.disabled = false;
+                btn.textContent = idleLabel;
                 loadCheckinRestoreModal(data, { request: requestCheckin, onSuccess: applyCheckinSuccess });
             } else if (data.code) {
                 // REST error (e.g. another check-in still in progress).
-                button.disabled = false;
-                button.textContent = idleLabel;
+                btn.disabled = false;
+                btn.textContent = idleLabel;
                 InitUserEngineToast.show(iueEsc(data.message || InitUserEngineData.i18n.error), 'error');
             } else {
-                button.disabled = false;
-                button.textContent = InitUserEngineData.i18n.already_checked_in || 'Checked in';
+                btn.disabled = false;
+                btn.textContent = InitUserEngineData.i18n.already_checked_in || 'Checked in';
                 InitUserEngineToast.show(InitUserEngineData.i18n.already_checked_in, 'info');
             }
         })
         .catch(err => {
             console.error(err);
-            button.disabled = false;
-            button.textContent = idleLabel;
+            btn.disabled = false;
+            btn.textContent = idleLabel;
             InitUserEngineToast.show(InitUserEngineData.i18n.error, 'error');
         });
     });
@@ -1494,8 +1680,19 @@ function updateInboxUnreadIndicator() {
 
 // LEVEL
 function loadExpLog(page = 1) {
-    const badgeEl = document.querySelector('.iue-level-badge-link');
-    if (!badgeEl) return;
+    // Level / EXP numbers: level badge of the dashboard, or the lazy placeholder (1.8.2), which
+    // carries the same data-level / data-exp / data-exp-max so the log opens without fetching it.
+    const badgeEl = document.querySelector('.iue-level-badge-link')
+        || document.querySelector('.iue-dashboard[data-iue-lazy][data-level]');
+    if (!badgeEl) {
+        // Placeholder changed by a theme without the numbers: load the dashboard first.
+        if (!IUEDashboard.isLoaded() && document.querySelector('.iue-dashboard')) {
+            IUEDashboard.load().then((el) => {
+                if (el && document.querySelector('.iue-level-badge-link')) loadExpLog(page);
+            });
+        }
+        return;
+    }
 
     const i18n = InitUserEngineData?.i18n || {};
     const currentExp = parseInt(badgeEl.dataset.exp || 0, 10);

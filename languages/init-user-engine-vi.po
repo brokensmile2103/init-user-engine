@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.1\n"
+"Project-Id-Version: Init User Engine 1.8.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
 "POT-Creation-Date: 2026-12-03T18:07:33+00:00\n"
 "PO-Revision-Date: 2026-12-04T00:00:00+07:00\n"
@@ -4016,3 +4016,27 @@ msgstr "Mẫu: %s. Khách chưa đăng nhập sẽ thấy trang này. Form khôn
 #: includes/login-lock.php:982
 msgid "Accent colors come from the Theme Color in Settings. Classic Window keeps the colors of the login window."
 msgstr "Màu nhấn lấy theo Màu chủ đề trong trang Cài đặt. Mẫu Cửa sổ cổ điển giữ màu của cửa sổ đăng nhập."
+
+#: includes/dashboard-lazy.php:170
+msgid "Loading…"
+msgstr "Đang tải…"
+
+#: init-user-engine.php:338
+msgid "Could not load your dashboard."
+msgstr "Không tải được bảng điều khiển."
+
+#: init-user-engine.php:339
+msgid "Try again"
+msgstr "Thử lại"
+
+#: includes/settings-page.php:455
+msgid "Lazy Mini Dashboard"
+msgstr "Tải bảng điều khiển khi cần"
+
+#: includes/settings-page.php:463
+msgid "Load the mini dashboard only when a member opens it."
+msgstr "Chỉ tải bảng điều khiển mini khi thành viên mở nó."
+
+#: includes/settings-page.php:466
+msgid "Pages print only the avatar, so they are lighter and faster to build. The dashboard is fetched when the member clicks, hovers or focuses the avatar, and uses your theme's dashboard template if it has one. The online reward countdown keeps running without opening it."
+msgstr "Trang chỉ in ảnh đại diện nên nhẹ và dựng nhanh hơn. Bảng điều khiển được tải khi thành viên bấm, rê chuột hoặc chọn vào ảnh đại diện, và dùng template bảng điều khiển của theme nếu có. Bộ đếm thời gian online vẫn chạy mà không cần mở bảng."

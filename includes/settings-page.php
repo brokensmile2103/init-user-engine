@@ -149,6 +149,7 @@ function init_plugin_suite_user_engine_sanitize_settings( $input ) {
 	$output['disable_registration'] 	 = ! empty( $input['disable_registration'] ) ? 1 : 0;
 	$output['login_after_register'] 	 = ! empty( $input['login_after_register'] ) ? 1 : 0;
 	$output['lostpass_modal']            = ! empty( $input['lostpass_modal'] ) ? 1 : 0;
+	$output['lazy_dashboard']            = ! empty( $input['lazy_dashboard'] ) ? 1 : 0; // 1.8.2
 
 	$output['turnstile_site_key']   	 = sanitize_text_field( $input['turnstile_site_key'] ?? '' );
 	$output['turnstile_secret_key'] 	 = sanitize_text_field( $input['turnstile_secret_key'] ?? '' );
@@ -446,6 +447,23 @@ function init_plugin_suite_user_engine_render_settings_page() {
 						<p class="description">
 							<?php esc_html_e( 'Uses the native WordPress password reset flow, so your site must be able to send emails. Disable it if your site has not set up email sending yet — the link will then go to the default wp-login.php page.', 'init-user-engine' ); ?><br>
 							<?php esc_html_e( 'If a Custom Lost Password URL is set below, that URL always takes priority.', 'init-user-engine' ); ?>
+						</p>
+					</td>
+				</tr>
+
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Lazy Mini Dashboard', 'init-user-engine' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox"
+								name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[lazy_dashboard]"
+								value="1"
+								<?php checked( $options['lazy_dashboard'] ?? 1, 1 ); ?>
+							/>
+							<?php esc_html_e( 'Load the mini dashboard only when a member opens it.', 'init-user-engine' ); ?>
+						</label>
+						<p class="description">
+							<?php esc_html_e( 'Pages print only the avatar, so they are lighter and faster to build. The dashboard is fetched when the member clicks, hovers or focuses the avatar, and uses your theme\'s dashboard template if it has one. The online reward countdown keeps running without opening it.', 'init-user-engine' ); ?>
 						</p>
 					</td>
 				</tr>

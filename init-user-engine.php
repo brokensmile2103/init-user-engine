@@ -3,7 +3,7 @@
  * Plugin Name: Init User Engine
  * Plugin URI: https://inithtml.com/plugin/init-user-engine/
  * Description: Lightweight, gamified user engine with EXP, wallet, check-in, VIP, inbox, and referral – powered by REST API and Vanilla JS.
- * Version: 1.8.1
+ * Version: 1.8.2
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-user-engine
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
 // Constant Definitions
 // =======================
 
-define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.1' );
+define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.2' );
 define( 'INIT_PLUGIN_SUITE_IUE_SLUG',           'init-user-engine' );
 define( 'INIT_PLUGIN_SUITE_IUE_OPTION',         'init_plugin_suite_user_engine_settings' );
 define( 'INIT_PLUGIN_SUITE_IUE_NAMESPACE',      'inituser/v1' );
@@ -47,6 +47,7 @@ require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'coin.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'cash.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'streak-restore.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'shortcode.php';
+require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'dashboard-lazy.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'rest-api.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'log.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'daily-tasks.php';
@@ -280,6 +281,9 @@ function init_plugin_suite_user_engine_enqueue_loggedin_assets() {
         'rest_url'             => esc_url_raw( rest_url( INIT_PLUGIN_SUITE_IUE_NAMESPACE ) ),
         'nonce'                => wp_create_nonce( 'wp_rest' ),
         'current_user'         => $user_id,
+        // 1.8.2: mini dashboard loaded on demand (includes/dashboard-lazy.php).
+        'lazy_dashboard'       => init_plugin_suite_user_engine_lazy_dashboard_enabled(),
+        'display_name'         => wp_get_current_user()->display_name,
         'user_coin'            => init_plugin_suite_user_engine_get_coin( $user_id ),
         'online_minutes'       => $online_minutes,
         'label_coin'           => $label_coin,
@@ -331,6 +335,9 @@ function init_plugin_suite_user_engine_enqueue_loggedin_assets() {
         ] ),
 
         'i18n' => [
+            'dashboard_load_error'     => __( 'Could not load your dashboard.', 'init-user-engine' ),
+            'dashboard_retry'          => __( 'Try again', 'init-user-engine' ),
+
             'already_checked_in'       => __( 'Checked in', 'init-user-engine' ),
             'checkin_success'          => __( 'Checked in successfully!', 'init-user-engine' ),
             'reward_claimed'           => __( 'You received your reward!', 'init-user-engine' ),

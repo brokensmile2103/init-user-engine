@@ -17,6 +17,7 @@ You get full control over user interactions: check-in, VIP purchase, Coin/EXP re
 ## Features
 
 - Shortcode `[init_user_engine]` to display avatar + modal dashboard
+- Lazy Mini Dashboard (on by default): the header prints only the avatar, the dashboard loads on click / hover / focus. Online reward countdown, unread dot and Alt + E work before it is opened
 - Frontend login & registration modal with Cloudflare Turnstile (or built-in math captcha) protection
 - Optional "Login After Register" to sign users in automatically right after they create an account (disabled by default)
 - Failed logins reopen the login modal on the current page with an inline error message, instead of redirecting to `wp-login.php`
@@ -52,7 +53,7 @@ You get full control over user interactions: check-in, VIP purchase, Coin/EXP re
 
 ### `[init_user_engine]`
 
-Outputs the avatar button and attaches the full modal dashboard.
+Outputs the avatar button and attaches the mini dashboard. With Lazy Mini Dashboard on, the dashboard is an empty placeholder until the member opens it, then comes from `GET /dashboard` (theme override of `dashboard.php` included).
 
 ## REST API Endpoints
 
@@ -81,6 +82,7 @@ Base: `/wp-json/inituser/v1/`
 - `POST /redeem-code` – Redeem gift code → returns `{ success, message, Coin, Cash }`  
 - `POST /redeem-vip-code` – Redeem a VIP code → grants VIP duration  
 - `GET  /balance` – Get the current member's Coin/Cash balance
+- `GET  /dashboard` – Mini dashboard HTML (`{ html }`), rendered from `dashboard.php`. Optional `url` = page the member is on, for active menu items
 
 ### Streak Recovery flow
 
@@ -143,6 +145,9 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `init_plugin_suite_user_engine_profile_field_limits` – Modify the max characters of profile fields
 - `init_plugin_suite_user_engine_is_user_blocked` – Decide whether a member is blocked
 - `init_plugin_suite_user_engine_blocked_message` – Modify the message shown to a blocked member at login
+- `init_plugin_suite_user_engine_lazy_dashboard` – Return `false` to print the mini dashboard in the page (as before 1.8.2)
+- `init_plugin_suite_user_engine_dashboard_args` – Modify the variables passed to `dashboard.php` when it is loaded on demand
+- `init_plugin_suite_user_engine_dashboard_placeholder` – Modify the placeholder HTML (keep `.iue-dashboard[data-iue-lazy]` and its `data-*` attributes)
 
 ### Actions
 
@@ -173,6 +178,7 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `init_plugin_suite_user_engine_user_blocked` / `_user_unblocked` – After a member is blocked / unblocked (user ID, admin ID)
 - `init_plugin_suite_user_engine_before_login_lock` / `_login_lock_before_form` / `_login_lock_after_form` – Around the Login Lock Page and its forms
 - `init_plugin_suite_user_engine_security_event` – A dangerous request was refused (endpoint, action, status, context IDs). The plugin logs nothing; a theme or security plugin can
+- `init_plugin_suite_user_engine_before_dashboard_render` – Before `GET /dashboard` renders the dashboard (user ID, page URL)
 
 ### JavaScript events
 
@@ -180,8 +186,12 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `iue:reward:claimed` – After the online reward is claimed  
 - `iue:level:up` – After a level-up  
 - `iue:balance:change` – After the Coin/Cash balance changes (`event.detail`: `{ coin, cash, changed }`)
+- `iue:dashboard:loaded` – After the lazy dashboard replaced its placeholder (`event.detail.dashboard`). Re-run code that needs dashboard elements here
 
-JS API: `window.InitUserEngineBalance` – `set()`, `get()`, `refresh()`
+JS API:
+
+- `window.InitUserEngineBalance` – `set()`, `get()`, `refresh()`
+- `window.InitUserEngineDashboard` – `load()`, `open()` (both return a Promise of the dashboard element), `isLoaded()`
 
 ### PHP helpers
 
@@ -191,6 +201,7 @@ JS API: `window.InitUserEngineBalance` – `set()`, `get()`, `refresh()`
 - `init_plugin_suite_user_engine_get_balances( $user_id )` – Current Coin and Cash  
 - `init_plugin_suite_user_engine_is_display_name_locked( $user_id )` / `_unlock_display_name( $user_id )` – Display name limit status and reset
 - `init_plugin_suite_user_engine_block_user( $user_id )` / `_unblock_user( $user_id )` / `_is_user_blocked( $user_id )` – Block a member, unblock, check
+- `init_plugin_suite_user_engine_dashboard_page_url()` – Page the member is on while `GET /dashboard` renders (empty on normal page loads), for active menu items in your `dashboard.php`
 
 ## Installation
 
@@ -201,6 +212,7 @@ JS API: `window.InitUserEngineBalance` – `set()`, `get()`, `refresh()`
 5. Optional: enable streak recovery in **Init User Engine → Settings → Streak Recovery**  
 6. Optional: set a display name change limit in **Init User Engine → Settings → Display Name**
 7. Optional: make the site members-only in **Init User Engine → Login Lock Page**
+8. Optional: turn off **Lazy Mini Dashboard** in **Init User Engine → Settings → General** if your theme's JS reads the dashboard on page load and has not been updated for `iue:dashboard:loaded`
 
 ## License
 

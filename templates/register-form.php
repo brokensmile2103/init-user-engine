@@ -50,6 +50,13 @@
 		<?php endif; ?>
 	<?php endif; ?>
 
+	<?php
+	// 1.8.4: "I agree to the Privacy Policy" checkbox (only when a Privacy Policy page is published).
+	if ( function_exists( 'init_plugin_suite_user_engine_register_privacy_field' ) ) {
+		init_plugin_suite_user_engine_register_privacy_field();
+	}
+	?>
+
 	<p class="iue-form-group iue-register-submit">
 		<button type="submit" class="iue-submit">
 			<?php esc_html_e( 'Register', 'init-user-engine' ); ?>

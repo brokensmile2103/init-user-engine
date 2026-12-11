@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -261,6 +261,14 @@ Go to **Users → Init User Engine → Send Notification** in wp-admin.
 You can search users, customize message type, link, priority, and even set expiration.
 
 == Changelog ==
+
+= 1.8.4 – December 12, 2026 =
+- New: **Privacy Policy checkbox** on the register form. When the site has a published Privacy Policy page (Settings → Privacy), a "I have read and agree to the Privacy Policy" checkbox appears above the Register button, with a link to the page (opens in a new tab, using the page's own title). Nothing changes on sites without a published page
+- Registration is refused until the box is ticked, both in the form and in `POST /inituser/v1/register` (new field `privacy_consent`, error code `privacy_required`), so the check cannot be skipped
+- Works in the popup window and on every Login Lock Page design, in light and dark mode
+- Theme overrides of `register-form.php` made before 1.8.4 get the checkbox added by `guest.js`, so registrations keep working; to place it yourself, call `init_plugin_suite_user_engine_register_privacy_field()` before the submit button
+- New (developers): filter `init_plugin_suite_user_engine_register_privacy_policy` (change the page `url` / `title`, or return null to hide the checkbox and stop requiring it)
+- Translations: POT file updated, Vietnamese translation updated
 
 = 1.8.3 – December 11, 2026 =
 - New: **Export & Erase Personal Data** – WordPress's Tools → Export Personal Data / Erase Personal Data now cover Init User Engine: account and progress, profile, VIP purchases, Coin/Cash history, EXP history, inbox, and gift / VIP codes the member used or was given (histories are exported page by page, so members with a lot of data never time out)

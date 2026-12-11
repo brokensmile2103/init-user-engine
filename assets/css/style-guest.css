@@ -131,6 +131,34 @@
 	vertical-align: middle;
 }
 
+/* ==== Privacy Policy consent (Register, 1.8.4) ==== */
+.iue-register-privacy {
+	margin: 0 0 20px;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #444;
+}
+.iue-register-privacy label {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	font-weight: normal;
+	cursor: pointer;
+}
+.iue-register-privacy input[type="checkbox"] {
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	margin: 3px 0 0;
+	accent-color: var(--iue-theme-color);
+	cursor: pointer;
+}
+.iue-register-privacy a {
+	color: var(--iue-theme-color);
+	text-decoration: underline;
+}
+
 /* ==== Submit Button (Login + Register + Lost Password) ==== */
 .iue-login-form input[type="submit"],
 .iue-login-form .login-submit input[type="submit"],
@@ -347,6 +375,9 @@
 #init-user-engine-login-modal.dark .iue-login-form .login-remember,
 #init-user-engine-login-modal.dark .iue-reset-link a {
 	color: #666;
+}
+#init-user-engine-login-modal.dark .iue-register-privacy {
+	color: #aaa;
 }
 #init-user-engine-login-modal.dark .iue-reset-link a:hover {
 	color: #999;

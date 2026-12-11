@@ -3,7 +3,7 @@
  * Plugin Name: Init User Engine
  * Plugin URI: https://inithtml.com/plugin/init-user-engine/
  * Description: Lightweight, gamified user engine with EXP, wallet, check-in, VIP, inbox, and referral – powered by REST API and Vanilla JS.
- * Version: 1.8.3
+ * Version: 1.8.4
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-user-engine
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
 // Constant Definitions
 // =======================
 
-define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.3' );
+define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.4' );
 define( 'INIT_PLUGIN_SUITE_IUE_SLUG',           'init-user-engine' );
 define( 'INIT_PLUGIN_SUITE_IUE_OPTION',         'init_plugin_suite_user_engine_settings' );
 define( 'INIT_PLUGIN_SUITE_IUE_NAMESPACE',      'inituser/v1' );
@@ -133,8 +133,14 @@ function init_plugin_suite_user_engine_enqueue_guest_assets() {
         true
     );
 
+    // 1.8.4: Privacy Policy consent on the register form (null when there is no published page).
+    $privacy_policy = function_exists( 'init_plugin_suite_user_engine_register_privacy_policy' ) ? init_plugin_suite_user_engine_register_privacy_policy() : null;
+
     wp_localize_script( 'init-user-engine-guest', 'InitUserEngineData', [
         'rest_url' => esc_url_raw( rest_url( INIT_PLUGIN_SUITE_IUE_NAMESPACE ) ),
+        'privacy'  => $privacy_policy ? [
+            'label' => init_plugin_suite_user_engine_register_privacy_label( $privacy_policy ),
+        ] : null,
         'i18n'     => [
             'title_login'          => __( 'Login', 'init-user-engine' ),
             'title_register'       => __( 'Register', 'init-user-engine' ),
@@ -148,6 +154,7 @@ function init_plugin_suite_user_engine_enqueue_guest_assets() {
             'email_invalid'        => __( 'Please enter a valid email address.', 'init-user-engine' ),
             'password_too_short'   => __( 'Password must be at least 6 characters.', 'init-user-engine' ),
             'password_weak'        => __( 'Password must contain both letters and numbers.', 'init-user-engine' ),
+            'privacy_required'     => __( 'Please agree to the Privacy Policy to register.', 'init-user-engine' ),
             'captcha_required'     => __( 'Please complete the captcha.', 'init-user-engine' ),
             'captcha_not_loaded'   => __( 'Captcha not loaded. Please wait...', 'init-user-engine' ),
             'captcha_expired'      => __( 'Captcha expired. Loading new one...', 'init-user-engine' ),

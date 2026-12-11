@@ -329,6 +329,26 @@ body.iue-login-lock:has(.iue-lock--scheme-dark) {
 	cursor: pointer;
 }
 
+.iue-lock .iue-lock-form .iue-register-privacy {
+	margin: 4px 0 18px;
+}
+
+.iue-lock .iue-lock-form .iue-register-privacy label {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	color: var(--iue-lock-muted);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.5;
+	cursor: pointer;
+}
+
+.iue-lock .iue-register-privacy a {
+	color: var(--iue-lock-accent, var(--iue-theme-color));
+}
+
 .iue-lock .iue-login-form input[type="submit"],
 .iue-lock .iue-register-form button.iue-submit,
 .iue-lock .iue-lostpassword-form button.iue-submit {

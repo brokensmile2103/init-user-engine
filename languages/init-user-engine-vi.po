@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.3\n"
+"Project-Id-Version: Init User Engine 1.8.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
-"POT-Creation-Date: 2026-12-03T18:07:33+00:00\n"
-"PO-Revision-Date: 2026-12-04T00:00:00+07:00\n"
+"POT-Creation-Date: 2026-12-12T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-12-12T00:00:00+07:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: vi\n"
@@ -111,7 +111,7 @@ msgstr "Đang chờ"
 msgid "Running"
 msgstr "Đang chạy"
 
-#: includes/bulk-jobs.php:1173 init-user-engine.php:374
+#: includes/bulk-jobs.php:1173 init-user-engine.php:381
 msgid "Done"
 msgstr "Hoàn tất"
 
@@ -206,11 +206,11 @@ msgstr "Dừng tác vụ này? Những thành viên đã được xử lý vẫn
 msgid "Cancel"
 msgstr "Huỷ"
 
-#: includes/cash.php:86 includes/cash.php:218 includes/referral.php:108 includes/rest-api.php:1225 includes/rest-api.php:1230 includes/rest-api.php:1269 includes/rest-api.php:1274
+#: includes/cash.php:86 includes/cash.php:218 includes/referral.php:108 includes/rest-api.php:1233 includes/rest-api.php:1238 includes/rest-api.php:1277 includes/rest-api.php:1282
 msgid "Unauthorized"
 msgstr "Chưa xác thực"
 
-#: includes/cash.php:98 includes/cash.php:230 init-user-engine.php:448
+#: includes/cash.php:98 includes/cash.php:230 init-user-engine.php:455
 msgid "Exchange is currently disabled."
 msgstr "Tính năng đổi tiền hiện đang tắt."
 
@@ -602,12 +602,12 @@ msgid "User ID #%d (not found)"
 msgstr "Người dùng #%d (không tồn tại)"
 
 #. translators: 1: Field label (e.g. Bio). 2: Maximum number of characters.
-#: includes/profile-security.php:151 init-user-engine.php:489
+#: includes/profile-security.php:151 init-user-engine.php:496
 #, php-format
 msgid "%1$s is too long (maximum %2$d characters)."
 msgstr "%1$s quá dài (tối đa %2$d ký tự)."
 
-#: includes/profile-security.php:197 includes/rest-api.php:1286
+#: includes/profile-security.php:197 includes/rest-api.php:1294
 msgid "Invalid profile data."
 msgstr "Dữ liệu hồ sơ không hợp lệ."
 
@@ -627,7 +627,7 @@ msgstr "%1$s phải là liên kết tới %2$s."
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr "Thao tác quá nhiều lần. Vui lòng đợi một lát rồi thử lại."
 
-#: includes/profile-security.php:567 includes/rest-api.php:471 init-user-engine.php:147
+#: includes/profile-security.php:567 includes/rest-api.php:479 init-user-engine.php:153
 msgid "Password must be at least 6 characters."
 msgstr "Mật khẩu phải có ít nhất 6 ký tự."
 
@@ -637,7 +637,7 @@ msgstr "Mật khẩu phải có ít nhất 6 ký tự."
 msgid "Password is too long (maximum %d characters)."
 msgstr "Mật khẩu quá dài (tối đa %d ký tự)."
 
-#: includes/profile-security.php:582 includes/rest-api.php:475 init-user-engine.php:148
+#: includes/profile-security.php:582 includes/rest-api.php:483 init-user-engine.php:154
 msgid "Password must contain both letters and numbers."
 msgstr "Mật khẩu phải chứa cả chữ cái và số."
 
@@ -649,7 +649,7 @@ msgstr "Mật khẩu mới phải khác mật khẩu hiện tại."
 msgid "Too many wrong passwords. Please try again in 15 minutes, or use \"Lost password\"."
 msgstr "Nhập sai mật khẩu quá nhiều lần. Vui lòng thử lại sau 15 phút, hoặc dùng \"Quên mật khẩu\"."
 
-#: includes/profile-security.php:645 init-user-engine.php:486
+#: includes/profile-security.php:645 init-user-engine.php:493
 msgid "Please enter your current password to set a new one."
 msgstr "Vui lòng nhập mật khẩu hiện tại để đặt mật khẩu mới."
 
@@ -679,23 +679,23 @@ msgstr "Bạn đã nhận được một mã quy đổi!"
 msgid "You have been assigned a redeem code: %s. You can use it in the Redeem section."
 msgstr "Bạn đã được cấp một mã quy đổi: %s. Bạn có thể sử dụng tại phần Đổi mã."
 
-#: includes/redeem-codes-handler.php:287 init-user-engine.php:528
+#: includes/redeem-codes-handler.php:287 init-user-engine.php:535
 msgid "Please enter a redeem code."
 msgstr "Vui lòng nhập mã."
 
-#: includes/redeem-codes-handler.php:314 init-user-engine.php:522
+#: includes/redeem-codes-handler.php:314 init-user-engine.php:529
 msgid "Invalid redeem code."
 msgstr "Mã không hợp lệ."
 
-#: includes/redeem-codes-handler.php:324 includes/vip-codes-handler.php:322 init-user-engine.php:524
+#: includes/redeem-codes-handler.php:324 includes/vip-codes-handler.php:322 init-user-engine.php:531
 msgid "This code is not active yet."
 msgstr "Mã chưa đến thời gian sử dụng."
 
-#: includes/redeem-codes-handler.php:332 includes/vip-codes-handler.php:330 init-user-engine.php:523
+#: includes/redeem-codes-handler.php:332 includes/vip-codes-handler.php:330 init-user-engine.php:530
 msgid "This code has expired."
 msgstr "Mã đã hết hạn."
 
-#: includes/redeem-codes-handler.php:342 includes/vip-codes-handler.php:340 init-user-engine.php:527
+#: includes/redeem-codes-handler.php:342 includes/vip-codes-handler.php:340 init-user-engine.php:534
 msgid "This code is assigned to another user."
 msgstr "Mã này dành cho người dùng khác."
 
@@ -703,11 +703,11 @@ msgstr "Mã này dành cho người dùng khác."
 msgid "You have already used this code."
 msgstr "Bạn đã sử dụng mã này rồi."
 
-#: includes/redeem-codes-handler.php:373 includes/vip-codes-handler.php:403 init-user-engine.php:526
+#: includes/redeem-codes-handler.php:373 includes/vip-codes-handler.php:403 init-user-engine.php:533
 msgid "This code has already been used up."
 msgstr "Mã này đã hết số lần sử dụng."
 
-#: includes/redeem-codes-handler.php:394 includes/vip-codes-handler.php:424 init-user-engine.php:525
+#: includes/redeem-codes-handler.php:394 includes/vip-codes-handler.php:424 init-user-engine.php:532
 msgid "This code has already been used."
 msgstr "Mã này đã được sử dụng."
 
@@ -728,7 +728,7 @@ msgstr "Đổi mã thành công"
 msgid "You received: %s."
 msgstr "Bạn đã nhận: %s."
 
-#: includes/redeem-codes-handler.php:471 includes/redeem-codes-handler.php:488 includes/vip-codes-handler.php:500 init-user-engine.php:519
+#: includes/redeem-codes-handler.php:471 includes/redeem-codes-handler.php:488 includes/vip-codes-handler.php:500 init-user-engine.php:526
 msgid "Redeem successful!"
 msgstr "Đổi mã thành công!"
 
@@ -1028,132 +1028,132 @@ msgstr "Tính năng đăng ký hiện đang tắt."
 msgid "Bot submission detected."
 msgstr "Đã phát hiện gửi dữ liệu tự động (bot)."
 
-#: includes/rest-api.php:446
+#: includes/rest-api.php:454
 msgid "Too many registration attempts. Please try again later."
 msgstr "Bạn đã thử đăng ký quá nhiều lần. Vui lòng thử lại sau."
 
-#: includes/rest-api.php:451 init-user-engine.php:144
+#: includes/rest-api.php:459 init-user-engine.php:150
 msgid "Username must be at least 3 characters."
 msgstr "Tên người dùng phải có ít nhất 3 ký tự."
 
-#: includes/rest-api.php:455 init-user-engine.php:145
+#: includes/rest-api.php:463 init-user-engine.php:151
 msgid "Username can only contain letters, numbers and underscores."
 msgstr "Tên người dùng chỉ được chứa chữ cái, số và dấu gạch dưới."
 
-#: includes/rest-api.php:459 init-user-engine.php:146
+#: includes/rest-api.php:467 init-user-engine.php:152
 msgid "Please enter a valid email address."
 msgstr "Vui lòng nhập địa chỉ email hợp lệ."
 
-#: includes/rest-api.php:463
+#: includes/rest-api.php:471
 msgid "Username already exists."
 msgstr "Tên người dùng đã tồn tại."
 
-#: includes/rest-api.php:467
+#: includes/rest-api.php:475
 msgid "Email already registered."
 msgstr "Email này đã được đăng ký."
 
-#: includes/rest-api.php:523 init-user-engine.php:143
+#: includes/rest-api.php:531 init-user-engine.php:149
 msgid "Welcome! Logging you in…"
 msgstr "Chào mừng! Đang đăng nhập cho bạn…"
 
-#: includes/rest-api.php:524
+#: includes/rest-api.php:532
 msgid "Registration successful. You can now log in."
 msgstr "Đăng ký thành công. Bạn có thể đăng nhập ngay bây giờ."
 
-#: includes/rest-api.php:532 init-user-engine.php:149
+#: includes/rest-api.php:540 init-user-engine.php:155
 msgid "Please complete the captcha."
 msgstr "Vui lòng hoàn tất captcha."
 
-#: includes/rest-api.php:538
+#: includes/rest-api.php:546
 msgid "Invalid captcha token."
 msgstr "Mã captcha không hợp lệ."
 
-#: includes/rest-api.php:545
+#: includes/rest-api.php:553
 msgid "Captcha has expired. Please try again."
 msgstr "Captcha đã hết hạn. Vui lòng thử lại."
 
-#: includes/rest-api.php:551
+#: includes/rest-api.php:559
 msgid "Too many captcha attempts. Please get a new one."
 msgstr "Bạn đã thử captcha quá nhiều lần. Vui lòng lấy captcha mới."
 
-#: includes/rest-api.php:560
+#: includes/rest-api.php:568
 msgid "Incorrect captcha answer. Please try again."
 msgstr "Câu trả lời captcha không đúng. Vui lòng thử lại."
 
-#: includes/rest-api.php:567
+#: includes/rest-api.php:575
 msgid "Captcha validation failed. Please try again."
 msgstr "Xác thực captcha thất bại. Vui lòng thử lại."
 
-#: includes/rest-api.php:600
+#: includes/rest-api.php:608
 msgid "Another check-in is in progress. Please wait a moment."
 msgstr "Một lượt điểm danh khác đang được xử lý. Vui lòng đợi một chút."
 
 #. translators: %d is streak days
-#: includes/rest-api.php:713
+#: includes/rest-api.php:721
 #, php-format
 msgid "You reached a %d-day check-in streak!"
 msgstr "Chuỗi điểm danh của bạn đã đạt %d ngày!"
 
-#: includes/rest-api.php:714
+#: includes/rest-api.php:722
 msgid "Your consistency is impressive! We just sent you a bonus reward."
 msgstr "Sự kiên trì của bạn thật ấn tượng! Chúng tôi vừa gửi phần thưởng thêm cho bạn."
 
-#: includes/rest-api.php:921
+#: includes/rest-api.php:929
 msgid "You are not allowed to upload an avatar."
 msgstr "Bạn không được phép tải lên ảnh đại diện."
 
-#: includes/rest-api.php:929
+#: includes/rest-api.php:937
 msgid "No file uploaded."
 msgstr "Chưa có tệp nào được tải lên."
 
 #. translators: %s = max size in MB
 #. translators: %s = max upload size in MB
-#: includes/rest-api.php:952 init-user-engine.php:470
+#: includes/rest-api.php:960 init-user-engine.php:477
 #, php-format
 msgid "Image too large (max %sMB)"
 msgstr "Ảnh quá lớn (tối đa %sMB)"
 
-#: includes/rest-api.php:1048
+#: includes/rest-api.php:1056
 msgid "Could not save original file."
 msgstr "Không thể lưu tệp gốc."
 
-#: includes/rest-api.php:1177
+#: includes/rest-api.php:1185
 msgid "Avatar removal is locked for review."
 msgstr "Việc xoá ảnh đại diện đang bị khoá để chờ xét duyệt."
 
-#: includes/rest-api.php:1190
+#: includes/rest-api.php:1198
 msgid "You are not allowed to remove the avatar."
 msgstr "Bạn không được phép xoá ảnh đại diện."
 
-#: includes/rest-api.php:1302
+#: includes/rest-api.php:1310
 msgid "Spam detected."
 msgstr "Đã phát hiện spam."
 
-#: includes/rest-api.php:1318 includes/rest-api.php:1343 init-user-engine.php:503 init-user-engine.php:505
+#: includes/rest-api.php:1326 includes/rest-api.php:1351 init-user-engine.php:510 init-user-engine.php:512
 msgid "Please enter a valid date of birth."
 msgstr "Vui lòng nhập ngày sinh hợp lệ."
 
-#: includes/rest-api.php:1330 init-user-engine.php:504
+#: includes/rest-api.php:1338 init-user-engine.php:511
 msgid "Date of birth cannot be in the future."
 msgstr "Ngày sinh không được ở trong tương lai."
 
-#: includes/rest-api.php:1365 includes/settings-page.php:454 includes/settings-page.php:486 init-user-engine.php:478
+#: includes/rest-api.php:1373 includes/settings-page.php:454 includes/settings-page.php:486 init-user-engine.php:485
 msgid "Display Name"
 msgstr "Tên hiển thị"
 
-#: includes/rest-api.php:1373 includes/settings-page.php:487 init-user-engine.php:480
+#: includes/rest-api.php:1381 includes/settings-page.php:487 init-user-engine.php:487
 msgid "Bio"
 msgstr "Giới thiệu"
 
-#: includes/rest-api.php:1390
+#: includes/rest-api.php:1398
 msgid "Website"
 msgstr "Website"
 
-#: includes/rest-api.php:1406
+#: includes/rest-api.php:1414
 msgid "Please choose a valid gender."
 msgstr "Vui lòng chọn giới tính hợp lệ."
 
-#: includes/rest-api.php:1463 init-user-engine.php:509
+#: includes/rest-api.php:1471 init-user-engine.php:516
 msgid "Could not update profile."
 msgstr "Không thể cập nhật hồ sơ."
 
@@ -1161,7 +1161,7 @@ msgstr "Không thể cập nhật hồ sơ."
 msgid "User Engine"
 msgstr "User Engine"
 
-#: includes/settings-page.php:18 includes/settings-page.php:19 init-user-engine.php:550
+#: includes/settings-page.php:18 includes/settings-page.php:19 init-user-engine.php:557
 msgid "Settings"
 msgstr "Cài đặt"
 
@@ -1705,7 +1705,7 @@ msgstr "Tặng EXP sau khi online đủ thời gian."
 msgid "Cash rewarded for being active online."
 msgstr "Tặng Cash khi hoạt động online."
 
-#: includes/settings-page.php:930 init-user-engine.php:365 templates/dashboard.php:101
+#: includes/settings-page.php:930 init-user-engine.php:372 templates/dashboard.php:101
 msgid "Daily Tasks"
 msgstr "Nhiệm vụ hàng ngày"
 
@@ -1745,7 +1745,7 @@ msgstr "Thưởng hoàn thành tất cả"
 msgid "Goal"
 msgstr "Mục tiêu"
 
-#: includes/settings-page.php:982 includes/user-metabox.php:158 init-user-engine.php:444
+#: includes/settings-page.php:982 includes/user-metabox.php:158 init-user-engine.php:451
 msgid "EXP"
 msgstr "EXP"
 
@@ -1933,7 +1933,7 @@ msgstr "Cash cho người mới"
 msgid "Cash given to new user (rarely used)."
 msgstr "Cash tặng cho người mới (hiếm dùng)."
 
-#: includes/settings-page.php:1305 init-user-engine.php:378 templates/dashboard.php:90
+#: includes/settings-page.php:1305 init-user-engine.php:385 templates/dashboard.php:90
 msgid "Inbox"
 msgstr "Hộp thư"
 
@@ -1972,7 +1972,7 @@ msgstr "Chi phí giữ chuỗi đã thay đổi. Vui lòng thử lại."
 #. translators: %s is the coin label (e.g., Coin, Xu).
 #. translators: %s is the currency label (e.g., Coin, Cash).
 #. translators: %s = currency label (e.g. Coin, Cash)
-#: includes/streak-restore.php:190 includes/wallet.php:656 init-user-engine.php:356 init-user-engine.php:421 init-user-engine.php:462 init-user-engine.php:463
+#: includes/streak-restore.php:190 includes/wallet.php:656 init-user-engine.php:363 init-user-engine.php:428 init-user-engine.php:469 init-user-engine.php:470
 #, php-format
 msgid "Not enough %s."
 msgstr "Không đủ %s."
@@ -2217,7 +2217,7 @@ msgstr "Số liệu đang được tính ở chế độ nền. Vui lòng quay l
 msgid "View Full Statistics"
 msgstr "Xem toàn bộ thống kê"
 
-#: includes/tools/inbox-statistics.php:713 includes/user-metabox.php:338 init-user-engine.php:383
+#: includes/tools/inbox-statistics.php:713 includes/user-metabox.php:338 init-user-engine.php:390
 msgid "Unread"
 msgstr "Chưa đọc"
 
@@ -2371,7 +2371,7 @@ msgstr "Vô hiệu"
 msgid "Delete this unused code permanently?"
 msgstr "Xoá vĩnh viễn mã chưa sử dụng này?"
 
-#: includes/tools/redeem-codes.php:383 includes/tools/vip-codes.php:378 init-user-engine.php:391
+#: includes/tools/redeem-codes.php:383 includes/tools/vip-codes.php:378 init-user-engine.php:398
 msgid "Delete"
 msgstr "Xoá"
 
@@ -2403,7 +2403,7 @@ msgstr "Thời gian"
 msgid "Meta"
 msgstr "Meta"
 
-#: includes/tools/redeem-codes.php:462 includes/tools/vip-codes.php:456 init-user-engine.php:445
+#: includes/tools/redeem-codes.php:462 includes/tools/vip-codes.php:456 init-user-engine.php:452
 msgid "Unknown"
 msgstr "Không rõ"
 
@@ -2543,7 +2543,7 @@ msgstr "Nạp tiền thành công."
 msgid "Top-up queued for %s members. It runs in the background in small batches; progress is shown below."
 msgstr "Đã xếp hàng nạp tiền cho %s thành viên. Tác vụ chạy nền theo từng lô nhỏ; tiến độ hiển thị bên dưới."
 
-#: includes/tools/topup.php:226 init-user-engine.php:450
+#: includes/tools/topup.php:226 init-user-engine.php:457
 msgid "Amount"
 msgstr "Số lượng"
 
@@ -2932,7 +2932,7 @@ msgstr "Không thể phân tích phản hồi xác thực captcha."
 msgid "Captcha expired or already used. Please refresh and try again."
 msgstr "Captcha đã hết hạn hoặc đã được sử dụng. Vui lòng tải lại và thử lại."
 
-#: includes/utils.php:527 init-user-engine.php:170
+#: includes/utils.php:527 init-user-engine.php:177
 msgid "Captcha verification failed. Please try again."
 msgstr "Xác thực captcha thất bại. Vui lòng thử lại."
 
@@ -2972,7 +2972,7 @@ msgstr "Đã sử dụng Mã VIP"
 msgid "You received %d day(s) of VIP membership."
 msgstr "Bạn đã nhận được %d ngày thành viên VIP."
 
-#: includes/vip-codes-handler.php:517 init-user-engine.php:535
+#: includes/vip-codes-handler.php:517 init-user-engine.php:542
 msgid "VIP code redeemed successfully!"
 msgstr "Sử dụng mã VIP thành công!"
 
@@ -3126,640 +3126,640 @@ msgstr "Các dòng được ghi bằng WP-Cron. Nếu site chạy WP-Cron bằng
 msgid "Write buffered logs now"
 msgstr "Ghi bộ đệm xuống ngay"
 
-#: init-user-engine.php:137 init-user-engine.php:192 templates/login-lock/form.php:24
+#: init-user-engine.php:140 init-user-engine.php:199 templates/login-lock/form.php:24
 msgid "Login"
 msgstr "Đăng nhập"
 
-#: init-user-engine.php:138 templates/register-form.php:55
+#: init-user-engine.php:144 templates/register-form.php:62
 msgid "Register"
 msgstr "Đăng ký"
 
-#: init-user-engine.php:139
+#: init-user-engine.php:145
 msgid "Back to login"
 msgstr "Quay lại đăng nhập"
 
-#: init-user-engine.php:140 templates/login-form.php:50 templates/login-form.php:54
+#: init-user-engine.php:146 templates/login-form.php:50 templates/login-form.php:54
 msgid "Create a new account"
 msgstr "Tạo tài khoản mới"
 
-#: init-user-engine.php:141
+#: init-user-engine.php:147
 msgid "Registering..."
 msgstr "Đang đăng ký..."
 
-#: init-user-engine.php:142
+#: init-user-engine.php:148
 msgid "Welcome! You can now log in."
 msgstr "Chào mừng! Bạn có thể đăng nhập ngay."
 
-#: init-user-engine.php:150
+#: init-user-engine.php:156
 msgid "Captcha not loaded. Please wait..."
 msgstr "Captcha chưa tải xong. Vui lòng chờ..."
 
-#: init-user-engine.php:151
+#: init-user-engine.php:158
 msgid "Captcha expired. Loading new one..."
 msgstr "Captcha đã hết hạn. Đang tải captcha mới..."
 
-#: init-user-engine.php:152
+#: init-user-engine.php:159
 msgid "Too many attempts. Please wait before trying again."
 msgstr "Bạn đã thử quá nhiều lần. Vui lòng chờ trước khi thử lại."
 
-#: init-user-engine.php:153
+#: init-user-engine.php:160
 msgid "Registration failed"
 msgstr "Đăng ký thất bại"
 
-#: init-user-engine.php:154 templates/lostpassword-form.php:25
+#: init-user-engine.php:161 templates/lostpassword-form.php:25
 msgid "Username or Email Address"
 msgstr "Tên đăng nhập hoặc địa chỉ email"
 
-#: init-user-engine.php:155 templates/register-form.php:17
+#: init-user-engine.php:162 templates/register-form.php:17
 msgid "Password"
 msgstr "Mật khẩu"
 
-#: init-user-engine.php:156
+#: init-user-engine.php:163
 msgid "This username does not exist."
 msgstr "Tên đăng nhập này không tồn tại."
 
-#: init-user-engine.php:157
+#: init-user-engine.php:164
 msgid "This email address is not registered."
 msgstr "Địa chỉ email này chưa được đăng ký."
 
-#: init-user-engine.php:158
+#: init-user-engine.php:165
 msgid "Incorrect password. Please try again."
 msgstr "Sai mật khẩu. Vui lòng thử lại."
 
-#: init-user-engine.php:159
+#: init-user-engine.php:166
 msgid "Please enter your username or email address."
 msgstr "Vui lòng nhập tên đăng nhập hoặc địa chỉ email."
 
-#: init-user-engine.php:160
+#: init-user-engine.php:167
 msgid "Please enter your password."
 msgstr "Vui lòng nhập mật khẩu."
 
-#: init-user-engine.php:162
+#: init-user-engine.php:169
 msgid "Incorrect username or password. Please try again."
 msgstr "Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại."
 
-#: init-user-engine.php:163
+#: init-user-engine.php:170
 msgid "Lost Password"
 msgstr "Quên mật khẩu"
 
-#: init-user-engine.php:164 init-user-engine.php:454 init-user-engine.php:517
+#: init-user-engine.php:171 init-user-engine.php:461 init-user-engine.php:524
 msgid "Processing..."
 msgstr "Đang xử lý..."
 
-#: init-user-engine.php:165
+#: init-user-engine.php:172
 msgid "Check your email for the confirmation link to reset your password."
 msgstr "Vui lòng kiểm tra email để nhận liên kết xác nhận đặt lại mật khẩu."
 
-#: init-user-engine.php:166
+#: init-user-engine.php:173
 msgid "Please enter a username or email address."
 msgstr "Vui lòng nhập tên đăng nhập hoặc địa chỉ email."
 
-#: init-user-engine.php:167
+#: init-user-engine.php:174
 msgid "There is no account with that username or email address."
 msgstr "Không có tài khoản nào với tên đăng nhập hoặc địa chỉ email này."
 
-#: init-user-engine.php:168
+#: init-user-engine.php:175
 msgid "The email could not be sent. Please contact the site administrator."
 msgstr "Không thể gửi email. Vui lòng liên hệ quản trị viên website."
 
-#: init-user-engine.php:169
+#: init-user-engine.php:176
 msgid "Password reset is not allowed for this account."
 msgstr "Tài khoản này không được phép đặt lại mật khẩu."
 
-#: init-user-engine.php:171
+#: init-user-engine.php:178
 msgid "Could not process your request. Please try again."
 msgstr "Không thể xử lý yêu cầu của bạn. Vui lòng thử lại."
 
-#: init-user-engine.php:334
+#: init-user-engine.php:341
 msgid "Checked in"
 msgstr "Đã điểm danh"
 
-#: init-user-engine.php:335
+#: init-user-engine.php:342
 msgid "Checked in successfully!"
 msgstr "Điểm danh thành công!"
 
-#: init-user-engine.php:336
+#: init-user-engine.php:343
 msgid "You received your reward!"
 msgstr "Bạn đã nhận phần thưởng!"
 
-#: init-user-engine.php:337
+#: init-user-engine.php:344
 msgid "Still too early to claim!"
 msgstr "Chưa đến lúc nhận thưởng!"
 
-#: init-user-engine.php:338
+#: init-user-engine.php:345
 msgid "Checking in..."
 msgstr "Đang điểm danh..."
 
-#: init-user-engine.php:340
+#: init-user-engine.php:347
 msgid "Keep Your Streak"
 msgstr "Giữ chuỗi điểm danh"
 
 #. translators: %s = currency label (e.g. Coin, Xu)
-#: init-user-engine.php:343
+#: init-user-engine.php:350
 #, php-format
 msgid "You missed a few days. Spend %s to keep your streak going, or check in now and start over."
 msgstr "Bạn đã bỏ lỡ vài ngày. Dùng %s để giữ chuỗi điểm danh, hoặc điểm danh ngay và bắt đầu lại từ đầu."
 
-#: init-user-engine.php:346
+#: init-user-engine.php:353
 msgid "Current streak"
 msgstr "Chuỗi hiện tại"
 
-#: init-user-engine.php:347
+#: init-user-engine.php:354
 msgid "Missed days"
 msgstr "Số ngày bỏ lỡ"
 
-#: init-user-engine.php:348
+#: init-user-engine.php:355
 msgid "Cost"
 msgstr "Chi phí"
 
-#: init-user-engine.php:349
+#: init-user-engine.php:356
 msgid "Your balance"
 msgstr "Số dư của bạn"
 
-#: init-user-engine.php:350
+#: init-user-engine.php:357
 msgid "Free"
 msgstr "Miễn phí"
 
-#: init-user-engine.php:351
+#: init-user-engine.php:358
 msgid "Keep Streak"
 msgstr "Giữ chuỗi"
 
-#: init-user-engine.php:352
+#: init-user-engine.php:359
 msgid "Reset Streak & Check In"
 msgstr "Đặt lại chuỗi & điểm danh"
 
-#: init-user-engine.php:353
+#: init-user-engine.php:360
 msgid "Choosing to reset still checks you in today, but your streak restarts from 1."
 msgstr "Nếu chọn đặt lại, bạn vẫn được điểm danh hôm nay nhưng chuỗi sẽ bắt đầu lại từ 1."
 
-#: init-user-engine.php:359
+#: init-user-engine.php:366
 msgid "Streak kept and checked in successfully!"
 msgstr "Đã giữ chuỗi và điểm danh thành công!"
 
-#: init-user-engine.php:361 init-user-engine.php:394
+#: init-user-engine.php:368 init-user-engine.php:401
 msgid "All messages marked as read."
 msgstr "Đã đánh dấu tất cả là đã đọc."
 
-#: init-user-engine.php:362 init-user-engine.php:395
+#: init-user-engine.php:369 init-user-engine.php:402
 msgid "All messages deleted."
 msgstr "Đã xoá tất cả tin nhắn."
 
-#: init-user-engine.php:363
+#: init-user-engine.php:370
 msgid "Error!"
 msgstr "Lỗi!"
 
-#: init-user-engine.php:364 templates/dashboard.php:111
+#: init-user-engine.php:371 templates/dashboard.php:111
 msgid "Transaction History"
 msgstr "Lịch sử giao dịch"
 
-#: init-user-engine.php:366
+#: init-user-engine.php:373
 msgid "No daily tasks found."
 msgstr "Không có nhiệm vụ nào."
 
-#: init-user-engine.php:367
+#: init-user-engine.php:374
 msgid "Failed to load daily tasks."
 msgstr "Tải nhiệm vụ thất bại."
 
 #. translators: %1$d: tasks done, %2$d: total tasks. Keep the placeholders.
-#: init-user-engine.php:369
+#: init-user-engine.php:376
 #, php-format
 msgid "%1$d/%2$d done today"
 msgstr "Hôm nay đã xong %1$d/%2$d"
 
-#: init-user-engine.php:370
+#: init-user-engine.php:377
 msgid "Tasks reset at midnight."
 msgstr "Nhiệm vụ làm mới lúc nửa đêm."
 
-#: init-user-engine.php:371
+#: init-user-engine.php:378
 msgid "Claim"
 msgstr "Nhận"
 
-#: init-user-engine.php:372
+#: init-user-engine.php:379
 msgid "Claim all"
 msgstr "Nhận tất cả"
 
-#: init-user-engine.php:373
+#: init-user-engine.php:380
 msgid "Claimed"
 msgstr "Đã nhận"
 
-#: init-user-engine.php:375
+#: init-user-engine.php:382
 msgid "Auto"
 msgstr "Tự động"
 
-#: init-user-engine.php:376
+#: init-user-engine.php:383
 msgid "Go"
 msgstr "Đi đến"
 
-#: init-user-engine.php:377
+#: init-user-engine.php:384
 msgid "Reward claimed!"
 msgstr "Đã nhận thưởng!"
 
-#: init-user-engine.php:379
+#: init-user-engine.php:386
 msgid "No messages in your inbox."
 msgstr "Không có tin nhắn nào trong hộp thư của bạn."
 
-#: init-user-engine.php:380
+#: init-user-engine.php:387
 msgid "No messages in this category."
 msgstr "Không có tin nhắn trong mục này."
 
-#: init-user-engine.php:381
+#: init-user-engine.php:388
 msgid "View all messages"
 msgstr "Xem tất cả tin nhắn"
 
-#: init-user-engine.php:382
+#: init-user-engine.php:389
 msgid "All"
 msgstr "Tất cả"
 
-#: init-user-engine.php:384
+#: init-user-engine.php:391
 msgid "System"
 msgstr "Hệ thống"
 
-#: init-user-engine.php:385
+#: init-user-engine.php:392
 msgid "Rewards"
 msgstr "Phần thưởng"
 
-#: init-user-engine.php:386
+#: init-user-engine.php:393
 msgid "Activity"
 msgstr "Hoạt động"
 
-#: init-user-engine.php:387 init-user-engine.php:500
+#: init-user-engine.php:394 init-user-engine.php:507
 msgid "Other"
 msgstr "Khác"
 
-#: init-user-engine.php:388
+#: init-user-engine.php:395
 msgid "Mark All as Read"
 msgstr "Đánh dấu tất cả đã đọc"
 
-#: init-user-engine.php:389
+#: init-user-engine.php:396
 msgid "Delete All"
 msgstr "Xoá tất cả"
 
-#: init-user-engine.php:390
+#: init-user-engine.php:397
 msgid "Mark as Read"
 msgstr "Đánh dấu đã đọc"
 
-#: init-user-engine.php:392
+#: init-user-engine.php:399
 msgid "No title"
 msgstr "Không có tiêu đề"
 
-#: init-user-engine.php:393
+#: init-user-engine.php:400
 msgid "Failed to load inbox."
 msgstr "Không thể tải hộp thư."
 
-#: init-user-engine.php:396
+#: init-user-engine.php:403
 msgid "Click again to confirm"
 msgstr "Nhấn lần nữa để xác nhận"
 
-#: init-user-engine.php:398 templates/dashboard.php:83
+#: init-user-engine.php:405 templates/dashboard.php:83
 msgid "VIP Membership"
 msgstr "Thành viên VIP"
 
-#: init-user-engine.php:399
+#: init-user-engine.php:406
 msgid "Current status:"
 msgstr "Trạng thái hiện tại:"
 
-#: init-user-engine.php:400
+#: init-user-engine.php:407
 msgid "VIP until"
 msgstr "VIP đến"
 
-#: init-user-engine.php:401
+#: init-user-engine.php:408
 msgid "Not a VIP"
 msgstr "Chưa là VIP"
 
-#: init-user-engine.php:403
+#: init-user-engine.php:410
 msgid "VIP 7 days"
 msgstr "VIP 7 ngày"
 
-#: init-user-engine.php:404
+#: init-user-engine.php:411
 msgid "VIP 30 days"
 msgstr "VIP 30 ngày"
 
-#: init-user-engine.php:405
+#: init-user-engine.php:412
 msgid "VIP 90 days"
 msgstr "VIP 90 ngày"
 
-#: init-user-engine.php:406
+#: init-user-engine.php:413
 msgid "VIP 180 days"
 msgstr "VIP 180 ngày"
 
-#: init-user-engine.php:407
+#: init-user-engine.php:414
 msgid "VIP 360 days"
 msgstr "VIP 360 ngày"
 
-#: init-user-engine.php:408
+#: init-user-engine.php:415
 msgid "VIP Lifetime"
 msgstr "VIP trọn đời"
 
-#: init-user-engine.php:410
+#: init-user-engine.php:417
 msgid "Note:"
 msgstr "Lưu ý:"
 
-#: init-user-engine.php:411
+#: init-user-engine.php:418
 msgid "VIP will be extended if purchased again before expiration."
 msgstr "VIP sẽ được gia hạn nếu mua thêm trước khi hết hạn."
 
-#: init-user-engine.php:413
+#: init-user-engine.php:420
 msgid "Buy Now"
 msgstr "Mua ngay"
 
-#: init-user-engine.php:414
+#: init-user-engine.php:421
 msgid "VIP purchased successfully!"
 msgstr "Đã mua VIP thành công!"
 
-#: init-user-engine.php:415
+#: init-user-engine.php:422
 msgid "Could not purchase VIP package."
 msgstr "Không thể mua gói VIP."
 
-#: init-user-engine.php:416
+#: init-user-engine.php:423
 msgid "An error occurred during VIP purchase."
 msgstr "Đã xảy ra lỗi khi mua VIP."
 
-#: init-user-engine.php:417
+#: init-user-engine.php:424
 msgid "Unavailable"
 msgstr "Không khả dụng"
 
 #. translators: %s = currency label (e.g. Coin, Cash)
-#: init-user-engine.php:419 init-user-engine.php:420
+#: init-user-engine.php:426 init-user-engine.php:427
 #, php-format
 msgid "Pay with %s"
 msgstr "Mua bằng %s"
 
-#: init-user-engine.php:423
+#: init-user-engine.php:430
 msgid "Already VIP"
 msgstr "Đã là VIP"
 
-#: init-user-engine.php:424
+#: init-user-engine.php:431
 msgid "VIP activation is currently disabled by the site admin."
 msgstr "Tính năng kích hoạt VIP hiện đang bị quản trị viên tắt."
 
-#: init-user-engine.php:425
+#: init-user-engine.php:432
 msgid "You already have an active VIP. Please wait until it expires before activating it again."
 msgstr "Bạn đang có VIP còn hạn. Vui lòng đợi hết hạn để kích hoạt lại."
 
-#: init-user-engine.php:427
+#: init-user-engine.php:434
 msgid "Invite Friends"
 msgstr "Mời bạn bè"
 
-#: init-user-engine.php:428
+#: init-user-engine.php:435
 msgid "Invite your friends and earn rewards"
 msgstr "Mời bạn bè và nhận phần thưởng"
 
-#: init-user-engine.php:429
+#: init-user-engine.php:436
 msgid "Your Referral Code"
 msgstr "Mã mời của bạn"
 
-#: init-user-engine.php:430
+#: init-user-engine.php:437
 msgid "Copy Link"
 msgstr "Sao chép liên kết"
 
-#: init-user-engine.php:431
+#: init-user-engine.php:438
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
-#: init-user-engine.php:432
+#: init-user-engine.php:439
 msgid "Share via"
 msgstr "Chia sẻ qua"
 
-#: init-user-engine.php:433
+#: init-user-engine.php:440
 msgid "You and your friend will receive bonus when they register."
 msgstr "Bạn và bạn của bạn sẽ nhận thưởng khi họ đăng ký."
 
-#: init-user-engine.php:434
+#: init-user-engine.php:441
 msgid "Referral Benefits"
 msgstr "Quyền lợi khi mời bạn"
 
-#: init-user-engine.php:435
+#: init-user-engine.php:442
 msgid "You get:"
 msgstr "Bạn nhận được:"
 
-#: init-user-engine.php:436
+#: init-user-engine.php:443
 msgid "Your friend gets:"
 msgstr "Bạn của bạn nhận được:"
 
-#: init-user-engine.php:437
+#: init-user-engine.php:444
 msgid "Your Referral History"
 msgstr "Lịch sử mời bạn của bạn"
 
-#: init-user-engine.php:438
+#: init-user-engine.php:445
 msgid "No referral data yet."
 msgstr "Chưa có dữ liệu mời bạn."
 
-#: init-user-engine.php:439
+#: init-user-engine.php:446
 msgid "Could not load referral history."
 msgstr "Không thể tải lịch sử mời bạn."
 
-#: init-user-engine.php:441
+#: init-user-engine.php:448
 msgid "No EXP activity yet."
 msgstr "Chưa có hoạt động EXP nào."
 
-#: init-user-engine.php:442
+#: init-user-engine.php:449
 msgid "Experience Log"
 msgstr "Lịch sử EXP"
 
-#: init-user-engine.php:443
+#: init-user-engine.php:450
 msgid "Failed to load experience log."
 msgstr "Tải lịch sử EXP thất bại."
 
-#: init-user-engine.php:447 templates/dashboard.php:118
+#: init-user-engine.php:454 templates/dashboard.php:118
 msgid "Exchange"
 msgstr "Đổi tiền"
 
-#: init-user-engine.php:449
+#: init-user-engine.php:456
 msgid "Rate"
 msgstr "Tỷ lệ"
 
-#: init-user-engine.php:451
+#: init-user-engine.php:458
 msgid "You will receive"
 msgstr "Bạn sẽ nhận"
 
-#: init-user-engine.php:452
+#: init-user-engine.php:459
 msgid "Max"
 msgstr "Tối đa"
 
-#: init-user-engine.php:453
+#: init-user-engine.php:460
 msgid "Convert"
 msgstr "Đổi"
 
-#: init-user-engine.php:455
+#: init-user-engine.php:462
 msgid "Enter a valid amount."
 msgstr "Vui lòng nhập số hợp lệ."
 
-#: init-user-engine.php:456
+#: init-user-engine.php:463
 msgid "Exchanged successfully!"
 msgstr "Đổi thành công!"
 
-#: init-user-engine.php:457
+#: init-user-engine.php:464
 msgid "Exchange failed."
 msgstr "Đổi thất bại."
 
-#: init-user-engine.php:458
+#: init-user-engine.php:465
 msgid "Conversion is irreversible. Please review before confirming."
 msgstr "Giao dịch không thể hoàn tác. Vui lòng kiểm tra trước khi xác nhận."
 
 #. translators: %1$s = source currency label, %2$s = target currency label
-#: init-user-engine.php:460 init-user-engine.php:461
+#: init-user-engine.php:467 init-user-engine.php:468
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "%1$s sang %2$s"
 
-#: init-user-engine.php:465
+#: init-user-engine.php:472
 msgid "Upload Avatar"
 msgstr "Tải lên ảnh đại diện"
 
-#: init-user-engine.php:466
+#: init-user-engine.php:473
 msgid "Drop image here or click to upload"
 msgstr "Kéo ảnh vào đây hoặc nhấn để tải lên"
 
-#: init-user-engine.php:467
+#: init-user-engine.php:474
 msgid "Save Avatar"
 msgstr "Lưu ảnh đại diện"
 
-#: init-user-engine.php:468
+#: init-user-engine.php:475
 msgid "Uploading..."
 msgstr "Đang tải lên..."
 
-#: init-user-engine.php:469
+#: init-user-engine.php:476
 msgid "Please select a valid image."
 msgstr "Vui lòng chọn một hình ảnh hợp lệ."
 
 #. translators: %s = max upload size in MB
-#: init-user-engine.php:471
+#: init-user-engine.php:478
 msgid "Upload failed. Please try again."
 msgstr "Tải lên thất bại. Vui lòng thử lại."
 
-#: init-user-engine.php:472
+#: init-user-engine.php:479
 msgid "Remove Avatar"
 msgstr "Xoá ảnh đại diện"
 
-#: init-user-engine.php:473
+#: init-user-engine.php:480
 msgid "Are you sure you want to remove your avatar?"
 msgstr "Bạn có chắc chắn muốn xoá ảnh đại diện không?"
 
-#: init-user-engine.php:474
+#: init-user-engine.php:481
 msgid "Removing..."
 msgstr "Đang xoá..."
 
-#: init-user-engine.php:475
+#: init-user-engine.php:482
 msgid "Failed to remove avatar. Please try again."
 msgstr "Xoá ảnh thất bại. Vui lòng thử lại."
 
-#: init-user-engine.php:477 templates/dashboard.php:145
+#: init-user-engine.php:484 templates/dashboard.php:145
 msgid "Edit Profile"
 msgstr "Chỉnh sửa hồ sơ"
 
-#: init-user-engine.php:479
+#: init-user-engine.php:486
 msgid "Your public display name"
 msgstr "Tên công khai hiển thị cho mọi người"
 
-#: init-user-engine.php:481
+#: init-user-engine.php:488
 msgid "Short self introduction"
 msgstr "Giới thiệu ngắn về bản thân"
 
-#: init-user-engine.php:482
+#: init-user-engine.php:489
 msgid "New Password"
 msgstr "Mật khẩu mới"
 
-#: init-user-engine.php:483
+#: init-user-engine.php:490
 msgid "Leave blank to keep current password"
 msgstr "Để trống nếu không muốn đổi mật khẩu"
 
-#: init-user-engine.php:484
+#: init-user-engine.php:491
 msgid "Current Password"
 msgstr "Mật khẩu hiện tại"
 
-#: init-user-engine.php:485
+#: init-user-engine.php:492
 msgid "Required to set a new password"
 msgstr "Bắt buộc khi đặt mật khẩu mới"
 
-#: init-user-engine.php:487
+#: init-user-engine.php:494
 msgid "Profile updated. Your password was changed and your other devices were signed out."
 msgstr "Đã cập nhật hồ sơ. Mật khẩu đã được đổi và các thiết bị khác đã bị đăng xuất."
 
-#: init-user-engine.php:491
+#: init-user-engine.php:498
 msgid "https://facebook.com/yourprofile"
 msgstr "https://facebook.com/trangcuaban"
 
-#: init-user-engine.php:492
+#: init-user-engine.php:499
 msgid "https://twitter.com/yourhandle"
 msgstr "https://twitter.com/tencuaban"
 
-#: init-user-engine.php:493
+#: init-user-engine.php:500
 msgid "Your Discord username or invite"
 msgstr "Tên người dùng hoặc link Discord của bạn"
 
-#: init-user-engine.php:494
+#: init-user-engine.php:501
 msgid "https://yourwebsite.com"
 msgstr "https://trangwebcuaban.com"
 
-#: init-user-engine.php:496
+#: init-user-engine.php:503
 msgid "Gender"
 msgstr "Giới tính"
 
-#: init-user-engine.php:497
+#: init-user-engine.php:504
 msgid "Prefer not to say"
 msgstr "Không muốn tiết lộ"
 
-#: init-user-engine.php:498
+#: init-user-engine.php:505
 msgid "Male"
 msgstr "Nam"
 
-#: init-user-engine.php:499
+#: init-user-engine.php:506
 msgid "Female"
 msgstr "Nữ"
 
-#: init-user-engine.php:502
+#: init-user-engine.php:509
 msgid "Date of Birth"
 msgstr "Ngày sinh"
 
-#: init-user-engine.php:507
+#: init-user-engine.php:514
 msgid "Save"
 msgstr "Lưu thay đổi"
 
-#: init-user-engine.php:508
+#: init-user-engine.php:515
 msgid "Profile updated successfully!"
 msgstr "Cập nhật hồ sơ thành công!"
 
-#: init-user-engine.php:510
+#: init-user-engine.php:517
 msgid "Could not load profile data."
 msgstr "Không thể tải dữ liệu hồ sơ."
 
-#: init-user-engine.php:511
+#: init-user-engine.php:518
 msgid "An error occurred while updating."
 msgstr "Có lỗi xảy ra khi cập nhật."
 
-#: init-user-engine.php:513
+#: init-user-engine.php:520
 msgid "Redeem now"
 msgstr "Đổi ngay"
 
-#: init-user-engine.php:514 templates/dashboard.php:131
+#: init-user-engine.php:521 templates/dashboard.php:131
 msgid "Redeem Code"
 msgstr "Mã quy đổi"
 
-#: init-user-engine.php:515
+#: init-user-engine.php:522
 msgid "Enter redeem code..."
 msgstr "Nhập mã quy đổi..."
 
-#: init-user-engine.php:516
+#: init-user-engine.php:523
 msgid "Redeem"
 msgstr "Đổi mã"
 
-#: init-user-engine.php:520
+#: init-user-engine.php:527
 msgid "You will receive:"
 msgstr "Bạn sẽ nhận được:"
 
-#: init-user-engine.php:530
+#: init-user-engine.php:537
 msgid "Failed to redeem code."
 msgstr "Không thể đổi mã."
 
-#: init-user-engine.php:532 templates/dashboard.php:138
+#: init-user-engine.php:539 templates/dashboard.php:138
 msgid "Redeem VIP Code"
 msgstr "Mã VIP"
 
-#: init-user-engine.php:533
+#: init-user-engine.php:540
 msgid "Enter VIP code..."
 msgstr "Nhập mã VIP..."
 
-#: init-user-engine.php:534
+#: init-user-engine.php:541
 msgid "You will receive VIP membership days."
 msgstr "Bạn sẽ nhận được số ngày thành viên VIP."
 
@@ -4021,11 +4021,11 @@ msgstr "Màu nhấn lấy theo Màu chủ đề trong trang Cài đặt. Mẫu C
 msgid "Loading…"
 msgstr "Đang tải…"
 
-#: init-user-engine.php:338
+#: init-user-engine.php:345
 msgid "Could not load your dashboard."
 msgstr "Không tải được bảng điều khiển."
 
-#: init-user-engine.php:339
+#: init-user-engine.php:346
 msgid "Try again"
 msgstr "Thử lại"
 
@@ -4252,3 +4252,17 @@ msgstr "Khi bạn có tài khoản, chúng tôi lưu số dư và lịch sử Co
 #: includes/privacy.php:991
 msgid "You can ask us to export or erase this data. When it is erased, your profile details, avatar, inbox and EXP history are deleted, and your Coin and Cash history is kept without your name. Your balance, level and VIP time stay with your account until the account is deleted."
 msgstr "Bạn có thể yêu cầu chúng tôi xuất hoặc xoá dữ liệu này. Khi xoá, thông tin hồ sơ, ảnh đại diện, hộp thư và lịch sử EXP sẽ bị xoá, còn lịch sử Coin và Cash được giữ lại nhưng không còn gắn với bạn. Số dư, cấp độ và thời hạn VIP vẫn đi cùng tài khoản cho tới khi tài khoản bị xoá."
+
+#: includes/privacy.php:1016 includes/privacy.php:1036
+msgid "Privacy Policy"
+msgstr "Chính sách bảo mật"
+
+#. translators: %s: link to the Privacy Policy page.
+#: includes/privacy.php:1056
+#, php-format
+msgid "I have read and agree to the %s"
+msgstr "Tôi đã đọc và đồng ý với %s"
+
+#: init-user-engine.php:157 includes/rest-api.php:444
+msgid "Please agree to the Privacy Policy to register."
+msgstr "Vui lòng đồng ý với Chính sách bảo mật để đăng ký."

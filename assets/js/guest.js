@@ -420,6 +420,23 @@ document.addEventListener('DOMContentLoaded', function () {
 		const captchaInput   = document.getElementById('iue_register_captcha_answer');
 		const hasCaptcha     = !!captchaInput;
 
+		// 1.8.4: Privacy Policy checkbox. A theme copy of register-form.php made before 1.8.4
+		// has no checkbox, so add it before the submit button (the server requires it).
+		let privacyInput = document.getElementById('iue_register_privacy');
+		const privacyData = window.InitUserEngineData?.privacy;
+		if (!privacyInput && privacyData && privacyData.label) {
+			const row = document.createElement('p');
+			row.className = 'iue-form-group iue-register-privacy';
+			row.innerHTML = '<label for="iue_register_privacy"><input type="checkbox" name="privacy_consent" id="iue_register_privacy" value="1" required> <span></span></label>';
+			row.querySelector('span').innerHTML = privacyData.label; // built and escaped by PHP
+			const submitBtn = form.querySelector('[type="submit"]');
+			const anchor = submitBtn ? (submitBtn.closest('.iue-form-group') || submitBtn) : null;
+			if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(row, anchor);
+			else form.appendChild(row);
+			privacyInput = document.getElementById('iue_register_privacy');
+		}
+		const hasPrivacy = !!privacyInput;
+
 		// Turnstile placeholder (id từ template)
 		const turnstileEl    = document.getElementById('iue-turnstile');
 		const hasTurnstile   = !!turnstileEl;
@@ -495,6 +512,12 @@ document.addEventListener('DOMContentLoaded', function () {
 			const error = validateRegisterInput(username, email, password, captchaAnswer);
 			if (error) { showRegisterMessage(error, 'error'); return; }
 
+			if (hasPrivacy && !privacyInput.checked) {
+				showRegisterMessage(window.InitUserEngineData?.i18n?.privacy_required || 'Please agree to the Privacy Policy to register.', 'error');
+				privacyInput.focus();
+				return;
+			}
+
 			// Turnstile token
 			let turnstileToken = null;
 			if (hasTurnstile) {
@@ -518,6 +541,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 			try {
 				const payload = { username, email, password, iue_hp: '' };
+				if (hasPrivacy) payload.privacy_consent = privacyInput.checked;
 				if (hasTurnstile && turnstileToken) {
 					payload.turnstile_token = turnstileToken; // endpoint ưu tiên field này
 				} else if (hasCaptcha) {

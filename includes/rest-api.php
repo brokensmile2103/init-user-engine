@@ -437,6 +437,14 @@ function init_plugin_suite_user_engine_api_register_user( WP_REST_Request $reque
         }
     }
 
+    // ---- Privacy Policy consent (1.8.4) ----
+    if ( function_exists( 'init_plugin_suite_user_engine_register_privacy_policy' ) && init_plugin_suite_user_engine_register_privacy_policy() ) {
+        $consent = $data['privacy_consent'] ?? $request->get_param( 'privacy_consent' );
+        if ( ! rest_sanitize_boolean( $consent ) ) {
+            return new WP_Error( 'privacy_required', __( 'Please agree to the Privacy Policy to register.', 'init-user-engine' ), [ 'status' => 400 ] );
+        }
+    }
+
     // ---- Rate limiting per IP ----
     $ip       = function_exists( 'init_plugin_suite_user_engine_get_real_ip' ) ? init_plugin_suite_user_engine_get_real_ip() : '';
     $rate_key = 'iue_register_rate_' . hash( 'sha256', $ip ?: 'unknown' );

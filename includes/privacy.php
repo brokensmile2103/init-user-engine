@@ -992,3 +992,89 @@ function init_plugin_suite_user_engine_privacy_policy_content() {
 
 	wp_add_privacy_policy_content( 'Init User Engine', wp_kses_post( $content ) );
 }
+
+// ==========================
+// Privacy consent on the register form
+// ==========================
+
+/**
+ * The published Privacy Policy page (Settings → Privacy) to agree to before registering.
+ *
+ * @since 1.8.4
+ *
+ * @return array{url:string,title:string}|null Null when there is no published page or the checkbox is turned off.
+ */
+function init_plugin_suite_user_engine_register_privacy_policy() {
+	$url = function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '';
+
+	$policy = null;
+	if ( '' !== $url ) {
+		$page_id = (int) get_option( 'wp_page_for_privacy_policy' );
+		$title   = $page_id ? trim( wp_strip_all_tags( get_the_title( $page_id ) ) ) : '';
+		$policy  = [
+			'url'   => $url,
+			'title' => '' !== $title ? $title : __( 'Privacy Policy', 'init-user-engine' ),
+		];
+	}
+
+	/**
+	 * Filters the Privacy Policy the member must agree to before registering.
+	 * Return null to hide the checkbox (and stop requiring it).
+	 *
+	 * @since 1.8.4
+	 *
+	 * @param array|null $policy `url` and `title` of the page, or null.
+	 */
+	$policy = apply_filters( 'init_plugin_suite_user_engine_register_privacy_policy', $policy );
+
+	if ( ! is_array( $policy ) || empty( $policy['url'] ) ) {
+		return null;
+	}
+
+	return [
+		'url'   => (string) $policy['url'],
+		'title' => isset( $policy['title'] ) && '' !== (string) $policy['title'] ? (string) $policy['title'] : __( 'Privacy Policy', 'init-user-engine' ),
+	];
+}
+
+/**
+ * Label of the consent checkbox, with the link to the policy page (HTML, escaped).
+ *
+ * @since 1.8.4
+ *
+ * @param array $policy From init_plugin_suite_user_engine_register_privacy_policy().
+ * @return string
+ */
+function init_plugin_suite_user_engine_register_privacy_label( $policy ) {
+	$link = sprintf(
+		'<a href="%1$s" target="_blank" rel="noopener">%2$s</a>',
+		esc_url( $policy['url'] ),
+		esc_html( $policy['title'] )
+	);
+
+	/* translators: %s: link to the Privacy Policy page. */
+	return sprintf( esc_html__( 'I have read and agree to the %s', 'init-user-engine' ), $link );
+}
+
+/**
+ * Prints the consent checkbox on the register form (templates/register-form.php).
+ * Prints nothing when the site has no published Privacy Policy page.
+ *
+ * @since 1.8.4
+ *
+ * @return void
+ */
+function init_plugin_suite_user_engine_register_privacy_field() {
+	$policy = init_plugin_suite_user_engine_register_privacy_policy();
+	if ( ! $policy ) {
+		return;
+	}
+	?>
+	<p class="iue-form-group iue-register-privacy">
+		<label for="iue_register_privacy">
+			<input type="checkbox" name="privacy_consent" id="iue_register_privacy" value="1" required>
+			<span><?php echo init_plugin_suite_user_engine_register_privacy_label( $policy ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built. ?></span>
+		</label>
+	</p>
+	<?php
+}

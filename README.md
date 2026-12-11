@@ -44,6 +44,7 @@ You get full control over user interactions: check-in, VIP purchase, Coin/EXP re
 - Custom avatar upload & preview, with configurable upload policy (everyone / VIP only / disabled), max file size and three avatar sizes (HiDPI `srcset`); optional Gravatar disable
 - Admin panel to send targeted notifications, plus a per-user overview metabox on the profile screen
 - Automatic cleanup of a user's EXP log and Inbox when the account is permanently deleted (Coin/Cash transaction history is intentionally kept for reconciliation)
+- Export & Erase Personal Data (WordPress Tools): exports account, profile, VIP, Coin/Cash and EXP history, inbox and codes; erasing deletes personal details and histories, keeps Coin/Cash history without the member, and keeps balance / level / VIP until the account is deleted
 - Theme override support: copy any template (including the Login Lock Page) to `your-theme/init-user-engine/`
 - REST API for all user actions – no reloads, no delays
 - Fully i18n-ready with JS-based validation & messages (Vietnamese translation included)
@@ -148,6 +149,8 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `init_plugin_suite_user_engine_lazy_dashboard` – Return `false` to print the mini dashboard in the page (as before 1.8.2)
 - `init_plugin_suite_user_engine_dashboard_args` – Modify the variables passed to `dashboard.php` when it is loaded on demand
 - `init_plugin_suite_user_engine_dashboard_placeholder` – Modify the placeholder HTML (keep `.iue-dashboard[data-iue-lazy]` and its `data-*` attributes)
+- `init_plugin_suite_user_engine_privacy_erase_mode` – How each part is erased by Erase Personal Data (`delete` / `anonymize` / `retain`)
+- `init_plugin_suite_user_engine_privacy_per_page` – Rows exported per page of a history (default 500)
 
 ### Actions
 
@@ -179,6 +182,7 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `init_plugin_suite_user_engine_before_login_lock` / `_login_lock_before_form` / `_login_lock_after_form` – Around the Login Lock Page and its forms
 - `init_plugin_suite_user_engine_security_event` – A dangerous request was refused (endpoint, action, status, context IDs). The plugin logs nothing; a theme or security plugin can
 - `init_plugin_suite_user_engine_before_dashboard_render` – Before `GET /dashboard` renders the dashboard (user ID, page URL)
+- `init_plugin_suite_user_engine_personal_data_erased` – After Erase Personal Data cleared a member's data (user ID, result)
 
 ### JavaScript events
 

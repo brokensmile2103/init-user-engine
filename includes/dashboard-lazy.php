@@ -234,6 +234,30 @@ function init_plugin_suite_user_engine_register_dashboard_route() {
 }
 
 /**
+ * Path of a same-site URL in the format of $wp->request (relative to home, no slashes around).
+ *
+ * @param string $page_url Sanitized page URL.
+ * @return string|null Null when the URL is outside the site.
+ */
+function init_plugin_suite_user_engine_dashboard_request_path( $page_url ) {
+	$path      = (string) wp_parse_url( $page_url, PHP_URL_PATH );
+	$home_path = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	$path      = trim( rawurldecode( $path ), '/' );
+
+	if ( '' === $home_path ) {
+		return $path;
+	}
+	if ( $path === $home_path ) {
+		return '';
+	}
+	if ( 0 === strpos( $path, $home_path . '/' ) ) {
+		return (string) substr( $path, strlen( $home_path ) + 1 );
+	}
+
+	return null;
+}
+
+/**
  * GET /dashboard callback.
  *
  * @param WP_REST_Request $request Request.
@@ -255,9 +279,23 @@ function init_plugin_suite_user_engine_api_get_dashboard( WP_REST_Request $reque
 	 */
 	do_action( 'init_plugin_suite_user_engine_before_dashboard_render', $user_id, $page_url );
 
+	// Templates that read $wp->request (e.g. older themes) see the member's page, not the REST route.
+	global $wp;
+	$request_path = '' !== $page_url ? init_plugin_suite_user_engine_dashboard_request_path( $page_url ) : null;
+	$old_request  = ( $wp instanceof WP ) ? $wp->request : null;
+	if ( null !== $request_path && $wp instanceof WP ) {
+		$wp->request = $request_path;
+	}
+
+	$html = init_plugin_suite_user_engine_render_dashboard( $user_id );
+
+	if ( $wp instanceof WP ) {
+		$wp->request = $old_request;
+	}
+
 	$response = new WP_REST_Response(
 		array(
-			'html' => init_plugin_suite_user_engine_render_dashboard( $user_id ),
+			'html' => $html,
 		)
 	);
 

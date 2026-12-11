@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.2\n"
+"Project-Id-Version: Init User Engine 1.8.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
 "POT-Creation-Date: 2026-12-03T18:07:33+00:00\n"
 "PO-Revision-Date: 2026-12-04T00:00:00+07:00\n"
@@ -4040,3 +4040,215 @@ msgstr "Chỉ tải bảng điều khiển mini khi thành viên mở nó."
 #: includes/settings-page.php:466
 msgid "Pages print only the avatar, so they are lighter and faster to build. The dashboard is fetched when the member clicks, hovers or focuses the avatar, and uses your theme's dashboard template if it has one. The online reward countdown keeps running without opening it."
 msgstr "Trang chỉ in ảnh đại diện nên nhẹ và dựng nhanh hơn. Bảng điều khiển được tải khi thành viên bấm, rê chuột hoặc chọn vào ảnh đại diện, và dùng template bảng điều khiển của theme nếu có. Bộ đếm thời gian online vẫn chạy mà không cần mở bảng."
+
+#: includes/privacy.php:224
+msgid "Init User Engine: account, profile and VIP"
+msgstr "Init User Engine: tài khoản, hồ sơ và VIP"
+
+#: includes/privacy.php:228
+msgid "Init User Engine: Coin and Cash history"
+msgstr "Init User Engine: lịch sử Coin và Cash"
+
+#: includes/privacy.php:232
+msgid "Init User Engine: EXP history"
+msgstr "Init User Engine: lịch sử EXP"
+
+#: includes/privacy.php:236
+msgid "Init User Engine: inbox"
+msgstr "Init User Engine: hộp thư"
+
+#: includes/privacy.php:240
+msgid "Init User Engine: gift and VIP codes"
+msgstr "Init User Engine: mã quà tặng và mã VIP"
+
+#: includes/privacy.php:284
+msgid "Check-in streak"
+msgstr "Chuỗi điểm danh"
+
+#: includes/privacy.php:285
+msgid "Total check-ins"
+msgstr "Tổng số lần điểm danh"
+
+#: includes/privacy.php:286
+msgid "Last check-in"
+msgstr "Lần điểm danh gần nhất"
+
+#: includes/privacy.php:287
+msgid "Last daily login bonus"
+msgstr "Lần nhận thưởng đăng nhập gần nhất"
+
+#: includes/privacy.php:288 includes/privacy.php:824
+msgid "Invited by"
+msgstr "Được mời bởi"
+
+#: includes/privacy.php:289
+msgid "Display name last changed"
+msgstr "Lần đổi tên hiển thị gần nhất"
+
+#: includes/privacy.php:290
+msgid "Account blocked since"
+msgstr "Tài khoản bị khoá từ"
+
+#: includes/privacy.php:291
+msgid "Avatar uploads blocked"
+msgstr "Bị chặn tải ảnh đại diện"
+
+#: includes/privacy.php:291 includes/privacy.php:452
+msgid "Yes"
+msgstr "Có"
+
+#: includes/privacy.php:297
+msgid "Account and progress"
+msgstr "Tài khoản và tiến độ"
+
+#: includes/privacy.php:307
+msgid "Birthday"
+msgstr "Ngày sinh"
+
+#: includes/privacy.php:310
+msgid "Facebook"
+msgstr "Facebook"
+
+#: includes/privacy.php:311
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
+
+#: includes/privacy.php:313 includes/privacy.php:823
+msgid "Uploaded avatar"
+msgstr "Ảnh đại diện đã tải lên"
+
+#: includes/privacy.php:319 includes/privacy.php:822
+msgid "Profile"
+msgstr "Hồ sơ"
+
+#: includes/privacy.php:335 includes/privacy.php:392 includes/privacy.php:449 includes/privacy.php:492
+msgid "Date"
+msgstr "Ngày"
+
+#: includes/privacy.php:336
+msgid "Days"
+msgstr "Số ngày"
+
+#: includes/privacy.php:337
+msgid "Price"
+msgstr "Giá"
+
+#: includes/privacy.php:343 includes/privacy.php:825
+msgid "VIP purchases"
+msgstr "Các lần mua VIP"
+
+#: includes/privacy.php:388
+msgid "Coin and Cash history"
+msgstr "Lịch sử Coin và Cash"
+
+#: includes/privacy.php:393
+msgid "Currency"
+msgstr "Loại tiền"
+
+#: includes/privacy.php:395
+msgid "Before VIP bonus"
+msgstr "Trước thưởng VIP"
+
+#: includes/privacy.php:396 includes/privacy.php:452
+msgid "VIP bonus"
+msgstr "Thưởng VIP"
+
+#: includes/privacy.php:397 includes/privacy.php:451
+msgid "Source"
+msgstr "Nguồn"
+
+#: includes/privacy.php:445 includes/privacy.php:827
+msgid "EXP history"
+msgstr "Lịch sử EXP"
+
+#: includes/privacy.php:494
+msgid "Message"
+msgstr "Nội dung"
+
+#: includes/privacy.php:496
+msgid "Read"
+msgstr "Đã đọc"
+
+#: includes/privacy.php:497
+msgid "Link"
+msgstr "Liên kết"
+
+#: includes/privacy.php:536
+msgid "VIP code"
+msgstr "Mã VIP"
+
+#: includes/privacy.php:536
+msgid "Gift code"
+msgstr "Mã quà tặng"
+
+#. translators: %s: number of VIP days.
+#: includes/privacy.php:541
+#, php-format
+msgid "%s VIP days"
+msgstr "%s ngày VIP"
+
+#: includes/privacy.php:558 includes/privacy.php:581
+msgid "Gift and VIP codes"
+msgstr "Mã quà tặng và mã VIP"
+
+#: includes/privacy.php:564 includes/privacy.php:587
+msgid "Reward"
+msgstr "Phần thưởng"
+
+#: includes/privacy.php:565
+msgid "Used on"
+msgstr "Ngày sử dụng"
+
+#: includes/privacy.php:588
+msgid "Given to"
+msgstr "Dành cho"
+
+#: includes/privacy.php:588
+msgid "This member only"
+msgstr "Riêng thành viên này"
+
+#: includes/privacy.php:590
+msgid "Valid until"
+msgstr "Hiệu lực đến"
+
+#: includes/privacy.php:735
+msgid "Some Coin, Cash or EXP history was still waiting to be saved. Run the erasure again in a few minutes to remove it too."
+msgstr "Một phần lịch sử Coin, Cash hoặc EXP vẫn đang chờ được lưu. Hãy chạy xoá lại sau vài phút để xoá luôn phần này."
+
+#: includes/privacy.php:797
+msgid "Coin and Cash history was kept by the site settings."
+msgstr "Lịch sử Coin và Cash được giữ lại theo cài đặt của trang."
+
+#: includes/privacy.php:805
+msgid "Gift and VIP code redemptions keep only the member ID, so the same code cannot be used twice."
+msgstr "Các lần dùng mã quà tặng và mã VIP chỉ giữ lại ID thành viên, để một mã không thể dùng hai lần."
+
+#: includes/privacy.php:808
+msgid "Gift and VIP code redemptions were kept by the site settings."
+msgstr "Các lần dùng mã quà tặng và mã VIP được giữ lại theo cài đặt của trang."
+
+#: includes/privacy.php:816
+msgid "Coin, Cash, EXP, level, VIP time and check-in progress were kept so the account keeps working. Delete the account to remove them."
+msgstr "Coin, Cash, EXP, cấp độ, thời hạn VIP và tiến độ điểm danh được giữ lại để tài khoản vẫn dùng được. Xoá tài khoản để xoá cả phần này."
+
+#: includes/privacy.php:819
+msgid "Account restrictions (blocked account, avatar uploads banned) were kept."
+msgstr "Các hạn chế của tài khoản (bị khoá, bị chặn tải ảnh đại diện) được giữ lại."
+
+#. translators: %s: name of the data, e.g. "Inbox".
+#: includes/privacy.php:831
+#, php-format
+msgid "%s: kept by the site settings."
+msgstr "%s: được giữ lại theo cài đặt của trang."
+
+#: includes/privacy.php:989
+msgid "Init User Engine stores the following data about logged-in members. Adjust the text to match the features you use."
+msgstr "Init User Engine lưu các dữ liệu sau về thành viên đã đăng nhập. Hãy chỉnh đoạn này cho khớp với các tính năng bạn dùng."
+
+#: includes/privacy.php:990
+msgid "When you have an account, we store your Coin and Cash balance and history, EXP and level, VIP time and purchases, daily check-ins and rewards, the messages in your inbox, gift and VIP codes you used, who invited you, and the profile details you add (birthday, gender, website, social profiles and uploaded avatar)."
+msgstr "Khi bạn có tài khoản, chúng tôi lưu số dư và lịch sử Coin, Cash, EXP và cấp độ, thời hạn VIP và các lần mua VIP, điểm danh và phần thưởng hằng ngày, tin nhắn trong hộp thư, mã quà tặng và mã VIP bạn đã dùng, người đã mời bạn, và thông tin hồ sơ bạn thêm vào (ngày sinh, giới tính, website, mạng xã hội và ảnh đại diện đã tải lên)."
+
+#: includes/privacy.php:991
+msgid "You can ask us to export or erase this data. When it is erased, your profile details, avatar, inbox and EXP history are deleted, and your Coin and Cash history is kept without your name. Your balance, level and VIP time stay with your account until the account is deleted."
+msgstr "Bạn có thể yêu cầu chúng tôi xuất hoặc xoá dữ liệu này. Khi xoá, thông tin hồ sơ, ảnh đại diện, hộp thư và lịch sử EXP sẽ bị xoá, còn lịch sử Coin và Cash được giữ lại nhưng không còn gắn với bạn. Số dư, cấp độ và thời hạn VIP vẫn đi cùng tài khoản cho tới khi tài khoản bị xoá."

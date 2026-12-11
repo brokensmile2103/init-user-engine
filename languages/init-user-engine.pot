@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.2\n"
+"Project-Id-Version: Init User Engine 1.8.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4333,4 +4333,216 @@ msgstr ""
 
 #: includes/settings-page.php:466
 msgid "Pages print only the avatar, so they are lighter and faster to build. The dashboard is fetched when the member clicks, hovers or focuses the avatar, and uses your theme's dashboard template if it has one. The online reward countdown keeps running without opening it."
+msgstr ""
+
+#: includes/privacy.php:224
+msgid "Init User Engine: account, profile and VIP"
+msgstr ""
+
+#: includes/privacy.php:228
+msgid "Init User Engine: Coin and Cash history"
+msgstr ""
+
+#: includes/privacy.php:232
+msgid "Init User Engine: EXP history"
+msgstr ""
+
+#: includes/privacy.php:236
+msgid "Init User Engine: inbox"
+msgstr ""
+
+#: includes/privacy.php:240
+msgid "Init User Engine: gift and VIP codes"
+msgstr ""
+
+#: includes/privacy.php:284
+msgid "Check-in streak"
+msgstr ""
+
+#: includes/privacy.php:285
+msgid "Total check-ins"
+msgstr ""
+
+#: includes/privacy.php:286
+msgid "Last check-in"
+msgstr ""
+
+#: includes/privacy.php:287
+msgid "Last daily login bonus"
+msgstr ""
+
+#: includes/privacy.php:288 includes/privacy.php:824
+msgid "Invited by"
+msgstr ""
+
+#: includes/privacy.php:289
+msgid "Display name last changed"
+msgstr ""
+
+#: includes/privacy.php:290
+msgid "Account blocked since"
+msgstr ""
+
+#: includes/privacy.php:291
+msgid "Avatar uploads blocked"
+msgstr ""
+
+#: includes/privacy.php:291 includes/privacy.php:452
+msgid "Yes"
+msgstr ""
+
+#: includes/privacy.php:297
+msgid "Account and progress"
+msgstr ""
+
+#: includes/privacy.php:307
+msgid "Birthday"
+msgstr ""
+
+#: includes/privacy.php:310
+msgid "Facebook"
+msgstr ""
+
+#: includes/privacy.php:311
+msgid "X (Twitter)"
+msgstr ""
+
+#: includes/privacy.php:313 includes/privacy.php:823
+msgid "Uploaded avatar"
+msgstr ""
+
+#: includes/privacy.php:319 includes/privacy.php:822
+msgid "Profile"
+msgstr ""
+
+#: includes/privacy.php:335 includes/privacy.php:392 includes/privacy.php:449 includes/privacy.php:492
+msgid "Date"
+msgstr ""
+
+#: includes/privacy.php:336
+msgid "Days"
+msgstr ""
+
+#: includes/privacy.php:337
+msgid "Price"
+msgstr ""
+
+#: includes/privacy.php:343 includes/privacy.php:825
+msgid "VIP purchases"
+msgstr ""
+
+#: includes/privacy.php:388
+msgid "Coin and Cash history"
+msgstr ""
+
+#: includes/privacy.php:393
+msgid "Currency"
+msgstr ""
+
+#: includes/privacy.php:395
+msgid "Before VIP bonus"
+msgstr ""
+
+#: includes/privacy.php:396 includes/privacy.php:452
+msgid "VIP bonus"
+msgstr ""
+
+#: includes/privacy.php:397 includes/privacy.php:451
+msgid "Source"
+msgstr ""
+
+#: includes/privacy.php:445 includes/privacy.php:827
+msgid "EXP history"
+msgstr ""
+
+#: includes/privacy.php:494
+msgid "Message"
+msgstr ""
+
+#: includes/privacy.php:496
+msgid "Read"
+msgstr ""
+
+#: includes/privacy.php:497
+msgid "Link"
+msgstr ""
+
+#: includes/privacy.php:536
+msgid "VIP code"
+msgstr ""
+
+#: includes/privacy.php:536
+msgid "Gift code"
+msgstr ""
+
+#. translators: %s: number of VIP days.
+#: includes/privacy.php:541
+#, php-format
+msgid "%s VIP days"
+msgstr ""
+
+#: includes/privacy.php:558 includes/privacy.php:581
+msgid "Gift and VIP codes"
+msgstr ""
+
+#: includes/privacy.php:564 includes/privacy.php:587
+msgid "Reward"
+msgstr ""
+
+#: includes/privacy.php:565
+msgid "Used on"
+msgstr ""
+
+#: includes/privacy.php:588
+msgid "Given to"
+msgstr ""
+
+#: includes/privacy.php:588
+msgid "This member only"
+msgstr ""
+
+#: includes/privacy.php:590
+msgid "Valid until"
+msgstr ""
+
+#: includes/privacy.php:735
+msgid "Some Coin, Cash or EXP history was still waiting to be saved. Run the erasure again in a few minutes to remove it too."
+msgstr ""
+
+#: includes/privacy.php:797
+msgid "Coin and Cash history was kept by the site settings."
+msgstr ""
+
+#: includes/privacy.php:805
+msgid "Gift and VIP code redemptions keep only the member ID, so the same code cannot be used twice."
+msgstr ""
+
+#: includes/privacy.php:808
+msgid "Gift and VIP code redemptions were kept by the site settings."
+msgstr ""
+
+#: includes/privacy.php:816
+msgid "Coin, Cash, EXP, level, VIP time and check-in progress were kept so the account keeps working. Delete the account to remove them."
+msgstr ""
+
+#: includes/privacy.php:819
+msgid "Account restrictions (blocked account, avatar uploads banned) were kept."
+msgstr ""
+
+#. translators: %s: name of the data, e.g. "Inbox".
+#: includes/privacy.php:831
+#, php-format
+msgid "%s: kept by the site settings."
+msgstr ""
+
+#: includes/privacy.php:989
+msgid "Init User Engine stores the following data about logged-in members. Adjust the text to match the features you use."
+msgstr ""
+
+#: includes/privacy.php:990
+msgid "When you have an account, we store your Coin and Cash balance and history, EXP and level, VIP time and purchases, daily check-ins and rewards, the messages in your inbox, gift and VIP codes you used, who invited you, and the profile details you add (birthday, gender, website, social profiles and uploaded avatar)."
+msgstr ""
+
+#: includes/privacy.php:991
+msgid "You can ask us to export or erase this data. When it is erased, your profile details, avatar, inbox and EXP history are deleted, and your Coin and Cash history is kept without your name. Your balance, level and VIP time stay with your account until the account is deleted."
 msgstr ""

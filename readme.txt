@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -261,6 +261,15 @@ Go to **Users → Init User Engine → Send Notification** in wp-admin.
 You can search users, customize message type, link, priority, and even set expiration.
 
 == Changelog ==
+
+= 1.8.3 – December 11, 2026 =
+- New: **Export & Erase Personal Data** – WordPress's Tools → Export Personal Data / Erase Personal Data now cover Init User Engine: account and progress, profile, VIP purchases, Coin/Cash history, EXP history, inbox, and gift / VIP codes the member used or was given (histories are exported page by page, so members with a lot of data never time out)
+- Erasing deletes the profile details, uploaded avatar, "invited by", VIP purchase list, inbox and EXP history; Coin/Cash history is kept without the member so site totals stay right; code redemptions keep only the member ID so a code cannot be used twice. Balance, level, VIP time and check-in progress stay with the account (WordPress lists them as kept) until the account is deleted
+- New: suggested text for your privacy policy (Settings → Privacy → Policy Guide)
+- Improved: deleting an account now also removes the member's login and display name saved with the gift / VIP codes they used
+- Fixed: with the Lazy Mini Dashboard, themes or templates that find the current page from `$wp->request` (such as older Init Manga versions) highlight the right menu item again
+- New (developers): filter `init_plugin_suite_user_engine_privacy_erase_mode` (delete / anonymize / retain for each part), filter `init_plugin_suite_user_engine_privacy_per_page`, action `init_plugin_suite_user_engine_personal_data_erased`
+- Translations: POT file updated, Vietnamese translation updated
 
 = 1.8.2 – December 11, 2026 =
 - New: **Lazy Mini Dashboard** (Settings → General, on by default). The header now prints only the avatar; the mini dashboard is fetched the first time the member opens it (or hovers / focuses the avatar), so every page is lighter and faster to build. The online reward countdown, unread dot and keyboard shortcuts keep working without opening it

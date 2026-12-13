@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.4\n"
+"Project-Id-Version: Init User Engine 1.8.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T00:00:00+00:00\n"
+"POT-Creation-Date: 2026-12-13T00:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: init-user-engine\n"
@@ -856,6 +856,30 @@ msgstr ""
 
 #: includes/login-lock.php:1054
 msgid "Used by Split Screen and Glass. Leave empty for a gradient made from the Theme Color."
+msgstr ""
+
+#: includes/login-lock.php:1073
+msgid "Search Engines"
+msgstr ""
+
+#: includes/login-lock.php:1080
+msgid "Enable noindex"
+msgstr ""
+
+#: includes/login-lock.php:1083
+msgid "Asks search engines not to index the Login Lock Page. Off by default, so the page can still be indexed."
+msgstr ""
+
+#: includes/login-lock.php:1089
+msgid "Browser Cache"
+msgstr ""
+
+#: includes/login-lock.php:1096
+msgid "Enable nocache_headers"
+msgstr ""
+
+#: includes/login-lock.php:1099
+msgid "Sends no-cache headers so browsers and caching layers do not keep the Login Lock Page. Off by default, so the page can still be cached."
 msgstr ""
 
 #: includes/login-lock.php:1059

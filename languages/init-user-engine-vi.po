@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.4\n"
+"Project-Id-Version: Init User Engine 1.8.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
-"POT-Creation-Date: 2026-12-12T00:00:00+00:00\n"
-"PO-Revision-Date: 2026-12-12T00:00:00+07:00\n"
+"POT-Creation-Date: 2026-12-13T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-12-13T00:00:00+07:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: vi\n"
@@ -3909,7 +3909,7 @@ msgstr "Dòng bản quyền"
 
 #: includes/login-lock.php:871 includes/settings-page.php:28 includes/settings-page.php:29
 msgid "Login Lock Page"
-msgstr "Trang khóa đăng nhập"
+msgstr "Khóa đăng nhập"
 
 #: includes/login-lock.php:873
 msgid "What visitors see while Require Login to Access Site is on. Logo, title, tagline and notice are filled in automatically from your site; type your own text to replace them."
@@ -3979,6 +3979,30 @@ msgstr "Ảnh nền"
 msgid "Used by Split Screen and Glass. Leave empty for a gradient made from the Theme Color."
 msgstr "Dùng cho mẫu Chia đôi màn hình và Kính mờ. Để trống để dùng nền chuyển màu từ Màu chủ đề."
 
+#: includes/login-lock.php:1073
+msgid "Search Engines"
+msgstr "Công cụ tìm kiếm"
+
+#: includes/login-lock.php:1080
+msgid "Enable noindex"
+msgstr "Bật noindex"
+
+#: includes/login-lock.php:1083
+msgid "Asks search engines not to index the Login Lock Page. Off by default, so the page can still be indexed."
+msgstr "Yêu cầu công cụ tìm kiếm không lập chỉ mục trang Khóa đăng nhập. Mặc định tắt, nên trang vẫn có thể được lập chỉ mục."
+
+#: includes/login-lock.php:1089
+msgid "Browser Cache"
+msgstr "Bộ nhớ đệm trình duyệt"
+
+#: includes/login-lock.php:1096
+msgid "Enable nocache_headers"
+msgstr "Bật nocache_headers"
+
+#: includes/login-lock.php:1099
+msgid "Sends no-cache headers so browsers and caching layers do not keep the Login Lock Page. Off by default, so the page can still be cached."
+msgstr "Gửi header không cache để trình duyệt và các lớp cache không lưu trang Khóa đăng nhập. Mặc định tắt, nên trang vẫn có thể được cache."
+
 #: includes/login-lock.php:1059
 msgid "Customize in Your Theme"
 msgstr "Tùy biến trong theme"
@@ -4005,7 +4029,7 @@ msgstr "Thêm mẫu thiết kế riêng bằng filter init_plugin_suite_user_eng
 
 #: includes/login-lock.php:933
 msgid "When enabled, this site is accessible to logged-in users only. Visitors who are not logged in will see the Login Lock Page (design options below) instead of any page content, until they sign in."
-msgstr "Khi bật, chỉ người dùng đã đăng nhập mới truy cập được trang web. Khách chưa đăng nhập sẽ thấy Trang khóa đăng nhập (tùy chọn giao diện ở bên dưới) thay cho nội dung trang, cho đến khi họ đăng nhập."
+msgstr "Khi bật, chỉ người dùng đã đăng nhập mới truy cập được trang web. Khách chưa đăng nhập sẽ thấy trang Khóa đăng nhập (tùy chọn giao diện ở bên dưới) thay cho nội dung trang, cho đến khi họ đăng nhập."
 
 #. translators: %s: Design name.
 #: templates/login-lock.php:40

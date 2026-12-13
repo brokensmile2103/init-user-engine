@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.4
+Stable tag: 1.8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -261,6 +261,13 @@ Go to **Users → Init User Engine → Send Notification** in wp-admin.
 You can search users, customize message type, link, priority, and even set expiration.
 
 == Changelog ==
+
+= 1.8.5 – December 13, 2026 =
+- New: **Enable noindex** on the Login Lock Page (User Engine → Login Lock Page → Search Engines). Adds the robots `noindex` tag to the page visitors see while **Require Login to Access Site** is on. Off by default, so the page can be indexed
+- New: **Enable nocache_headers** on the Login Lock Page (Browser Cache). Sends WordPress's no-cache headers with the page. Off by default, so the page can be cached
+- Changed: these two used to be always on since 1.8.1. After updating the Login Lock Page is no longer sent with `noindex` and no-cache headers unless you tick them – tick both to keep the old behavior
+- New (developers): the Login Lock Page data (filter `init_plugin_suite_user_engine_login_lock_data`) now has `noindex` and `nocache`, so a filter can override either option for a request
+- Translations: POT file updated, Vietnamese translation updated
 
 = 1.8.4 – December 12, 2026 =
 - New: **Privacy Policy checkbox** on the register form. When the site has a published Privacy Policy page (Settings → Privacy), a "I have read and agree to the Privacy Policy" checkbox appears above the Register button, with a link to the page (opens in a new tab, using the page's own title). Nothing changes on sites without a published page

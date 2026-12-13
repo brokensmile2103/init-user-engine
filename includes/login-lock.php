@@ -131,6 +131,8 @@ function init_plugin_suite_user_engine_login_lock_defaults() {
 		'login_lock_tagline'      => '',
 		'login_lock_message'      => '',
 		'login_lock_bg'           => '',
+		'login_lock_noindex'      => 0,
+		'login_lock_nocache'      => 0,
 	);
 }
 
@@ -182,6 +184,10 @@ function init_plugin_suite_user_engine_sanitize_login_lock_settings( $input ) {
 	foreach ( array( 'logo', 'title', 'tagline', 'message', 'footer' ) as $part ) {
 		$output[ 'login_lock_show_' . $part ] = ! empty( $input[ 'login_lock_show_' . $part ] ) ? 1 : 0;
 	}
+
+	// 1.8.5: both off by default (the page can be indexed and cached).
+	$output['login_lock_noindex'] = ! empty( $input['login_lock_noindex'] ) ? 1 : 0;
+	$output['login_lock_nocache'] = ! empty( $input['login_lock_nocache'] ) ? 1 : 0;
 
 	$output['login_lock_logo']    = esc_url_raw( trim( (string) ( $input['login_lock_logo'] ?? '' ) ) );
 	$output['login_lock_bg']      = esc_url_raw( trim( (string) ( $input['login_lock_bg'] ?? '' ) ) );
@@ -319,6 +325,7 @@ function init_plugin_suite_user_engine_login_lock_auto_logo_url() {
  * - `background`  (image URL or '')
  * - `login_url`   (wp-login.php URL that comes back to the current page)
  * - `home_url`
+ * - `noindex`, `nocache` (bool, from the Search Engines / Browser Cache options; 1.8.5)
  *
  * @since 1.8.1
  *
@@ -396,6 +403,8 @@ function init_plugin_suite_user_engine_get_login_lock_data( $style = '', $is_pre
 		'background'  => $settings['login_lock_bg'],
 		'login_url'   => wp_login_url( home_url( add_query_arg( array() ) ) ),
 		'home_url'    => home_url( '/' ),
+		'noindex'     => ! empty( $settings['login_lock_noindex'] ),
+		'nocache'     => ! empty( $settings['login_lock_nocache'] ),
 	);
 
 	/**
@@ -426,6 +435,8 @@ function init_plugin_suite_user_engine_get_login_lock_data( $style = '', $is_pre
 			'background'  => '',
 			'login_url'   => wp_login_url(),
 			'home_url'    => home_url( '/' ),
+			'noindex'     => false,
+			'nocache'     => false,
 		)
 	);
 }
@@ -654,8 +665,8 @@ function init_plugin_suite_user_engine_render_login_lock_page( $is_preview = fal
 		99
 	);
 
-	// A locked site should not be indexed.
-	if ( function_exists( 'wp_robots_no_robots' ) ) {
+	// Optional (1.8.5): ask search engines not to index the page.
+	if ( ! empty( $iue_lock['noindex'] ) && function_exists( 'wp_robots_no_robots' ) ) {
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
 	}
 
@@ -663,7 +674,10 @@ function init_plugin_suite_user_engine_render_login_lock_page( $is_preview = fal
 		add_filter( 'show_admin_bar', '__return_false' );
 	}
 
-	nocache_headers();
+	// Optional (1.8.5): send no-cache headers so browsers and caches do not keep the page.
+	if ( ! empty( $iue_lock['nocache'] ) ) {
+		nocache_headers();
+	}
 
 	/**
 	 * Fires before the Login Lock Page is printed.
@@ -1052,6 +1066,32 @@ function init_plugin_suite_user_engine_render_login_lock_settings( $options ) {
 		<td>
 			<?php init_plugin_suite_user_engine_login_lock_image_field( 'login_lock_bg', $lock['login_lock_bg'], 'iue-lock-bg' ); ?>
 			<p class="description"><?php esc_html_e( 'Used by Split Screen and Glass. Leave empty for a gradient made from the Theme Color.', 'init-user-engine' ); ?></p>
+		</td>
+	</tr>
+
+	<tr class="iue-lock-row">
+		<th scope="row"><?php esc_html_e( 'Search Engines', 'init-user-engine' ); ?></th>
+		<td>
+			<label>
+				<input type="checkbox" value="1"
+					name="<?php echo esc_attr( $opt . '[login_lock_noindex]' ); ?>"
+					<?php checked( ! empty( $lock['login_lock_noindex'] ) ); ?> />
+				<?php esc_html_e( 'Enable noindex', 'init-user-engine' ); ?>
+			</label>
+			<p class="description"><?php esc_html_e( 'Asks search engines not to index the Login Lock Page. Off by default, so the page can still be indexed.', 'init-user-engine' ); ?></p>
+		</td>
+	</tr>
+
+	<tr class="iue-lock-row">
+		<th scope="row"><?php esc_html_e( 'Browser Cache', 'init-user-engine' ); ?></th>
+		<td>
+			<label>
+				<input type="checkbox" value="1"
+					name="<?php echo esc_attr( $opt . '[login_lock_nocache]' ); ?>"
+					<?php checked( ! empty( $lock['login_lock_nocache'] ) ); ?> />
+				<?php esc_html_e( 'Enable nocache_headers', 'init-user-engine' ); ?>
+			</label>
+			<p class="description"><?php esc_html_e( 'Sends no-cache headers so browsers and caching layers do not keep the Login Lock Page. Off by default, so the page can still be cached.', 'init-user-engine' ); ?></p>
 		</td>
 	</tr>
 

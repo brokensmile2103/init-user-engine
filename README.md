@@ -4,7 +4,7 @@
 
 **Pure JavaScript. Real-time REST API. Built for frontend-first WordPress.**
 
-[![Version](https://img.shields.io/badge/stable-v1.8.5-blue.svg)](https://wordpress.org/plugins/init-user-engine/)
+[![Version](https://img.shields.io/badge/stable-v1.8.6-blue.svg)](https://wordpress.org/plugins/init-user-engine/)
 [![License](https://img.shields.io/badge/license-GPLv2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 ![Made with ❤️ in HCMC](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F%20in%20HCMC-blue)
 
@@ -19,6 +19,7 @@ You get full control over user interactions: check-in, VIP purchase, Coin/EXP re
 - Shortcode `[init_user_engine]` to display avatar + modal dashboard
 - Lazy Mini Dashboard (on by default): the header prints only the avatar, the dashboard loads on click / hover / focus. Online reward countdown, unread dot and Alt + E work before it is opened
 - Frontend login & registration modal with Cloudflare Turnstile (or built-in math captcha) protection
+- Optional Secret Question on registration (your own questions and answers), in place of the math captcha or on top of Turnstile
 - Optional "Login After Register" to sign users in automatically right after they create an account (disabled by default)
 - Failed logins reopen the login modal on the current page with an inline error message, instead of redirecting to `wp-login.php`
 - "Forgot password?" form inside the login modal using the native WordPress reset flow (optional, on by default; a custom Lost Password URL always wins)
@@ -62,6 +63,7 @@ Base: `/wp-json/inituser/v1/`
 
 - `POST /register` – Create new user account  
 - `GET  /captcha` – Get a fallback math captcha (used when Turnstile is not configured)  
+- `GET  /secret-question` – Get a one-time token and the secret question(s) for the register form  
 - `POST /checkin` – Daily check-in (see [Streak Recovery flow](#streak-recovery-flow))  
 - `POST /claim-reward` – Claim online reward  
 - `GET  /transactions` – View wallet logs  
@@ -127,6 +129,8 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `init_plugin_suite_user_engine_validate_register_fields` – Validate or modify registration fields before account creation  
 - `init_plugin_suite_user_engine_daily_tasks` – Add or modify daily task list and logic  
 - `init_plugin_suite_user_engine_captcha_bank` – Extend the captcha question bank with custom items  
+- `init_plugin_suite_user_engine_secret_questions` – Modify the secret questions (`id`, `question`, `answers`)  
+- `init_plugin_suite_user_engine_secret_question_match` – Modify how a secret question answer is compared  
 - `init_plugin_suite_user_engine_format_log_message` – Customize transaction log message display with access to entry data, source, type, and amount  
 - `init_plugin_suite_user_engine_exp_log_label` – Customize the label shown for an EXP log entry  
 - `init_plugin_suite_user_engine_should_keep_original` – Override decision to keep original uploaded avatar (GIF or other formats)  

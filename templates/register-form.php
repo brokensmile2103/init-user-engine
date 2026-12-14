@@ -29,6 +29,9 @@
 	$disable_captcha  = ! empty( $options['disable_captcha'] );
 	$turnstile_key    = $options['turnstile_site_key'] ?? '';
 	$turnstile_theme  = $options['turnstile_theme'] ?? 'auto';
+
+	// 1.8.6: a Secret Question replaces the math captcha; Turnstile (if on) stays.
+	$secret_question  = function_exists( 'init_plugin_suite_user_engine_secret_question_active' ) && init_plugin_suite_user_engine_secret_question_active();
 	?>
 
 	<?php if ( ! $disable_captcha ) : ?>
@@ -40,7 +43,7 @@
 					data-size="normal">
 				</div>
 			</p>
-		<?php else : ?>
+		<?php elseif ( ! $secret_question ) : ?>
 			<p class="iue-form-group iue-register-captcha">
 				<label for="iue_register_captcha_answer"><?php esc_html_e( 'Captcha', 'init-user-engine' ); ?></label><br>
 				<span id="iue-captcha-question" class="iue-captcha-question"><?php esc_html_e( 'Loading...', 'init-user-engine' ); ?></span><br>
@@ -48,6 +51,16 @@
 					placeholder="<?php esc_attr_e( 'Type your answer here', 'init-user-engine' ); ?>" required>
 			</p>
 		<?php endif; ?>
+	<?php endif; ?>
+
+	<?php if ( $secret_question ) : ?>
+		<?php // 1.8.6: filled by guest.js (the question comes from GET /secret-question, so page caches cannot freeze it). ?>
+		<div class="iue-form-group iue-register-secret" id="iue-secret-question">
+			<span class="iue-secret-title" id="iue-secret-title"><?php esc_html_e( 'Secret question', 'init-user-engine' ); ?></span>
+			<div class="iue-secret-list" id="iue-secret-list" aria-live="polite">
+				<span class="iue-secret-loading"><?php esc_html_e( 'Loading...', 'init-user-engine' ); ?></span>
+			</div>
+		</div>
 	<?php endif; ?>
 
 	<?php

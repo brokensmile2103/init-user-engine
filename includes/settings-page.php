@@ -157,6 +157,9 @@ function init_plugin_suite_user_engine_sanitize_settings( $input ) {
 	$turnstile_theme 					 = $input['turnstile_theme'] ?? 'auto';
 	$output['turnstile_theme'] 			 = in_array( $turnstile_theme, [ 'auto', 'light', 'dark' ], true ) ? $turnstile_theme : 'auto';
 
+	// 1.8.6: Secret Question (replaces the math captcha, or comes on top of Turnstile).
+	$output = array_merge( $output, init_plugin_suite_user_engine_sanitize_secret_question_settings( $input ) );
+
 	$output['protect_wp_login_form']        = ! empty( $input['protect_wp_login_form'] ) ? 1 : 0;
 	$output['protect_wp_register_form']     = ! empty( $input['protect_wp_register_form'] ) ? 1 : 0;
 	$output['protect_wp_lostpassword_form'] = ! empty( $input['protect_wp_lostpassword_form'] ) ? 1 : 0;
@@ -738,6 +741,84 @@ function init_plugin_suite_user_engine_render_settings_page() {
 						</select>
 						<p class="description">
 							<?php esc_html_e( 'Choose the visual style of the captcha widget (auto, light, or dark).', 'init-user-engine' ); ?>
+						</p>
+					</td>
+				</tr>
+
+				<?php
+				// 1.8.6: Secret Question.
+				$iue_sq_parsed = init_plugin_suite_user_engine_parse_secret_questions( $options['secret_question_list'] ?? '' );
+				$iue_sq_valid  = count( $iue_sq_parsed['questions'] );
+				$iue_sq_mode   = 'rotate' === ( $options['secret_question_mode'] ?? 'all' ) ? 'rotate' : 'all';
+				?>
+				<tr>
+					<th colspan="2">
+						<h2><?php esc_html_e( 'Secret Question', 'init-user-engine' ); ?></h2>
+						<p class="description" style="margin-top:4px;">
+							<?php esc_html_e( 'Ask visitors your own question(s) on the registration form. It replaces the built-in math captcha; when Cloudflare Turnstile is set up, Turnstile stays and the question is added. The Disable Captcha switch does not turn it off.', 'init-user-engine' ); ?>
+						</p>
+					</th>
+				</tr>
+
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Enable Secret Question', 'init-user-engine' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox"
+								name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[secret_question_enabled]"
+								value="1"
+								<?php checked( $options['secret_question_enabled'] ?? 0, 1 ); ?>
+							/>
+							<?php esc_html_e( 'Ask a secret question when someone registers.', 'init-user-engine' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( 'Needs at least one valid question below. Without one, the registration form keeps working as before.', 'init-user-engine' ); ?></p>
+					</td>
+				</tr>
+
+				<tr>
+					<th scope="row"><label for="iue-secret-question-mode"><?php esc_html_e( 'Answer Mode', 'init-user-engine' ); ?></label></th>
+					<td>
+						<select id="iue-secret-question-mode" name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[secret_question_mode]">
+							<option value="all" <?php selected( $iue_sq_mode, 'all' ); ?>><?php esc_html_e( 'All questions – the visitor answers every question', 'init-user-engine' ); ?></option>
+							<option value="rotate" <?php selected( $iue_sq_mode, 'rotate' ); ?>><?php esc_html_e( 'Rotate – one random question, the visitor answers only that one', 'init-user-engine' ); ?></option>
+						</select>
+					</td>
+				</tr>
+
+				<tr>
+					<th scope="row"><label for="iue-secret-question-list"><?php esc_html_e( 'Questions', 'init-user-engine' ); ?></label></th>
+					<td>
+						<textarea class="large-text code" rows="6" id="iue-secret-question-list"
+							name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[secret_question_list]"
+							placeholder="<?php echo esc_attr( "What is the name of this site? | Init HTML | InitHTML\nWhat color is the sky on a clear day? | blue" ); ?>"><?php echo esc_textarea( $options['secret_question_list'] ?? '' ); ?></textarea>
+						<p class="description">
+							<?php esc_html_e( 'One question per line, written as:', 'init-user-engine' ); ?>
+							<code>Question | answer</code>
+							<?php esc_html_e( 'Add more accepted answers after more | signs. Capital letters, extra spaces and accents are ignored.', 'init-user-engine' ); ?>
+						</p>
+						<p class="description">
+							<?php
+							echo esc_html(
+								sprintf(
+									/* translators: %d: Number of valid questions. */
+									_n( '%d valid question found.', '%d valid questions found.', $iue_sq_valid, 'init-user-engine' ),
+									$iue_sq_valid
+								)
+							);
+							?>
+							<?php if ( ! empty( $iue_sq_parsed['ignored'] ) ) : ?>
+								<strong style="color:#b32d2e;">
+									<?php
+									echo esc_html(
+										sprintf(
+											/* translators: %s: Comma-separated line numbers. */
+											__( 'Ignored lines (missing question or answer, or repeated question): %s', 'init-user-engine' ),
+											implode( ', ', $iue_sq_parsed['ignored'] )
+										)
+									);
+									?>
+								</strong>
+							<?php endif; ?>
 						</p>
 					</td>
 				</tr>

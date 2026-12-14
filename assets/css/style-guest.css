@@ -159,6 +159,36 @@
 	text-decoration: underline;
 }
 
+/* ==== Secret Question (Register, 1.8.6) ==== */
+.iue-register-secret {
+	margin: 0 0 20px;
+}
+.iue-secret-title {
+	display: block;
+	margin: 0 0 8px;
+	font-weight: 600;
+}
+.iue-secret-item + .iue-secret-item {
+	margin-top: 12px;
+}
+.iue-secret-text {
+	display: block;
+	margin: 0 0 6px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+.iue-secret-input {
+	width: 100%;
+	box-sizing: border-box;
+}
+.iue-secret-loading,
+.iue-secret-error {
+	font-size: 14px;
+}
+.iue-secret-error {
+	color: #b30000;
+}
+
 /* ==== Submit Button (Login + Register + Lost Password) ==== */
 .iue-login-form input[type="submit"],
 .iue-login-form .login-submit input[type="submit"],
@@ -378,6 +408,9 @@
 }
 #init-user-engine-login-modal.dark .iue-register-privacy {
 	color: #aaa;
+}
+#init-user-engine-login-modal.dark .iue-secret-error {
+	color: #ff8a8a;
 }
 #init-user-engine-login-modal.dark .iue-reset-link a:hover {
 	color: #999;

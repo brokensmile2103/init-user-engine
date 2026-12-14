@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.5
+Stable tag: 1.8.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ What you get:
 - Display user avatar and dashboard via shortcode
 - Show level, EXP, Coin/Cash, and full user wallet
 - Frontend login & registration modal with Cloudflare Turnstile (or built-in math captcha) protection
+- Optional **Secret Question** on registration: your own questions and answers, in place of the math captcha or on top of Turnstile
 - Let users check-in daily and receive timed rewards
 - Auto-track referral registrations with reward system
 - Let users buy VIP status using Coin, Cash, or both
@@ -55,6 +56,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 - "Login After Register" option to automatically sign users in right after they create an account (disabled by default)  
 - Failed logins reopen the login modal on the current page with an inline error message, instead of redirecting to `wp-login.php`  
 - Cloudflare Turnstile captcha on registration, with a built-in math-question captcha as automatic fallback when no Turnstile keys are set  
+- Optional Secret Question on registration (Settings → General → Secret Question): one or many questions with accepted answers, answered all at once or one at a time (rotating)  
 - Optional protection of the native WordPress login, registration, and lost-password forms (`wp-login.php`) using the same Turnstile setup  
 - "Forgot password?" form right inside the login modal, using the native WordPress reset flow (can be turned off; a custom Lost Password URL always takes priority)  
 - Custom redirect URLs for "Register" and "Lost password" links  
@@ -159,6 +161,8 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 - `init_plugin_suite_user_engine_after_register` – Hook after successful user registration (pass user ID and submitted data)  
 - `init_plugin_suite_user_engine_daily_tasks` – Add or modify daily task list and logic  
 - `init_plugin_suite_user_engine_captcha_bank` – Extend or modify the internal captcha question bank used for fallback validation  
+- `init_plugin_suite_user_engine_secret_questions` – Modify the secret questions of the registration form (each item has `id`, `question` and `answers`)
+- `init_plugin_suite_user_engine_secret_question_match` – Modify how an answer to a secret question is compared (receives the result, the typed answer, the accepted answers and the question)
 - `init_plugin_suite_user_engine_format_log_message` – Customize transaction log message display with access to entry data, source, type, and amount  
 - `init_plugin_suite_user_engine_should_keep_original` – Override decision to keep original uploaded avatar (GIF or other formats)  
 - `init_plugin_suite_user_engine_vip_expire_soon_threshold` – Modify the threshold (in seconds) used to determine when VIP is considered close to expiration  
@@ -262,10 +266,22 @@ You can search users, customize message type, link, priority, and even set expir
 
 == Changelog ==
 
+= 1.8.6 – December 14, 2026 =
+- New: **Secret Question** on the register form (Settings → General → Secret Question, off by default). Write your own questions, one per line, as `Question | answer | another accepted answer`; capital letters, extra spaces and accents are ignored ("Ha Noi" matches "Hà Nội")
+- If the math captcha is on, the secret question replaces it. If Cloudflare Turnstile is on, Turnstile stays and the question is added. The **Disable Captcha** switch does not turn the question off
+- **Answer Mode**: *All questions* (the visitor answers every question) or *Rotate* (the server picks one random question and the visitor answers only that one)
+- Answers never reach the browser. The form gets the question and a one-time token from `GET /inituser/v1/secret-question` (never cached, so page caches cannot freeze a question), and `POST /inituser/v1/register` checks `secret_token` and `secret_answers` after Turnstile. A token expires after 15 minutes, is used up by the first right answer, and allows 3 wrong tries; an IP address is refused after 20 wrong answers. Error codes: `secret_required`, `secret_invalid`, `secret_expired`, `secret_wrong`, `secret_attempts`, `secret_rate_limit`
+- Safe by design: the question stays off while the list has no valid line, so a typing mistake can never lock visitors out. Settings shows how many valid questions were found and which lines were ignored
+- Works in the popup window and on every Login Lock Page design, in light and dark mode. Theme overrides of `register-form.php` made before 1.8.6 keep working: `guest.js` adds the question and removes the old math captcha by itself
+- Improved: the Turnstile widget of the register form is reset after any failed registration (a Turnstile token works only once)
+- New (developers): filters `init_plugin_suite_user_engine_secret_questions` (change the questions) and `init_plugin_suite_user_engine_secret_question_match` (change how an answer is compared), helper `init_plugin_suite_user_engine_secret_question_active()`
+- Translations: POT file updated, Vietnamese translation updated
+
 = 1.8.5 – December 13, 2026 =
 - New: **Enable noindex** on the Login Lock Page (User Engine → Login Lock Page → Search Engines). Adds the robots `noindex` tag to the page visitors see while **Require Login to Access Site** is on. Off by default, so the page can be indexed
 - New: **Enable nocache_headers** on the Login Lock Page (Browser Cache). Sends WordPress's no-cache headers with the page. Off by default, so the page can be cached
 - Changed: these two used to be always on since 1.8.1. After updating the Login Lock Page is no longer sent with `noindex` and no-cache headers unless you tick them – tick both to keep the old behavior
+- Improved: the Vietnamese name of the screen is now "Khóa đăng nhập" (was "Trang khóa đăng nhập")
 - New (developers): the Login Lock Page data (filter `init_plugin_suite_user_engine_login_lock_data`) now has `noindex` and `nocache`, so a filter can override either option for a request
 - Translations: POT file updated, Vietnamese translation updated
 

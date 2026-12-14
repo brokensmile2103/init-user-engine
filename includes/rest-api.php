@@ -401,6 +401,9 @@ function init_plugin_suite_user_engine_api_register_user( WP_REST_Request $reque
     // Check setting disable_captcha
     $disable_captcha = ! empty( $settings['disable_captcha'] );
 
+    // 1.8.6: when a Secret Question is set up it replaces the math captcha (Turnstile, if on, stays).
+    $secret_question_active = function_exists( 'init_plugin_suite_user_engine_secret_question_active' ) && init_plugin_suite_user_engine_secret_question_active();
+
     // ---- CAPTCHA / TURNSTILE ----
     if ( ! $disable_captcha ) {
         $has_turnstile = ! empty( $settings['turnstile_site_key'] ) && ! empty( $settings['turnstile_secret_key'] );
@@ -425,7 +428,7 @@ function init_plugin_suite_user_engine_api_register_user( WP_REST_Request $reque
             if ( is_wp_error( $verify_res ) ) {
                 return $verify_res;
             }
-        } else {
+        } elseif ( ! $secret_question_active ) {
             // Fallback: captcha cũ
             $captcha_token  = sanitize_text_field( $data['captcha_token'] ?? '' );
             $captcha_answer = intval( $data['captcha_answer'] ?? 0 );
@@ -434,6 +437,18 @@ function init_plugin_suite_user_engine_api_register_user( WP_REST_Request $reque
             if ( is_wp_error( $captcha_result ) ) {
              return $captcha_result;
             }
+        }
+    }
+
+    // ---- Secret Question (1.8.6) ----
+    // Checked after Turnstile, so Turnstile gates every guess. "Disable Captcha" does not switch it off.
+    if ( $secret_question_active ) {
+        $secret_token   = $data['secret_token'] ?? $request->get_param( 'secret_token' );
+        $secret_answers = $data['secret_answers'] ?? $request->get_param( 'secret_answers' );
+
+        $secret_result = init_plugin_suite_user_engine_verify_secret_question( $secret_token, $secret_answers );
+        if ( is_wp_error( $secret_result ) ) {
+            return $secret_result;
         }
     }
 

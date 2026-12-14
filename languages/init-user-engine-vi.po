@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.5\n"
+"Project-Id-Version: Init User Engine 1.8.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
-"POT-Creation-Date: 2026-12-13T00:00:00+00:00\n"
-"PO-Revision-Date: 2026-12-13T00:00:00+07:00\n"
+"POT-Creation-Date: 2026-12-14T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-12-14T00:00:00+07:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: vi\n"
@@ -4290,3 +4290,110 @@ msgstr "Tôi đã đọc và đồng ý với %s"
 #: init-user-engine.php:157 includes/rest-api.php:444
 msgid "Please agree to the Privacy Policy to register."
 msgstr "Vui lòng đồng ý với Chính sách bảo mật để đăng ký."
+
+#: init-user-engine.php templates/register-form.php
+msgid "Secret question"
+msgstr "Câu hỏi bí mật"
+
+#: init-user-engine.php
+msgid "Secret questions"
+msgstr "Các câu hỏi bí mật"
+
+#: init-user-engine.php includes/secret-question.php
+msgid "Please answer the secret question."
+msgstr "Vui lòng trả lời câu hỏi bí mật."
+
+#: init-user-engine.php
+msgid "Please answer all the secret questions."
+msgstr "Vui lòng trả lời tất cả câu hỏi bí mật."
+
+#: init-user-engine.php
+msgid "The secret question has not loaded yet. Please wait..."
+msgstr "Câu hỏi bí mật chưa tải xong. Vui lòng đợi..."
+
+#: init-user-engine.php
+msgid "The secret question has expired. Loading a new one..."
+msgstr "Câu hỏi bí mật đã hết hạn. Đang tải câu hỏi mới..."
+
+#: init-user-engine.php
+msgid "Could not load the secret question. Please refresh the page."
+msgstr "Không tải được câu hỏi bí mật. Vui lòng tải lại trang."
+
+#: includes/secret-question.php
+msgid "Secret question is not enabled."
+msgstr "Câu hỏi bí mật chưa được bật."
+
+#: includes/secret-question.php
+msgid "Too many incorrect answers. Please try again later."
+msgstr "Bạn đã trả lời sai quá nhiều lần. Vui lòng thử lại sau."
+
+#: includes/secret-question.php
+msgid "Invalid secret question. Please try again."
+msgstr "Câu hỏi bí mật không hợp lệ. Vui lòng thử lại."
+
+#: includes/secret-question.php
+msgid "The secret question has expired. Please answer the new one."
+msgstr "Câu hỏi bí mật đã hết hạn. Vui lòng trả lời câu hỏi mới."
+
+#: includes/secret-question.php
+msgid "Too many incorrect answers. Please answer a new question."
+msgstr "Bạn đã trả lời sai quá nhiều lần. Vui lòng trả lời câu hỏi mới."
+
+#: includes/secret-question.php
+msgid "Incorrect answer. Please try again."
+msgstr "Câu trả lời chưa đúng. Vui lòng thử lại."
+
+#: includes/settings-page.php
+msgid "Secret Question"
+msgstr "Câu hỏi bí mật"
+
+#: includes/settings-page.php
+msgid "Ask visitors your own question(s) on the registration form. It replaces the built-in math captcha; when Cloudflare Turnstile is set up, Turnstile stays and the question is added. The Disable Captcha switch does not turn it off."
+msgstr "Hỏi khách các câu hỏi do bạn đặt ngay trên form đăng ký. Câu hỏi thay thế captcha phép tính có sẵn; khi đã cấu hình Cloudflare Turnstile thì giữ Turnstile và thêm câu hỏi. Công tắc Tắt Captcha không tắt được câu hỏi này."
+
+#: includes/settings-page.php
+msgid "Enable Secret Question"
+msgstr "Bật câu hỏi bí mật"
+
+#: includes/settings-page.php
+msgid "Ask a secret question when someone registers."
+msgstr "Hỏi câu hỏi bí mật khi có người đăng ký."
+
+#: includes/settings-page.php
+msgid "Needs at least one valid question below. Without one, the registration form keeps working as before."
+msgstr "Cần ít nhất một câu hỏi hợp lệ ở bên dưới. Nếu chưa có, form đăng ký vẫn hoạt động như trước."
+
+#: includes/settings-page.php
+msgid "Answer Mode"
+msgstr "Chế độ trả lời"
+
+#: includes/settings-page.php
+msgid "All questions – the visitor answers every question"
+msgstr "Tất cả câu hỏi – khách phải trả lời mọi câu hỏi"
+
+#: includes/settings-page.php
+msgid "Rotate – one random question, the visitor answers only that one"
+msgstr "Xoay vòng – chọn ngẫu nhiên một câu hỏi, khách chỉ cần trả lời câu đó"
+
+#: includes/settings-page.php
+msgid "Questions"
+msgstr "Câu hỏi"
+
+#: includes/settings-page.php
+msgid "One question per line, written as:"
+msgstr "Mỗi dòng một câu hỏi, viết theo dạng:"
+
+#: includes/settings-page.php
+msgid "Add more accepted answers after more | signs. Capital letters, extra spaces and accents are ignored."
+msgstr "Thêm các đáp án được chấp nhận khác sau các dấu |. Không phân biệt chữ hoa/thường, khoảng trắng thừa và dấu tiếng Việt."
+
+#: includes/settings-page.php
+msgid "Ignored lines (missing question or answer, or repeated question): %s"
+msgstr "Dòng bị bỏ qua (thiếu câu hỏi hoặc đáp án, hoặc trùng câu hỏi): %s"
+
+#. translators: %d: Number of valid questions.
+#: includes/settings-page.php
+msgid "%d valid question found."
+msgid_plural "%d valid questions found."
+msgstr[0] "Tìm thấy %d câu hỏi hợp lệ."
+

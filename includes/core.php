@@ -67,6 +67,21 @@ function init_plugin_suite_user_engine_do_cleanup() {
 		)
 	);
 
+	// Dọn transients của câu hỏi bí mật hết hạn (1.8.6).
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE a, b FROM {$wpdb->options} a, {$wpdb->options} b
+			 WHERE a.option_name LIKE %s
+			 AND a.option_name = CONCAT('_transient_timeout_', SUBSTRING(b.option_name, 12))
+			 AND b.option_name LIKE %s
+			 AND a.option_value < %d",
+			'_transient_timeout_iue_secretq_%',
+			'_transient_iue_secretq_%',
+			$current_time
+		)
+	);
+
 	// Dọn rate limit transients hết hạn.
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	$wpdb->query(

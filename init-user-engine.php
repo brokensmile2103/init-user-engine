@@ -3,7 +3,7 @@
  * Plugin Name: Init User Engine
  * Plugin URI: https://inithtml.com/plugin/init-user-engine/
  * Description: Lightweight, gamified user engine with EXP, wallet, check-in, VIP, inbox, and referral – powered by REST API and Vanilla JS.
- * Version: 1.8.5
+ * Version: 1.8.6
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-user-engine
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
 // Constant Definitions
 // =======================
 
-define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.5' );
+define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.6' );
 define( 'INIT_PLUGIN_SUITE_IUE_SLUG',           'init-user-engine' );
 define( 'INIT_PLUGIN_SUITE_IUE_OPTION',         'init_plugin_suite_user_engine_settings' );
 define( 'INIT_PLUGIN_SUITE_IUE_NAMESPACE',      'inituser/v1' );
@@ -70,6 +70,7 @@ require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'display-name-limit.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'profile-security.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'settings-page.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'privacy.php';
+require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'secret-question.php';
 
 if ( is_admin() ) {
     require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'ajax.php';
@@ -136,8 +137,12 @@ function init_plugin_suite_user_engine_enqueue_guest_assets() {
     // 1.8.4: Privacy Policy consent on the register form (null when there is no published page).
     $privacy_policy = function_exists( 'init_plugin_suite_user_engine_register_privacy_policy' ) ? init_plugin_suite_user_engine_register_privacy_policy() : null;
 
+    // 1.8.6: Secret Question on the register form (null when it is off or the list has no valid question).
+    $secret_question = function_exists( 'init_plugin_suite_user_engine_secret_question_active' ) && init_plugin_suite_user_engine_secret_question_active();
+
     wp_localize_script( 'init-user-engine-guest', 'InitUserEngineData', [
         'rest_url' => esc_url_raw( rest_url( INIT_PLUGIN_SUITE_IUE_NAMESPACE ) ),
+        'secret'   => $secret_question ? [ 'enabled' => true ] : null,
         'privacy'  => $privacy_policy ? [
             'label' => init_plugin_suite_user_engine_register_privacy_label( $privacy_policy ),
         ] : null,
@@ -156,6 +161,15 @@ function init_plugin_suite_user_engine_enqueue_guest_assets() {
             'password_weak'        => __( 'Password must contain both letters and numbers.', 'init-user-engine' ),
             'privacy_required'     => __( 'Please agree to the Privacy Policy to register.', 'init-user-engine' ),
             'captcha_required'     => __( 'Please complete the captcha.', 'init-user-engine' ),
+            'secret_title'         => __( 'Secret question', 'init-user-engine' ),
+            'secret_title_multi'   => __( 'Secret questions', 'init-user-engine' ),
+            'secret_loading'       => __( 'Loading...', 'init-user-engine' ),
+            'secret_placeholder'   => __( 'Type your answer here', 'init-user-engine' ),
+            'secret_required'      => __( 'Please answer the secret question.', 'init-user-engine' ),
+            'secret_required_all'  => __( 'Please answer all the secret questions.', 'init-user-engine' ),
+            'secret_not_loaded'    => __( 'The secret question has not loaded yet. Please wait...', 'init-user-engine' ),
+            'secret_expired'       => __( 'The secret question has expired. Loading a new one...', 'init-user-engine' ),
+            'secret_load_failed'   => __( 'Could not load the secret question. Please refresh the page.', 'init-user-engine' ),
             'captcha_not_loaded'   => __( 'Captcha not loaded. Please wait...', 'init-user-engine' ),
             'captcha_expired'      => __( 'Captcha expired. Loading new one...', 'init-user-engine' ),
             'too_many_attempts'    => __( 'Too many attempts. Please wait before trying again.', 'init-user-engine' ),

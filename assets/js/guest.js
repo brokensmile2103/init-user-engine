@@ -417,8 +417,136 @@ document.addEventListener('DOMContentLoaded', function () {
 		const form = document.getElementById('iue-register-form');
 		if (!form) return;
 
-		const captchaInput   = document.getElementById('iue_register_captcha_answer');
-		const hasCaptcha     = !!captchaInput;
+		let captchaInput     = document.getElementById('iue_register_captcha_answer');
+		let hasCaptcha       = !!captchaInput;
+
+		// Turnstile placeholder (id từ template)
+		const turnstileEl    = document.getElementById('iue-turnstile');
+		const hasTurnstile   = !!turnstileEl;
+
+		// ---- 1.8.6: Secret Question ----
+		// Replaces the math captcha (Turnstile, if on, stays). The question is fetched from the
+		// REST API so page caches cannot freeze it. A theme copy of register-form.php made before
+		// 1.8.6 has no container, so it is added here.
+		const secretI18n = window.InitUserEngineData?.i18n || {};
+		let secretOn     = !!window.InitUserEngineData?.secret?.enabled;
+		let currentSecret = null;
+		let secretRequest = 0;
+
+		function secretText(key, fallback) {
+			return secretI18n[key] || fallback;
+		}
+		function getSecretList() {
+			return document.getElementById('iue-secret-list');
+		}
+		function enableSecretQuestion() {
+			secretOn = true;
+
+			// The secret question replaces the math captcha (not Turnstile).
+			if (captchaInput && !hasTurnstile) {
+				const legacyRow = captchaInput.closest('.iue-register-captcha') || captchaInput.closest('.iue-form-group');
+				if (legacyRow) legacyRow.remove();
+				captchaInput = null;
+				hasCaptcha = false;
+			}
+
+			if (!document.getElementById('iue-secret-question')) {
+				const box = document.createElement('div');
+				box.className = 'iue-form-group iue-register-secret';
+				box.id = 'iue-secret-question';
+				const title = document.createElement('span');
+				title.className = 'iue-secret-title';
+				title.id = 'iue-secret-title';
+				title.textContent = secretText('secret_title', 'Secret question');
+				const list = document.createElement('div');
+				list.className = 'iue-secret-list';
+				list.id = 'iue-secret-list';
+				list.setAttribute('aria-live', 'polite');
+				box.appendChild(title);
+				box.appendChild(list);
+				const submitBtn = form.querySelector('[type="submit"]');
+				const anchor = submitBtn ? (submitBtn.closest('.iue-form-group') || submitBtn) : null;
+				if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+				else form.appendChild(box);
+			}
+		}
+		async function loadSecretQuestion() {
+			if (!secretOn) return;
+			const list = getSecretList();
+			if (!list) return;
+
+			const requestId = ++secretRequest;
+			list.setAttribute('aria-busy', 'true');
+			try {
+				// rest_url có thể đã chứa "?" khi site dùng permalink "Plain" (?rest_route=...)
+				const url = `${InitUserEngineData.rest_url}/secret-question`;
+				const res = await fetch(`${url}${url.indexOf('?') === -1 ? '?' : '&'}_=${Date.now()}`, {
+					headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
+				});
+				if (!res.ok) throw new Error('Failed to load secret question');
+				const data = await res.json();
+				if (!data || !data.token || !Array.isArray(data.questions) || !data.questions.length) throw new Error('Invalid secret question');
+				if (requestId !== secretRequest) return; // a newer request replaced this one
+
+				currentSecret = data;
+
+				const title = document.getElementById('iue-secret-title');
+				if (title) {
+					title.textContent = data.questions.length > 1
+						? secretText('secret_title_multi', 'Secret questions')
+						: secretText('secret_title', 'Secret question');
+				}
+
+				list.textContent = '';
+				data.questions.forEach((q, i) => {
+					const row = document.createElement('div');
+					row.className = 'iue-secret-item';
+					const inputId = `iue_register_secret_${i}`;
+					const label = document.createElement('label');
+					label.setAttribute('for', inputId);
+					label.className = 'iue-secret-text';
+					label.textContent = q.text;
+					const input = document.createElement('input');
+					input.type = 'text';
+					input.id = inputId;
+					input.className = 'iue-input iue-secret-input';
+					input.autocomplete = 'off';
+					input.required = true;
+					input.dataset.qid = q.id;
+					input.placeholder = secretText('secret_placeholder', 'Type your answer here');
+					row.appendChild(label);
+					row.appendChild(input);
+					list.appendChild(row);
+				});
+			} catch (error) {
+				if (requestId !== secretRequest) return;
+				console.error('Secret question load error:', error);
+				currentSecret = null;
+				list.textContent = '';
+				const msg = document.createElement('span');
+				msg.className = 'iue-secret-error';
+				msg.textContent = secretText('secret_load_failed', 'Could not load the secret question. Please refresh the page.');
+				list.appendChild(msg);
+			} finally {
+				if (requestId === secretRequest) list.removeAttribute('aria-busy');
+			}
+		}
+		function collectSecretAnswers() {
+			const inputs = Array.from(document.querySelectorAll('#iue-secret-list .iue-secret-input'));
+			const answers = {};
+			let firstEmpty = null;
+			inputs.forEach(input => {
+				const value = input.value.trim();
+				if (!value && !firstEmpty) firstEmpty = input;
+				answers[input.dataset.qid] = value;
+			});
+			return { answers, inputs, firstEmpty };
+		}
+
+		if (secretOn) {
+			enableSecretQuestion();
+			loadSecretQuestion();
+		}
 
 		// 1.8.4: Privacy Policy checkbox. A theme copy of register-form.php made before 1.8.4
 		// has no checkbox, so add it before the submit button (the server requires it).
@@ -436,10 +564,6 @@ document.addEventListener('DOMContentLoaded', function () {
 			privacyInput = document.getElementById('iue_register_privacy');
 		}
 		const hasPrivacy = !!privacyInput;
-
-		// Turnstile placeholder (id từ template)
-		const turnstileEl    = document.getElementById('iue-turnstile');
-		const hasTurnstile   = !!turnstileEl;
 
 		let currentCaptcha = null;
 		let captchaAttempts = 0;
@@ -518,6 +642,31 @@ document.addEventListener('DOMContentLoaded', function () {
 				return;
 			}
 
+			// Secret question: needs a loaded, unexpired question and an answer for every question shown
+			let secretAnswers = null;
+			if (secretOn) {
+				if (!currentSecret || !currentSecret.token) {
+					showRegisterMessage(secretText('secret_not_loaded', 'The secret question has not loaded yet. Please wait...'), 'error');
+					await loadSecretQuestion(); return;
+				}
+				if (currentSecret.expires && Date.now() > currentSecret.expires * 1000) {
+					showRegisterMessage(secretText('secret_expired', 'The secret question has expired. Loading a new one...'), 'error');
+					await loadSecretQuestion(); return;
+				}
+				const collected = collectSecretAnswers();
+				if (collected.firstEmpty) {
+					showRegisterMessage(
+						collected.inputs.length > 1
+							? secretText('secret_required_all', 'Please answer all the secret questions.')
+							: secretText('secret_required', 'Please answer the secret question.'),
+						'error'
+					);
+					collected.firstEmpty.focus();
+					return;
+				}
+				secretAnswers = collected.answers;
+			}
+
 			// Turnstile token
 			let turnstileToken = null;
 			if (hasTurnstile) {
@@ -542,6 +691,10 @@ document.addEventListener('DOMContentLoaded', function () {
 			try {
 				const payload = { username, email, password, iue_hp: '' };
 				if (hasPrivacy) payload.privacy_consent = privacyInput.checked;
+				if (secretOn && secretAnswers) {
+					payload.secret_token   = currentSecret.token;
+					payload.secret_answers = secretAnswers;
+				}
 				if (hasTurnstile && turnstileToken) {
 					payload.turnstile_token = turnstileToken; // endpoint ưu tiên field này
 				} else if (hasCaptcha) {
@@ -557,15 +710,37 @@ document.addEventListener('DOMContentLoaded', function () {
 				const result = await response.json();
 
 				if (!response.ok) {
+					const failCode = String(result.code || '');
+
+					// The server wants a secret question this page does not show yet (for example a cached
+					// page from before the option was turned on): add it, so the visitor can try again.
+					let secretJustEnabled = false;
+					if (!secretOn && failCode.indexOf('secret_') === 0 && failCode !== 'secret_question_disabled') {
+						enableSecretQuestion();
+						secretJustEnabled = true;
+						await loadSecretQuestion();
+					}
+
 					if (hasTurnstile) {
-						if (result.code === 'turnstile_timeout' || result.code === 'turnstile_invalid' || result.code === 'turnstile_required') {
-							resetTurnstile();
-						}
+						// A Turnstile token works once, whatever made the registration fail afterwards.
+						resetTurnstile();
 					} else if (hasCaptcha) {
 						if (result.code === 'captcha_wrong' || result.code === 'captcha_attempts') {
 							captchaAttempts++; updateCaptchaUI();
 						} else if (result.code === 'captcha_expired' || result.code === 'captcha_invalid') {
 							await loadCaptcha(true);
+						}
+					}
+					if (secretOn) {
+						if (failCode === 'secret_wrong') {
+							// Same question again (3 tries per question): clear the answers.
+							document.querySelectorAll('#iue-secret-list .iue-secret-input').forEach(input => { input.value = ''; });
+							const firstInput = document.querySelector('#iue-secret-list .iue-secret-input');
+							if (firstInput) firstInput.focus();
+						} else if (!secretJustEnabled && failCode !== 'secret_rate_limit' && failCode !== 'rate_limit' && failCode.indexOf('turnstile_') !== 0) {
+							// The question was used up (right answer but another error, expired, too many tries): get a new one.
+							// Turnstile errors come first, so the question was not used and its answer stays.
+							await loadSecretQuestion();
 						}
 					}
 					if (result.code === 'rate_limit') {
@@ -585,6 +760,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				form.reset();
 				captchaAttempts = 0;
 				resetTurnstile();
+				if (secretOn) loadSecretQuestion();
 
 				if (result.auto_login) {
 					// Đã đăng nhập sẵn ở server (wp_set_auth_cookie) — reload để lấy đúng

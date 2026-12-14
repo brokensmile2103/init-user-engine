@@ -402,6 +402,36 @@ body.iue-login-lock:has(.iue-lock--scheme-dark) {
 	font-size: 14px;
 }
 
+.iue-lock .iue-register-secret {
+	margin: 0 0 14px;
+}
+
+.iue-lock .iue-secret-title {
+	display: block;
+	margin: 0 0 8px;
+	color: var(--iue-lock-text);
+	font-weight: 600;
+}
+
+.iue-lock .iue-secret-text {
+	display: block;
+	margin: 0 0 6px;
+	color: var(--iue-lock-text);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.iue-lock .iue-secret-loading {
+	color: var(--iue-lock-muted);
+	font-size: 14px;
+}
+
+.iue-lock .iue-secret-error {
+	color: #e5484d;
+	font-size: 14px;
+}
+
 .iue-lock .iue-captcha-question {
 	display: inline-block;
 	margin: 0 0 8px;

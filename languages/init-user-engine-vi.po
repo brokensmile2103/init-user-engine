@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.6\n"
+"Project-Id-Version: Init User Engine 1.8.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
-"POT-Creation-Date: 2026-12-14T00:00:00+00:00\n"
-"PO-Revision-Date: 2026-12-14T00:00:00+07:00\n"
+"POT-Creation-Date: 2026-12-20T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-12-20T00:00:00+07:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: vi\n"
@@ -1260,10 +1260,6 @@ msgstr "Yêu cầu người dùng đăng nhập trước khi xem bất kỳ tran
 #: includes/login-lock.php:932
 msgid "Note — the entire site becomes private."
 msgstr "Lưu ý — toàn bộ site sẽ trở thành riêng tư."
-
-#: includes/login-lock.php:934
-msgid "REST API, AJAX, cron, and feed requests are not affected and continue to work normally."
-msgstr "Các request REST API, AJAX, cron và feed không bị ảnh hưởng và vẫn hoạt động bình thường."
 
 #: includes/settings-page.php:343
 msgid "Hide Admin Bar (Subscriber)"
@@ -4397,3 +4393,30 @@ msgid "%d valid question found."
 msgid_plural "%d valid questions found."
 msgstr[0] "Tìm thấy %d câu hỏi hợp lệ."
 
+#: includes/login-lock.php:1307
+msgid "AJAX and cron requests keep working. The REST API and feeds are closed to visitors too while Block Back Doors (below) is on."
+msgstr "Các request AJAX và cron vẫn hoạt động bình thường. REST API và feed cũng bị đóng với khách khi bật Chặn cửa hậu (bên dưới)."
+
+#: includes/login-lock.php:1313
+msgid "Block Back Doors"
+msgstr "Chặn cửa hậu"
+
+#: includes/login-lock.php:1319
+msgid "Block the REST API, feeds and other back doors for visitors"
+msgstr "Chặn REST API, feed và các cửa hậu khác với khách"
+
+#: includes/login-lock.php:1321
+msgid "Visitors who are not logged in can no longer read your content through the REST API (/wp-json/), RSS and Atom feeds, oEmbed or XML-RPC pingbacks, and short links such as ?p=123 no longer reveal post addresses. On by default; turn it off only if something outside your site must read these without logging in."
+msgstr "Khách chưa đăng nhập sẽ không thể đọc nội dung qua REST API (/wp-json/), feed RSS và Atom, oEmbed hay pingback XML-RPC, và các liên kết ngắn như ?p=123 không còn làm lộ địa chỉ bài viết. Mặc định bật; chỉ tắt khi có dịch vụ bên ngoài cần đọc những thứ này mà không đăng nhập."
+
+#: includes/login-lock.php:1322
+msgid "Login, registration and every feature of Init User Engine keep working. Logged-in members are not affected, and apps can still sign in with Application Passwords. Feed readers are not logged in, so members cannot follow the feeds in a reader either."
+msgstr "Đăng nhập, đăng ký và mọi tính năng của Init User Engine vẫn hoạt động. Thành viên đã đăng nhập không bị ảnh hưởng, và ứng dụng vẫn đăng nhập được bằng Mật khẩu ứng dụng (Application Passwords). Trình đọc feed không đăng nhập, nên thành viên cũng không theo dõi feed bằng trình đọc được."
+
+#: includes/login-lock.php:1327
+msgid "Allowed REST Routes"
+msgstr "Route REST được phép"
+
+#: includes/login-lock.php:1332
+msgid "One route per line. Visitors can still reach these routes and every route below them, e.g. the webhook of a payment service. The routes of Init User Engine are always allowed. Leave empty to allow nothing else."
+msgstr "Mỗi dòng một route. Khách vẫn truy cập được các route này và mọi route bên dưới, ví dụ webhook của cổng thanh toán. Các route của Init User Engine luôn được phép. Để trống nếu không cho phép thêm route nào."

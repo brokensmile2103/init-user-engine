@@ -605,6 +605,10 @@ add_action( 'init_plugin_suite_review_system_after_criteria_review', function ( 
  * có sẵn của Init User Engine. wp_head()/wp_footer() vẫn được gọi đầy đủ nên
  * mọi hook khác của theme/plugin (bao gồm chính modal đăng nhập) vẫn hoạt động
  * bình thường.
+ *
+ * 1.8.7: khi bật thêm "Chặn cửa hậu" (mặc định bật), feed và trackback bị từ chối
+ * (403); REST API, XML-RPC pingback và các redirect làm lộ địa chỉ bài viết được
+ * chặn trong includes/login-lock.php. AJAX, cron và robots.txt vẫn như cũ.
  */
 add_action( 'template_redirect', 'init_plugin_suite_user_engine_maybe_require_login' );
 function init_plugin_suite_user_engine_maybe_require_login() {
@@ -617,8 +621,12 @@ function init_plugin_suite_user_engine_maybe_require_login() {
 		return;
 	}
 
+	// 1.8.7: feed/trackback bị chặn khi bật "Chặn cửa hậu"; khi tắt thì vẫn bỏ qua như cũ.
+	$is_feed_request = is_feed() || is_trackback();
+	$block_feed      = $is_feed_request && init_plugin_suite_user_engine_login_lock_blocks_back_doors();
+
 	// Không chặn các request không phải là một trang xem thông thường.
-	if ( wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_feed() || is_robots() || is_trackback() ) {
+	if ( wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_robots() || ( $is_feed_request && ! $block_feed ) ) {
 		return;
 	}
 
@@ -626,10 +634,18 @@ function init_plugin_suite_user_engine_maybe_require_login() {
 	 * Cho phép theme/plugin khác loại trừ một request cụ thể khỏi cổng đăng nhập
 	 * (ví dụ trang callback thanh toán, webhook, v.v.).
 	 *
+	 * Từ 1.8.7 filter này cũng được gọi cho REST API, feed và các redirect khi bật
+	 * "Chặn cửa hậu", nên một webhook gọi qua REST có thể được cho qua tại đây.
+	 *
 	 * @param bool $bypass Trả về true để bỏ qua cổng đăng nhập cho request hiện tại.
 	 */
 	if ( apply_filters( 'init_plugin_suite_user_engine_require_login_bypass', false ) ) {
 		return;
+	}
+
+	if ( $block_feed ) {
+		init_plugin_suite_user_engine_login_lock_deny_request();
+		exit;
 	}
 
 	init_plugin_suite_user_engine_render_require_login_gate();

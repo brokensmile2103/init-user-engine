@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.6
+Stable tag: 1.8.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ What you get:
 - Built-in inbox for notifications (uses custom DB table), with pinned/expiring messages and a stats dashboard
 - Custom avatar support with upload & preview modal
 - Send custom notifications to selected users or all members from wp-admin
-- Optional "Require Login to Access Site" mode that gates the entire frontend behind the built-in login modal
+- Optional "Require Login to Access Site" mode that gates the entire frontend behind the built-in login modal – and, by default, also closes the REST API, feeds and other back doors to visitors
 - Login Lock Page with 5 designs (Classic Window, Centered Card, Split Screen, Glass, Minimal) that show your logo, title, tagline and a notice automatically – and can be overridden by your theme
 - Optional one-step "Login After Register" so new users land on the site already signed in
 
@@ -61,6 +61,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 - "Forgot password?" form right inside the login modal, using the native WordPress reset flow (can be turned off; a custom Lost Password URL always takes priority)  
 - Custom redirect URLs for "Register" and "Lost password" links  
 - Optional "Require Login to Access Site" mode that gates the entire frontend behind the built-in login modal  
+- **Block Back Doors** for that mode (on by default): visitors who are not logged in cannot read the site through the REST API, RSS/Atom feeds, oEmbed or XML-RPC pingbacks, and `?p=123` links no longer reveal post addresses. Logged-in members, Application Passwords and the plugin's own login / register forms keep working; extra REST routes (e.g. payment webhooks) can be allowed one per line  
 - **Login Lock Page** designs for that mode: Classic Window, Centered Card, Split Screen, Glass and Minimal. Logo, title, tagline and notice are filled in automatically (Site Logo / Site Icon, site title, tagline) unless you type your own; optional background image, light / dark / auto color scheme, admin preview of every design, and theme override files (`your-theme/init-user-engine/login-lock.php`, `login-lock/{design}.php`, `login-lock/form.php`)  
 - Block members from **Users** (row link or bulk action) or from their profile: a blocked member is signed out of every device and cannot log in until an administrator unblocks them  
 - Ability to temporarily disable new registrations without affecting other plugins or WordPress core
@@ -190,6 +191,9 @@ GitHub repository: [https://github.com/brokensmile2103/init-user-engine](https:/
 - `init_plugin_suite_user_engine_avatar_sizes` – Avatar sizes in pixels cut from each new upload (default from the settings: 50, 80, 150; each from 16 to 512)
 - `init_plugin_suite_user_engine_login_lock_styles` – Add or remove Login Lock Page designs (`label`, `description`, `inline`); ship the template `your-theme/init-user-engine/login-lock/{key}.php`
 - `init_plugin_suite_user_engine_login_lock_data` – Modify the logo, title, tagline, notice, footer and background passed to the Login Lock Page templates
+- `init_plugin_suite_user_engine_require_login_bypass` – Return `true` to let the current request through Require Login to Access Site (e.g. a payment callback). Since 1.8.7 it is also asked for REST API, feed and redirect requests while Block Back Doors is on
+- `init_plugin_suite_user_engine_login_lock_block_back_doors` – Whether the REST API, feeds and other back doors are closed for the current visitor (default: Require Login and Block Back Doors are both on)
+- `init_plugin_suite_user_engine_login_lock_rest_allowed_routes` – REST routes visitors can still reach while the back doors are closed (default: `/inituser/v1` plus the Allowed REST Routes setting; each route also allows the routes below it)
 
 === Actions ===
 
@@ -250,6 +254,9 @@ Override styles via your theme or inject custom JS as needed.
 = Can I change the page visitors see when "Require Login to Access Site" is on? =  
 Yes. Go to **User Engine → Login Lock Page**, turn on **Require Login to Access Site**, pick a design and press **Preview** to see it without logging out. To change the HTML, copy a file from the plugin's `templates/login-lock/` folder (or `templates/login-lock.php` for the whole page) into `your-theme/init-user-engine/` and edit it there.
 
+= When the site is locked, can visitors still read it through the REST API or the RSS feed? =  
+Not since 1.8.7, as long as **Block Back Doors** (User Engine → Login Lock Page) is on – it is on by default. The REST API answers `401`, feeds answer `403`, and logged-in members are not affected. If a payment service or another outside tool must call a REST route of your site without logging in, add that route under **Allowed REST Routes**. Files in `wp-content/uploads` are served by your web server, not by WordPress, so no plugin setting can lock them; protect them in the server configuration if they must stay private.
+
 = Where is user data stored? =  
 - `user_meta`: EXP, level, Coin, Cash, VIP, referral  
 - `wp_init_user_engine_inbox`: inbox messages (custom DB table)
@@ -265,6 +272,14 @@ Go to **Users → Init User Engine → Send Notification** in wp-admin.
 You can search users, customize message type, link, priority, and even set expiration.
 
 == Changelog ==
+
+= 1.8.7 – December 20, 2026 =
+- New: **Block Back Doors** for Require Login to Access Site (User Engine → Login Lock Page). Until now a locked site still let visitors read its content through the REST API and the feeds. With this option, visitors who are not logged in get `401 rest_not_logged_in` from every REST route (posts, pages, users, search, the `/wp-json/` index, oEmbed, batch – with pretty permalinks and `?rest_route=`), `403` from RSS/Atom feeds, comment feeds and trackbacks, and the XML-RPC pingback methods are removed
+- Also closed: `?p=123` and old post addresses no longer redirect visitors to the post address (which revealed post titles one number at a time), and the Login Lock Page no longer links to the feeds, the REST API, oEmbed or the shortlink, nor prints "Post title » Comments Feed" in its head
+- **On by default, also for sites that already use Require Login.** If an outside service reads your REST API or feeds without logging in, add its route under **Allowed REST Routes** (one per line, e.g. `/my-plugin/v1/webhook`; a route also allows the routes below it) or untick **Block Back Doors**
+- Not affected: logged-in members, apps that sign in with Application Passwords, XML-RPC methods that need a password, AJAX, cron, robots.txt, and every route of Init User Engine (`/inituser/v1`), so the login, register and lost password forms of the Login Lock Page keep working. Nothing changes while Require Login to Access Site is off
+- New (developers): filters `init_plugin_suite_user_engine_login_lock_block_back_doors` and `init_plugin_suite_user_engine_login_lock_rest_allowed_routes`; `init_plugin_suite_user_engine_require_login_bypass` is now also asked for REST API, feed and redirect requests, so a webhook let through by it keeps working
+- Translations: POT file updated, Vietnamese translation updated
 
 = 1.8.6 – December 14, 2026 =
 - New: **Secret Question** on the register form (Settings → General → Secret Question, off by default). Write your own questions, one per line, as `Question | answer | another accepted answer`; capital letters, extra spaces and accents are ignored ("Ha Noi" matches "Hà Nội")

@@ -48,18 +48,28 @@ document.addEventListener('click', function (e) {
 });
 
 // Dim the Login Lock Page rows while Require Login to Access Site is off.
+// 1.8.7: Allowed REST Routes is dimmed too while Block Back Doors is off.
 (function () {
 	var toggle = document.getElementById('iue-require-login');
 	if (!toggle) {
 		return;
 	}
 
+	var blockApi = document.getElementById('iue-lock-block-api');
+
 	function sync() {
 		document.querySelectorAll('.iue-lock-row').forEach(function (row) {
-			row.classList.toggle('iue-is-off', !toggle.checked);
+			var off = !toggle.checked;
+			if (!off && blockApi && row.classList.contains('iue-lock-row-api')) {
+				off = !blockApi.checked;
+			}
+			row.classList.toggle('iue-is-off', off);
 		});
 	}
 
 	toggle.addEventListener('change', sync);
+	if (blockApi) {
+		blockApi.addEventListener('change', sync);
+	}
 	sync();
 })();

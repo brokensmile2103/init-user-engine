@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.6\n"
+"Project-Id-Version: Init User Engine 1.8.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T00:00:00+00:00\n"
+"POT-Creation-Date: 2026-12-20T00:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: init-user-engine\n"
@@ -781,10 +781,6 @@ msgstr ""
 
 #: includes/login-lock.php:933
 msgid "When enabled, this site is accessible to logged-in users only. Visitors who are not logged in will see the Login Lock Page (design options below) instead of any page content, until they sign in."
-msgstr ""
-
-#: includes/login-lock.php:934
-msgid "REST API, AJAX, cron, and feed requests are not affected and continue to work normally."
 msgstr ""
 
 #: includes/login-lock.php:940
@@ -4707,3 +4703,30 @@ msgid_plural "%d valid questions found."
 msgstr[0] ""
 msgstr[1] ""
 
+#: includes/login-lock.php:1307
+msgid "AJAX and cron requests keep working. The REST API and feeds are closed to visitors too while Block Back Doors (below) is on."
+msgstr ""
+
+#: includes/login-lock.php:1313
+msgid "Block Back Doors"
+msgstr ""
+
+#: includes/login-lock.php:1319
+msgid "Block the REST API, feeds and other back doors for visitors"
+msgstr ""
+
+#: includes/login-lock.php:1321
+msgid "Visitors who are not logged in can no longer read your content through the REST API (/wp-json/), RSS and Atom feeds, oEmbed or XML-RPC pingbacks, and short links such as ?p=123 no longer reveal post addresses. On by default; turn it off only if something outside your site must read these without logging in."
+msgstr ""
+
+#: includes/login-lock.php:1322
+msgid "Login, registration and every feature of Init User Engine keep working. Logged-in members are not affected, and apps can still sign in with Application Passwords. Feed readers are not logged in, so members cannot follow the feeds in a reader either."
+msgstr ""
+
+#: includes/login-lock.php:1327
+msgid "Allowed REST Routes"
+msgstr ""
+
+#: includes/login-lock.php:1332
+msgid "One route per line. Visitors can still reach these routes and every route below them, e.g. the webhook of a payment service. The routes of Init User Engine are always allowed. Leave empty to allow nothing else."
+msgstr ""

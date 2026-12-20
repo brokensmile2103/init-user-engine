@@ -112,6 +112,9 @@ function init_plugin_suite_user_engine_login_lock_styles() {
  * Classic is the default so sites that already use Require Login look the same
  * after updating.
  *
+ * Block Back Doors (1.8.7) is on by default: a locked site should not let
+ * visitors read its content through the REST API or feeds.
+ *
  * @since 1.8.1
  *
  * @return array<string, int|string>
@@ -133,6 +136,8 @@ function init_plugin_suite_user_engine_login_lock_defaults() {
 		'login_lock_bg'           => '',
 		'login_lock_noindex'      => 0,
 		'login_lock_nocache'      => 0,
+		'login_lock_block_api'    => 1,
+		'login_lock_api_allow'    => '',
 	);
 }
 
@@ -188,6 +193,10 @@ function init_plugin_suite_user_engine_sanitize_login_lock_settings( $input ) {
 	// 1.8.5: both off by default (the page can be indexed and cached).
 	$output['login_lock_noindex'] = ! empty( $input['login_lock_noindex'] ) ? 1 : 0;
 	$output['login_lock_nocache'] = ! empty( $input['login_lock_nocache'] ) ? 1 : 0;
+
+	// 1.8.7: on by default (see init_plugin_suite_user_engine_login_lock_defaults()).
+	$output['login_lock_block_api'] = ! empty( $input['login_lock_block_api'] ) ? 1 : 0;
+	$output['login_lock_api_allow'] = init_plugin_suite_user_engine_sanitize_login_lock_api_allow( $input['login_lock_api_allow'] ?? '' );
 
 	$output['login_lock_logo']    = esc_url_raw( trim( (string) ( $input['login_lock_logo'] ?? '' ) ) );
 	$output['login_lock_bg']      = esc_url_raw( trim( (string) ( $input['login_lock_bg'] ?? '' ) ) );
@@ -674,6 +683,13 @@ function init_plugin_suite_user_engine_render_login_lock_page( $is_preview = fal
 		add_filter( 'show_admin_bar', '__return_false' );
 	}
 
+	// 1.8.7: with Block Back Doors on, the page no longer links to the feeds,
+	// the REST API or oEmbed, nor names the current, previous or next post.
+	$lock_settings = init_plugin_suite_user_engine_get_login_lock_settings();
+	if ( ! empty( $lock_settings['login_lock_block_api'] ) ) {
+		init_plugin_suite_user_engine_login_lock_remove_head_links();
+	}
+
 	// Optional (1.8.5): send no-cache headers so browsers and caches do not keep the page.
 	if ( ! empty( $iue_lock['nocache'] ) ) {
 		nocache_headers();
@@ -742,6 +758,349 @@ function init_plugin_suite_user_engine_login_lock_enqueue_assets() {
 			),
 		)
 	);
+}
+
+// -----------------------------------------------------------------------------
+// Block Back Doors (1.8.7)
+// -----------------------------------------------------------------------------
+
+/**
+ * Whether the back doors are closed for the current request.
+ *
+ * True when Require Login to Access Site and Block Back Doors are both on and
+ * the visitor is not logged in. Members, and apps that sign in with
+ * Application Passwords, are never affected.
+ *
+ * @since 1.8.7
+ *
+ * @return bool
+ */
+function init_plugin_suite_user_engine_login_lock_blocks_back_doors() {
+	if ( is_user_logged_in() ) {
+		return false;
+	}
+
+	$settings = init_plugin_suite_user_engine_get_login_lock_settings();
+	$block    = ! empty( $settings['require_login'] ) && ! empty( $settings['login_lock_block_api'] );
+
+	/**
+	 * Filter whether the REST API, feeds and other back doors are closed for the current request.
+	 *
+	 * Only called for visitors who are not logged in.
+	 *
+	 * @since 1.8.7
+	 *
+	 * @param bool $block True when Require Login and Block Back Doors are both on.
+	 */
+	return (bool) apply_filters( 'init_plugin_suite_user_engine_login_lock_block_back_doors', $block );
+}
+
+/**
+ * Turn one line of the Allowed REST Routes field into a route.
+ *
+ * Accepts `my-plugin/v1`, `/my-plugin/v1/webhook`, `/wp-json/my-plugin/v1` or a
+ * full URL (also with `?rest_route=`). Returns a lowercase route with one
+ * leading slash and no trailing slash, or an empty string when the line is not
+ * a usable route. The REST index (`/`) is never returned.
+ *
+ * @since 1.8.7
+ *
+ * @param string $line Raw line.
+ * @return string
+ */
+function init_plugin_suite_user_engine_login_lock_normalize_route( $line ) {
+	$line = trim( (string) $line );
+	if ( '' === $line ) {
+		return '';
+	}
+
+	if ( preg_match( '#^https?://#i', $line ) || false !== strpos( $line, '?' ) ) {
+		$vars  = array();
+		$query = (string) wp_parse_url( $line, PHP_URL_QUERY );
+		parse_str( $query, $vars );
+
+		$line = isset( $vars['rest_route'] ) && is_string( $vars['rest_route'] )
+			? $vars['rest_route']
+			: (string) wp_parse_url( $line, PHP_URL_PATH );
+	}
+
+	$route  = trim( $line, "/ \t" );
+	$prefix = trim( (string) rest_get_url_prefix(), '/' );
+
+	if ( '' !== $prefix && 0 === stripos( $route . '/', $prefix . '/' ) ) {
+		$route = trim( (string) substr( $route, strlen( $prefix ) ), '/' );
+	}
+
+	$route = preg_replace( '#/{2,}#', '/', $route );
+
+	if ( '' === $route || ! preg_match( '#^[A-Za-z0-9._~\-/]+$#', $route ) ) {
+		return '';
+	}
+
+	return '/' . strtolower( $route );
+}
+
+/**
+ * Sanitize the Allowed REST Routes field: one route per line, at most 50.
+ *
+ * @since 1.8.7
+ *
+ * @param mixed $value Raw field value.
+ * @return string Clean routes, one per line.
+ */
+function init_plugin_suite_user_engine_sanitize_login_lock_api_allow( $value ) {
+	$routes = array();
+
+	foreach ( preg_split( '/\R/', (string) $value ) as $line ) {
+		$route = init_plugin_suite_user_engine_login_lock_normalize_route( mb_substr( $line, 0, 300 ) );
+		if ( '' !== $route ) {
+			$routes[ $route ] = $route;
+		}
+
+		if ( count( $routes ) >= 50 ) {
+			break;
+		}
+	}
+
+	return implode( "\n", $routes );
+}
+
+/**
+ * REST routes that visitors can still reach while the back doors are closed.
+ *
+ * The routes of this plugin are always allowed: the login, register and
+ * lost password forms of the Login Lock Page need them. A route also allows
+ * every route below it (`/my-plugin/v1` allows `/my-plugin/v1/webhook`).
+ *
+ * @since 1.8.7
+ *
+ * @return string[] Lowercase routes with a leading slash.
+ */
+function init_plugin_suite_user_engine_login_lock_rest_allowed_routes() {
+	$settings = init_plugin_suite_user_engine_get_login_lock_settings();
+	$routes   = array_merge(
+		array( '/' . INIT_PLUGIN_SUITE_IUE_NAMESPACE ),
+		preg_split( '/\R/', (string) $settings['login_lock_api_allow'] )
+	);
+
+	/**
+	 * Filter the REST routes visitors can still reach while the back doors are closed.
+	 *
+	 * Each route also allows the routes below it. The route of this plugin
+	 * comes first; removing it breaks the forms of the Login Lock Page.
+	 *
+	 * @since 1.8.7
+	 *
+	 * @param string[] $routes Routes such as `/my-plugin/v1` or `/my-plugin/v1/webhook`.
+	 */
+	$routes = apply_filters( 'init_plugin_suite_user_engine_login_lock_rest_allowed_routes', $routes );
+
+	$clean = array();
+	foreach ( (array) $routes as $route ) {
+		$route = is_string( $route ) ? init_plugin_suite_user_engine_login_lock_normalize_route( $route ) : '';
+		if ( '' !== $route ) {
+			$clean[ $route ] = $route;
+		}
+	}
+
+	return array_values( $clean );
+}
+
+/**
+ * Whether a REST route is on the allowed list.
+ *
+ * Matched without regard to case, like WordPress matches REST routes, and only
+ * on whole segments (`/my-plugin/v1` does not allow `/my-plugin/v10`).
+ *
+ * @since 1.8.7
+ *
+ * @param string $route Route of the request, e.g. `/wp/v2/posts`.
+ * @return bool
+ */
+function init_plugin_suite_user_engine_login_lock_rest_route_allowed( $route ) {
+	$route = '/' . strtolower( trim( (string) $route, '/' ) );
+
+	foreach ( init_plugin_suite_user_engine_login_lock_rest_allowed_routes() as $allowed ) {
+		if ( $route === $allowed || 0 === strpos( $route, $allowed . '/' ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+add_filter( 'rest_pre_dispatch', 'init_plugin_suite_user_engine_login_lock_rest_guard', -100, 3 );
+
+/**
+ * Refuse REST API requests of visitors who are not logged in.
+ *
+ * Runs early on `rest_pre_dispatch` so a response that another plugin serves
+ * from its own cache is refused too. Covers every route, the REST index
+ * (`/wp-json/`), oEmbed and batch requests, with pretty permalinks and with
+ * `?rest_route=`. Internal requests made by PHP code (rest_do_request() outside
+ * a REST request, e.g. during cron) are not touched.
+ *
+ * @since 1.8.7
+ *
+ * @param mixed           $result  Response so far (null when none).
+ * @param WP_REST_Server  $server  REST server.
+ * @param WP_REST_Request $request Current request.
+ * @return mixed The response so far, or a WP_Error that refuses the request.
+ */
+function init_plugin_suite_user_engine_login_lock_rest_guard( $result, $server, $request ) {
+	unset( $server );
+
+	if ( is_wp_error( $result ) || ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ! $request instanceof WP_REST_Request ) {
+		return $result;
+	}
+
+	if ( ! init_plugin_suite_user_engine_login_lock_blocks_back_doors() ) {
+		return $result;
+	}
+
+	if ( init_plugin_suite_user_engine_login_lock_rest_route_allowed( $request->get_route() ) ) {
+		return $result;
+	}
+
+	/** This filter is documented in includes/hooks.php */
+	if ( apply_filters( 'init_plugin_suite_user_engine_require_login_bypass', false ) ) {
+		return $result;
+	}
+
+	return new WP_Error(
+		'rest_not_logged_in',
+		init_plugin_suite_user_engine_login_lock_default_message(),
+		array( 'status' => rest_authorization_required_code() )
+	);
+}
+
+/**
+ * Refuse a feed or trackback request with "403 Forbidden" and stop.
+ *
+ * Feed readers that ask for XML get an XML error, everyone else a short page.
+ *
+ * @since 1.8.7
+ *
+ * @return void
+ */
+function init_plugin_suite_user_engine_login_lock_deny_request() {
+	nocache_headers();
+
+	wp_die(
+		esc_html( init_plugin_suite_user_engine_login_lock_default_message() ),
+		esc_html(
+			sprintf(
+				/* translators: %s: Site title. */
+				__( 'Log in – %s', 'init-user-engine' ),
+				wp_strip_all_tags( (string) get_bloginfo( 'name' ) )
+			)
+		),
+		array( 'response' => 403 )
+	);
+}
+
+add_filter( 'xmlrpc_methods', 'init_plugin_suite_user_engine_login_lock_xmlrpc_methods' );
+
+/**
+ * Remove the XML-RPC pingback methods, the only ones that need no password.
+ *
+ * Members and apps that sign in with a username and password keep every other
+ * XML-RPC method.
+ *
+ * @since 1.8.7
+ *
+ * @param array $methods XML-RPC methods.
+ * @return array
+ */
+function init_plugin_suite_user_engine_login_lock_xmlrpc_methods( $methods ) {
+	if ( ! is_array( $methods ) || ! init_plugin_suite_user_engine_login_lock_blocks_back_doors() ) {
+		return $methods;
+	}
+
+	unset( $methods['pingback.ping'], $methods['pingback.extensions.getPingbacks'] );
+
+	return $methods;
+}
+
+add_filter( 'redirect_canonical', 'init_plugin_suite_user_engine_login_lock_redirect_canonical', 10, 2 );
+
+/**
+ * Stop canonical redirects that would reveal a post address to a visitor.
+ *
+ * WordPress redirects `?p=123` to `/post-name/` before the Login Lock Page is
+ * shown, so a visitor could list post addresses (and their titles) one number
+ * at a time. A redirect that only changes the scheme, the host or a trailing
+ * slash reveals nothing and still happens.
+ *
+ * @since 1.8.7
+ *
+ * @param string|false $redirect_url  Address WordPress is about to redirect to.
+ * @param string       $requested_url Address that was asked for.
+ * @return string|false
+ */
+function init_plugin_suite_user_engine_login_lock_redirect_canonical( $redirect_url, $requested_url ) {
+	if ( ! $redirect_url || ! init_plugin_suite_user_engine_login_lock_blocks_back_doors() ) {
+		return $redirect_url;
+	}
+
+	/** This filter is documented in includes/hooks.php */
+	if ( apply_filters( 'init_plugin_suite_user_engine_require_login_bypass', false ) ) {
+		return $redirect_url;
+	}
+
+	$from = wp_parse_url( (string) $requested_url );
+	$to   = wp_parse_url( (string) $redirect_url );
+
+	if ( is_array( $from ) && is_array( $to )
+		&& untrailingslashit( $from['path'] ?? '' ) === untrailingslashit( $to['path'] ?? '' )
+		&& ( $from['query'] ?? '' ) === ( $to['query'] ?? '' )
+	) {
+		return $redirect_url;
+	}
+
+	return false;
+}
+
+add_filter( 'old_slug_redirect_url', 'init_plugin_suite_user_engine_login_lock_old_slug_redirect' );
+
+/**
+ * Stop the redirect from an old post address to the new one for visitors.
+ *
+ * @since 1.8.7
+ *
+ * @param string $link New address of the post.
+ * @return string|false
+ */
+function init_plugin_suite_user_engine_login_lock_old_slug_redirect( $link ) {
+	if ( ! $link || ! init_plugin_suite_user_engine_login_lock_blocks_back_doors() ) {
+		return $link;
+	}
+
+	/** This filter is documented in includes/hooks.php */
+	if ( apply_filters( 'init_plugin_suite_user_engine_require_login_bypass', false ) ) {
+		return $link;
+	}
+
+	return false;
+}
+
+/**
+ * Remove the links in the page head that point to the closed back doors or
+ * name the current, previous or next post (e.g. "Post title » Comments Feed").
+ *
+ * Called while the Login Lock Page is printed.
+ *
+ * @since 1.8.7
+ *
+ * @return void
+ */
+function init_plugin_suite_user_engine_login_lock_remove_head_links() {
+	remove_action( 'wp_head', 'feed_links', 2 );
+	remove_action( 'wp_head', 'feed_links_extra', 3 );
+	remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+	remove_action( 'wp_head', 'wp_oembed_add_discovery_links', 10 );
+	remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
+	remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head', 10 );
 }
 
 // -----------------------------------------------------------------------------
@@ -945,8 +1304,32 @@ function init_plugin_suite_user_engine_render_login_lock_settings( $options ) {
 			<div class="iue-lock-note">
 				<strong><?php esc_html_e( 'Note — the entire site becomes private.', 'init-user-engine' ); ?></strong>
 				<small><?php esc_html_e( 'When enabled, this site is accessible to logged-in users only. Visitors who are not logged in will see the Login Lock Page (design options below) instead of any page content, until they sign in.', 'init-user-engine' ); ?></small>
-				<small><?php esc_html_e( 'REST API, AJAX, cron, and feed requests are not affected and continue to work normally.', 'init-user-engine' ); ?></small>
+				<small><?php esc_html_e( 'AJAX and cron requests keep working. The REST API and feeds are closed to visitors too while Block Back Doors (below) is on.', 'init-user-engine' ); ?></small>
 			</div>
+		</td>
+	</tr>
+
+	<tr class="iue-lock-row">
+		<th scope="row"><?php esc_html_e( 'Block Back Doors', 'init-user-engine' ); ?></th>
+		<td>
+			<label>
+				<input type="checkbox" id="iue-lock-block-api" value="1"
+					name="<?php echo esc_attr( $opt . '[login_lock_block_api]' ); ?>"
+					<?php checked( ! empty( $lock['login_lock_block_api'] ) ); ?> />
+				<?php esc_html_e( 'Block the REST API, feeds and other back doors for visitors', 'init-user-engine' ); ?>
+			</label>
+			<p class="description"><?php esc_html_e( 'Visitors who are not logged in can no longer read your content through the REST API (/wp-json/), RSS and Atom feeds, oEmbed or XML-RPC pingbacks, and short links such as ?p=123 no longer reveal post addresses. On by default; turn it off only if something outside your site must read these without logging in.', 'init-user-engine' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Login, registration and every feature of Init User Engine keep working. Logged-in members are not affected, and apps can still sign in with Application Passwords. Feed readers are not logged in, so members cannot follow the feeds in a reader either.', 'init-user-engine' ); ?></p>
+		</td>
+	</tr>
+
+	<tr class="iue-lock-row iue-lock-row-api">
+		<th scope="row"><label for="iue-lock-api-allow"><?php esc_html_e( 'Allowed REST Routes', 'init-user-engine' ); ?></label></th>
+		<td>
+			<textarea class="large-text code" rows="3" id="iue-lock-api-allow"
+				name="<?php echo esc_attr( $opt . '[login_lock_api_allow]' ); ?>"
+				placeholder="/my-plugin/v1/webhook"><?php echo esc_textarea( $lock['login_lock_api_allow'] ); ?></textarea>
+			<p class="description"><?php esc_html_e( 'One route per line. Visitors can still reach these routes and every route below them, e.g. the webhook of a payment service. The routes of Init User Engine are always allowed. Leave empty to allow nothing else.', 'init-user-engine' ); ?></p>
 		</td>
 	</tr>
 

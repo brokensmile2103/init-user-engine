@@ -25,6 +25,7 @@ You get full control over user interactions: check-in, VIP purchase, Coin/EXP re
 - "Forgot password?" form inside the login modal using the native WordPress reset flow (optional, on by default; a custom Lost Password URL always wins)
 - Optional protection of the native WordPress login/register/lost-password forms using the same Turnstile setup
 - Optional "Require Login to Access Site" mode with a customizable Login Lock Page (several designs, automatic logo/title/tagline, admin preview)
+- Block Back Doors (on by default): while the site is locked, visitors cannot read it through the REST API, RSS/Atom feeds, oEmbed or XML-RPC pingbacks; extra REST routes (e.g. payment webhooks) can be allowed
 - Option to temporarily disable new registrations, plus custom Register / Lost Password URLs
 - Block members from **Users** (row link or bulk action): they are signed out everywhere and cannot log in until unblocked
 - EXP & level system with streaks, milestones, and bonuses
@@ -137,7 +138,9 @@ Other responses you may see: `409 restore_unavailable` (nothing to restore), `40
 - `init_plugin_suite_user_engine_vip_expire_soon_threshold` – Modify the threshold (in seconds) used to determine when VIP is considered close to expiration  
 - `init_plugin_suite_user_engine_body_vip_classes` – Add, remove, or modify VIP-related CSS classes applied to the `<body>` element  
 - `init_plugin_suite_user_engine_theme_colors` – Modify theme color system (primary and active colors)  
-- `init_plugin_suite_user_engine_require_login_bypass` – Exclude a specific request from the "Require Login to Access Site" gate  
+- `init_plugin_suite_user_engine_require_login_bypass` – Exclude a specific request from the "Require Login to Access Site" gate (also REST API and feed requests while Block Back Doors is on)  
+- `init_plugin_suite_user_engine_login_lock_block_back_doors` – Decide whether the REST API, feeds and other back doors are closed for the current visitor
+- `init_plugin_suite_user_engine_login_lock_rest_allowed_routes` – Modify the REST routes visitors can still reach while the site is locked
 - `init_plugin_suite_user_engine_login_lock_styles` – Add or remove Login Lock Page designs  
 - `init_plugin_suite_user_engine_login_lock_data` – Modify the content passed to the Login Lock Page templates  
 - `init_plugin_suite_user_engine_admin_user_extra_stats` – Add extra stat items to the per-user overview metabox in wp-admin  

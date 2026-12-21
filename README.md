@@ -4,7 +4,7 @@
 
 **Pure JavaScript. Real-time REST API. Built for frontend-first WordPress.**
 
-[![Version](https://img.shields.io/badge/stable-v1.8.7-blue.svg)](https://wordpress.org/plugins/init-user-engine/)
+[![Version](https://img.shields.io/badge/stable-v1.8.8-blue.svg)](https://wordpress.org/plugins/init-user-engine/)
 [![License](https://img.shields.io/badge/license-GPLv2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 ![Made with ❤️ in HCMC](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F%20in%20HCMC-blue)
 
@@ -224,6 +224,11 @@ JS API:
 6. Optional: set a display name change limit in **Init User Engine → Settings → Display Name**
 7. Optional: make the site members-only in **Init User Engine → Login Lock Page**
 8. Optional: turn off **Lazy Mini Dashboard** in **Init User Engine → Settings → General** if your theme's JS reads the dashboard on page load and has not been updated for `iue:dashboard:loaded`
+
+## Credits
+
+- Icons: [Material Symbols](https://fonts.google.com/icons) by Google, Apache License 2.0 (full text in [`licenses/material-symbols.txt`](licenses/material-symbols.txt))
+- Facebook, X, Google and WhatsApp logos: [Simple Icons](https://simpleicons.org/), CC0 1.0. The logos are trademarks of their owners
 
 ## License
 

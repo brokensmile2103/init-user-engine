@@ -289,7 +289,7 @@ function init_plugin_suite_user_engine_register_icons() {
 
 	wp_register_icon_collection( 'init-user-engine', $collection );
 
-	$content = '<svg viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M222-255q63-44 125-67.5T480-346q71 0 133.5 23.5T739-255q44-54 62.5-109T820-480q0-145-97.5-242.5T480-820q-145 0-242.5 97.5T140-480q0 61 19 116t63 109Zm160.5-234.5Q343-529 343-587t39.5-97.5Q422-724 480-724t97.5 39.5Q617-645 617-587t-39.5 97.5Q538-450 480-450t-97.5-39.5ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm107.5-76Q640-172 691-212q-51-36-104-55t-107-19q-54 0-107 19t-104 55q51 40 103.5 56T480-140q55 0 107.5-16Zm-52-375.5Q557-553 557-587t-21.5-55.5Q514-664 480-664t-55.5 21.5Q403-621 403-587t21.5 55.5Q446-510 480-510t55.5-21.5ZM480-587Zm0 374Z"/></svg>';
+	$content = '<svg viewBox="-1.5 -1.5 18 18" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M5 5.5a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0"/><path fill="currentColor" fill-rule="evenodd" d="M7.5 0a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15M1 7.5a6.5 6.5 0 1 1 10.99 4.7A3.5 3.5 0 0 0 8.5 9h-2a3.5 3.5 0 0 0-3.49 3.2A6.5 6.5 0 0 1 1 7.5"/></svg>';
 
 	// WP 7.2+ draws the menu icon at 24px like core icons (strokes ~20px, with margin), so widen
 	// the viewBox by 10% per side to balance it against core. WP 7.1 (20px data URI) keeps the original.

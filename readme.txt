@@ -274,10 +274,11 @@ You can search users, customize message type, link, priority, and even set expir
 == Changelog ==
 
 = 1.8.8 – December 21, 2026 =
-- Changed: every custom icon now comes from one set, **Material Symbols** by Google (Apache License 2.0): dashboard, daily tasks, inbox, toasts, login window, Login Lock Page, admin menu and the default avatar. The icons used before came from several sources
+- Changed: the interface icons now come from one set, **Material Symbols** by Google (Apache License 2.0): dashboard, daily tasks, inbox, toasts, login window, Login Lock Page and the default avatar. The icons used before came from several sources
+- Changed: the admin menu icon is now "user-circle" from Teenyicons (MIT License)
 - Changed: the Facebook, X, Google and WhatsApp logos in Invite Friends now come from Simple Icons (CC0 1.0)
 - Icon names (`data-iue-icon`, the `icon` of daily tasks), sizes, colors and CSS classes are the same, so themes and add-ons need no change
-- New: `licenses/material-symbols.txt` and a Credits section in the readme
+- New: license texts in the `licenses` folder and a Credits section in the readme
 
 = 1.8.7 – December 20, 2026 =
 - New: **Block Back Doors** for Require Login to Access Site (User Engine → Login Lock Page). Until now a locked site still let visitors read its content through the REST API and the feeds. With this option, visitors who are not logged in get `401 rest_not_logged_in` from every REST route (posts, pages, users, search, the `/wp-json/` index, oEmbed, batch – with pretty permalinks and `?rest_route=`), `403` from RSS/Atom feeds, comment feeds and trackbacks, and the XML-RPC pingback methods are removed
@@ -376,6 +377,7 @@ View full changelog (all versions): [Init User Engine – Changelog](https://en.
 == Credits ==
 
 - Icons: [Material Symbols](https://fonts.google.com/icons) by Google, Apache License 2.0 (full text in `licenses/material-symbols.txt`)
+- Admin menu icon, plugin icon and banner images: [user-circle](https://www.svgrepo.com/svg/369630/user-circle) from [Teenyicons](https://github.com/teenyicons/teenyicons), Copyright (c) 2020 Anja van Staden, MIT License (full text in `licenses/teenyicons.txt`)
 - Facebook, X, Google and WhatsApp logos: [Simple Icons](https://simpleicons.org/), CC0 1.0. The logos are trademarks of their owners
 
 == License ==

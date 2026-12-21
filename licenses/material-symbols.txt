@@ -2,9 +2,9 @@ Material Symbols by Google
 https://fonts.google.com/icons
 https://github.com/google/material-design-icons
 
-Used in: assets/js/member.js, assets/js/guest.js, assets/js/toast.js, assets/css/menu-icon.css,
+Used in: assets/js/member.js, assets/js/guest.js, assets/js/toast.js,
 assets/img/default-avatar.svg, templates/guest-avatar.php, init-user-engine.php,
-includes/login-lock.php, includes/utils.php
+includes/login-lock.php
 
 Changes: the icons were embedded as inline SVG, with size, color and (for some) viewBox changed.
 The default avatar combines the "person" icon with a gray background.

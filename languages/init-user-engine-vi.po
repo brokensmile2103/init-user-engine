@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.7\n"
+"Project-Id-Version: Init User Engine 1.8.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
 "POT-Creation-Date: 2026-12-20T00:00:00+00:00\n"
 "PO-Revision-Date: 2026-12-20T00:00:00+07:00\n"

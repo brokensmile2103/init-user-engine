@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.7
+Stable tag: 1.8.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -273,6 +273,12 @@ You can search users, customize message type, link, priority, and even set expir
 
 == Changelog ==
 
+= 1.8.8 – December 21, 2026 =
+- Changed: every custom icon now comes from one set, **Material Symbols** by Google (Apache License 2.0): dashboard, daily tasks, inbox, toasts, login window, Login Lock Page, admin menu and the default avatar. The icons used before came from several sources
+- Changed: the Facebook, X, Google and WhatsApp logos in Invite Friends now come from Simple Icons (CC0 1.0)
+- Icon names (`data-iue-icon`, the `icon` of daily tasks), sizes, colors and CSS classes are the same, so themes and add-ons need no change
+- New: `licenses/material-symbols.txt` and a Credits section in the readme
+
 = 1.8.7 – December 20, 2026 =
 - New: **Block Back Doors** for Require Login to Access Site (User Engine → Login Lock Page). Until now a locked site still let visitors read its content through the REST API and the feeds. With this option, visitors who are not logged in get `401 rest_not_logged_in` from every REST route (posts, pages, users, search, the `/wp-json/` index, oEmbed, batch – with pretty permalinks and `?rest_route=`), `403` from RSS/Atom feeds, comment feeds and trackbacks, and the XML-RPC pingback methods are removed
 - Also closed: `?p=123` and old post addresses no longer redirect visitors to the post address (which revealed post titles one number at a time), and the Login Lock Page no longer links to the feeds, the REST API, oEmbed or the shortlink, nor prints "Post title » Comments Feed" in its head
@@ -366,6 +372,11 @@ You can search users, customize message type, link, priority, and even set expir
 - Translations: POT file updated, Vietnamese translation updated (also fixes 3 plural entries that stopped `msgfmt` from compiling the file)
 
 View full changelog (all versions): [Init User Engine – Changelog](https://en.inithtml.com/plugin/init-user-engine/)
+
+== Credits ==
+
+- Icons: [Material Symbols](https://fonts.google.com/icons) by Google, Apache License 2.0 (full text in `licenses/material-symbols.txt`)
+- Facebook, X, Google and WhatsApp logos: [Simple Icons](https://simpleicons.org/), CC0 1.0. The logos are trademarks of their owners
 
 == License ==
 

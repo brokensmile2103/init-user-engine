@@ -22,10 +22,10 @@
     const MAX = parseInt(cfg.max, 10) || 4;
 
     const ICONS = {
-        success: '<path d="M20 6 9 17l-5-5"/>',
-        error: '<path d="M18 6 6 18M6 6l12 12"/>',
-        warning: '<path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
-        info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/>'
+        success: '<path d="M378-232.43 140.43-470l57.14-57.13L378-346.7l383.43-383.43L818.57-673 378-232.43Z"/>',
+        error: '<path d="M249-193.43 193.43-249l231-231-231-231L249-766.57l231 231 231-231L766.57-711l-231 231 231 231L711-193.43l-231-231-231 231Z"/>',
+        warning: '<path d="M27.56-112.65 480-894.7l452.44 782.05H27.56Zm127.18-73.57h650.52L480-748.13 154.74-186.22Zm352.17-61.43q9.35-9.53 9.35-22.92 0-13.39-9.52-22.45-9.53-9.07-22.92-9.07-13.39 0-22.73 9.24-9.35 9.24-9.35 22.63 0 13.39 9.52 22.74 9.53 9.35 22.92 9.35 13.39 0 22.73-9.52ZM454-348h60v-219.48h-60V-348Zm26-119.17Z"/>',
+        info: '<path d="M446.78-273.78h72.44V-520h-72.44v246.22Zm62.66-323.38q12.04-11.64 12.04-28.84 0-18.69-11.92-30.58-11.92-11.9-29.54-11.9-18.26 0-29.88 11.9-11.62 11.89-11.62 30.3 0 17.55 12.08 29.16 12.07 11.6 29.43 11.6t29.41-11.64Zm-29.1 531.29q-86.2 0-161.5-32.39-75.3-32.4-131.74-88.84-56.44-56.44-88.84-131.73-32.39-75.3-32.39-161.59t32.39-161.67q32.4-75.37 88.75-131.34t131.69-88.62q75.34-32.65 161.67-32.65 86.34 0 161.78 32.61 75.45 32.6 131.37 88.5 55.93 55.89 88.55 131.45 32.63 75.56 32.63 161.87 0 86.29-32.65 161.58t-88.62 131.48q-55.97 56.18-131.42 88.76-75.46 32.58-161.67 32.58Zm.16-79.22q139.24 0 236.83-97.73 97.58-97.73 97.58-237.68 0-139.24-97.4-236.83-97.4-97.58-237.79-97.58-139.02 0-236.83 97.4-97.8 97.4-97.8 237.79 0 139.02 97.73 236.83 97.73 97.8 237.68 97.8ZM480-480Z"/>'
     };
 
     const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -183,9 +183,9 @@
 
         const title = options.title ? '<div class="iue-toast-title"></div>' : '';
         toast.innerHTML =
-            '<div class="iue-toast-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[type] + '</svg></div>' +
+            '<div class="iue-toast-icon" aria-hidden="true"><svg viewBox="0 -960 960 960" width="18" height="18" fill="currentColor">' + ICONS[type] + '</svg></div>' +
             '<div class="iue-toast-body">' + title + '<div class="iue-toast-message"></div></div>' +
-            (options.dismissible === false ? '' : '<button type="button" class="iue-toast-close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>') +
+            (options.dismissible === false ? '' : '<button type="button" class="iue-toast-close"><svg viewBox="0 -960 960 960" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M249-193.43 193.43-249l231-231-231-231L249-766.57l231 231 231-231L766.57-711l-231 231 231 231L711-193.43l-231-231-231 231Z"/></svg></button>') +
             (duration > 0 ? '<span class="iue-toast-progress" aria-hidden="true"></span>' : '');
 
         toast.querySelector('.iue-toast-message').innerHTML = html;

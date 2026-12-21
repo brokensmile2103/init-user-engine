@@ -377,7 +377,7 @@ View full changelog (all versions): [Init User Engine – Changelog](https://en.
 == Credits ==
 
 - Icons: [Material Symbols](https://fonts.google.com/icons) by Google, Apache License 2.0 (full text in `licenses/material-symbols.txt`)
-- Admin menu icon, plugin icon and banner images: [user-circle](https://www.svgrepo.com/svg/369630/user-circle) from [Teenyicons](https://github.com/teenyicons/teenyicons), Copyright (c) 2020 Anja van Staden, MIT License (full text in `licenses/teenyicons.txt`)
+- Admin menu icon: [user-circle](https://www.svgrepo.com/svg/369630/user-circle) from [Teenyicons](https://github.com/teenyicons/teenyicons), Copyright (c) 2020 Anja van Staden, MIT License (full text in `licenses/teenyicons.txt`)
 - Facebook, X, Google and WhatsApp logos: [Simple Icons](https://simpleicons.org/), CC0 1.0. The logos are trademarks of their owners
 
 == License ==

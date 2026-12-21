@@ -2,8 +2,7 @@ Teenyicons ("user-circle", solid)
 https://www.svgrepo.com/svg/369630/user-circle
 https://github.com/teenyicons/teenyicons
 
-Used in: assets/css/menu-icon.css, includes/utils.php (admin menu icon),
-and the plugin icon and banner images on WordPress.org (not part of this package)
+Used in: assets/css/menu-icon.css, includes/utils.php (admin menu icon)
 
 Changes: color and viewBox (margin) changed.
 

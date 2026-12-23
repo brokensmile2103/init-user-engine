@@ -1207,6 +1207,7 @@ function init_plugin_suite_user_engine_render_bulk_jobs_panel( $kind ) {
 	<p class="description">
 		<?php esc_html_e( '"All members" and "Active VIPs" run in the background in small batches, so large sites never hit a time limit. You can leave this page; progress updates by itself while it is open.', 'init-user-engine' ); ?>
 	</p>
+	<div class="iue-table-scroll" style="--iue-table-min:760px;">
 	<table class="widefat striped iue-bulk-jobs" style="margin-top:10px;" data-kind="<?php echo esc_attr( $kind ); ?>" data-active="<?php echo $active ? '1' : '0'; ?>">
 		<thead>
 			<tr>
@@ -1222,6 +1223,7 @@ function init_plugin_suite_user_engine_render_bulk_jobs_panel( $kind ) {
 			<?php init_plugin_suite_user_engine_render_bulk_job_rows( $jobs ); ?>
 		</tbody>
 	</table>
+	</div>
 	<?php
 }
 

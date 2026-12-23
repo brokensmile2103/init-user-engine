@@ -294,7 +294,8 @@ function init_plugin_suite_user_engine_render_topup_page() {
         <?php if ( empty( $logs ) ) : ?>
             <p><?php esc_html_e( 'No logs yet.', 'init-user-engine' ); ?></p>
         <?php else : ?>
-            <table class="widefat striped" style="max-width:100%;overflow:auto;margin-bottom:5px;">
+            <div class="iue-table-scroll" style="margin-bottom:5px;">
+            <table class="widefat striped">
                 <thead>
                     <tr>
                         <th style="width:80px;"><?php esc_html_e( 'Quantity', 'init-user-engine' ); ?></th>
@@ -322,6 +323,7 @@ function init_plugin_suite_user_engine_render_topup_page() {
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            </div>
             <p class="description"><?php esc_html_e( 'Showing up to the latest 100 entries.', 'init-user-engine' ); ?></p>
         <?php endif; ?>
     </div>

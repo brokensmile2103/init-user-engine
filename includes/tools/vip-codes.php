@@ -255,6 +255,7 @@ function init_plugin_suite_user_engine_render_vip_codes_page() {
 
         <?php else : ?>
 
+            <div class="iue-table-scroll">
             <table class="widefat striped">
                 <thead>
                     <tr>
@@ -385,6 +386,7 @@ function init_plugin_suite_user_engine_render_vip_codes_page() {
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            </div>
 
             <!-- PAGINATION -->
             <?php if ( $total_pages > 1 ) : ?>
@@ -424,6 +426,7 @@ function init_plugin_suite_user_engine_render_vip_codes_page() {
                 <?php
             else :
                 ?>
+                <div class="iue-table-scroll">
                 <table class="widefat striped">
                     <thead>
                         <tr>
@@ -476,6 +479,7 @@ function init_plugin_suite_user_engine_render_vip_codes_page() {
                         <?php endforeach; ?>
                     </tbody>
                 </table>
+                </div>
 
                 <?php
                 $usage_total_pages = ( $usage_perpage > 0 ) ? (int) ceil( $usage_total / $usage_perpage ) : 1;

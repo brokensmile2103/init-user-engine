@@ -543,24 +543,27 @@ function init_plugin_suite_user_engine_render_settings_page() {
 					<th scope="row"><?php esc_html_e( 'Avatar Upload Policy', 'init-user-engine' ); ?></th>
 					<td>
 						<?php $current = $options['avatar_upload_policy'] ?? 'default'; ?>
-						<label style="display:block;margin-bottom:6px;">
-							<input type="radio"
-								name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[avatar_upload_policy]"
-								value="default" <?php checked( $current, 'default' ); ?> />
-							<?php esc_html_e( 'Default (do not disable)', 'init-user-engine' ); ?>
-						</label>
-						<label style="display:block;margin-bottom:6px;">
-							<input type="radio"
-								name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[avatar_upload_policy]"
-								value="disable_all" <?php checked( $current, 'disable_all' ); ?> />
-							<?php esc_html_e( 'Disable avatar upload (everyone)', 'init-user-engine' ); ?>
-						</label>
-						<label style="display:block;">
-							<input type="radio"
-								name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[avatar_upload_policy]"
-								value="vip_only" <?php checked( $current, 'vip_only' ); ?> />
-							<?php esc_html_e( 'Allow only VIPs to upload avatar', 'init-user-engine' ); ?>
-						</label>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Avatar Upload Policy', 'init-user-engine' ); ?></legend>
+							<label>
+								<input type="radio"
+									name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[avatar_upload_policy]"
+									value="default" <?php checked( $current, 'default' ); ?> />
+								<?php esc_html_e( 'Default (do not disable)', 'init-user-engine' ); ?>
+							</label><br>
+							<label>
+								<input type="radio"
+									name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[avatar_upload_policy]"
+									value="disable_all" <?php checked( $current, 'disable_all' ); ?> />
+								<?php esc_html_e( 'Disable avatar upload (everyone)', 'init-user-engine' ); ?>
+							</label><br>
+							<label>
+								<input type="radio"
+									name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[avatar_upload_policy]"
+									value="vip_only" <?php checked( $current, 'vip_only' ); ?> />
+								<?php esc_html_e( 'Allow only VIPs to upload avatar', 'init-user-engine' ); ?>
+							</label>
+						</fieldset>
 						<p class="description">
 							<?php esc_html_e( 'Control site-wide avatar upload permission.', 'init-user-engine' ); ?>
 						</p>
@@ -1156,18 +1159,19 @@ foreach ( $iue_dt_groups as $iue_dt_prefix => $iue_dt_group ) :
 							'cash' => __( 'Cash', 'init-user-engine' ),
 							'both' => __( 'Both (allow user to choose)', 'init-user-engine' ),
 						];
-						foreach ( $currencies as $val => $label ) :
-							?>
-							<label style="display:block;margin-bottom:6px;">
-								<input type="radio"
-									name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[vip_payment_currency]"
-									value="<?php echo esc_attr( $val ); ?>"
-									<?php checked( $current_currency, $val ); ?> />
-								<?php echo esc_html( $label ); ?>
-							</label>
-							<?php
-						endforeach;
 						?>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'VIP Payment Currency', 'init-user-engine' ); ?></legend>
+							<?php foreach ( $currencies as $val => $label ) : ?>
+								<label>
+									<input type="radio"
+										name="<?php echo esc_attr( INIT_PLUGIN_SUITE_IUE_OPTION ); ?>[vip_payment_currency]"
+										value="<?php echo esc_attr( $val ); ?>"
+										<?php checked( $current_currency, $val ); ?> />
+									<?php echo esc_html( $label ); ?>
+								</label><br>
+							<?php endforeach; ?>
+						</fieldset>
 						<p class="description">
 							<?php esc_html_e( 'Select which currency users can use to purchase VIP packages.', 'init-user-engine' ); ?>
 						</p>

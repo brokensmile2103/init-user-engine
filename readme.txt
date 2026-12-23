@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.9
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -272,6 +272,10 @@ Go to **Users → Init User Engine → Send Notification** in wp-admin.
 You can search users, customize message type, link, priority, and even set expiration.
 
 == Changelog ==
+
+= 1.9.0 – December 24, 2026 =
+- Improved: settings pages on phones. The Settings and Login Lock Page screens no longer run off the screen, and long text and fields fit the space there is, and choices no longer touch each other
+- Improved: the tables of redeem codes, VIP codes, top-up logs and background jobs scroll sideways on narrow screens instead of squeezing their columns
 
 = 1.8.9 – December 23, 2026 =
 - Fixed: a site that had never saved its settings showed the default VIP prices but refused every purchase with "This VIP package is disabled". The VIP window and the purchase now read the same prices

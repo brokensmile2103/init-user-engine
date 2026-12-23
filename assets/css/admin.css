@@ -713,3 +713,61 @@
     opacity: 0.5;
 }
 
+/* Phones (1.9.0) */
+
+/* Tables with many columns keep a readable width and scroll sideways on narrow screens. */
+.iue-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.iue-table-scroll > table {
+    min-width: var(--iue-table-min, 640px);
+}
+
+/* Codes stay on one line, easy to read and copy. */
+.iue-table-scroll td:first-child code {
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 782px) {
+    /*
+     * WordPress turns the cells of a settings table into blocks but leaves the table itself, so its width still
+     * follows the widest cell and the page runs off the screen. As a block, each row only uses the space there is.
+     */
+    body[class*="page_init-user-engine"] .form-table,
+    body[class*="page_init-user-engine"] .form-table > tbody {
+        display: block;
+        width: 100%;
+    }
+
+    /* No display here for rows hidden by a script or an inline style. */
+    body[class*="page_init-user-engine"] .form-table > tbody > tr:not([hidden]):not([style*="none"]) {
+        display: block;
+    }
+
+    body[class*="page_init-user-engine"] .form-table fieldset {
+        min-width: 0;
+    }
+
+    body[class*="page_init-user-engine"] .form-table td {
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    body[class*="page_init-user-engine"] .form-table input:not([type="checkbox"]):not([type="radio"]),
+    body[class*="page_init-user-engine"] .form-table select,
+    body[class*="page_init-user-engine"] .form-table textarea {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    /* Fields next to each other keep their distance when they wrap. */
+    body[class*="page_init-user-engine"] .form-table td select,
+    body[class*="page_init-user-engine"] .form-table td .button {
+        margin-top: 3px;
+        margin-bottom: 3px;
+    }
+}

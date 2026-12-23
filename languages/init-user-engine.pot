@@ -2,20 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Init User Engine 1.8.8\n"
+"Project-Id-Version: Init User Engine 1.8.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/init-user-engine\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T00:00:00+00:00\n"
+"POT-Creation-Date: 2026-12-23T00:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: init-user-engine\n"
 
 #. Plugin Name of the plugin
-#: init-user-engine.php
+#: init-user-engine.php:5
+#: includes/privacy.php:619
 #: includes/settings-page.php:7
 #: includes/utils.php:284
 #: includes/utils.php:303
@@ -23,22 +24,22 @@ msgid "Init User Engine"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: init-user-engine.php
+#: init-user-engine.php:7
 msgid "https://inithtml.com/plugin/init-user-engine/"
 msgstr ""
 
 #. Description of the plugin
-#: init-user-engine.php
+#: init-user-engine.php:9
 msgid "Lightweight, gamified user engine with EXP, wallet, check-in, VIP, inbox, and referral – powered by REST API and Vanilla JS."
 msgstr ""
 
 #. Author of the plugin
-#: init-user-engine.php
+#: init-user-engine.php:13
 msgid "Init HTML"
 msgstr ""
 
 #. Author URI of the plugin
-#: init-user-engine.php
+#: init-user-engine.php:15
 msgid "https://inithtml.com/"
 msgstr ""
 
@@ -48,8 +49,8 @@ msgid "You are not allowed to do this."
 msgstr ""
 
 #: includes/ajax.php:47
-#: includes/settings-page.php:685
-#: includes/settings-page.php:688
+#: includes/settings-page.php:706
+#: includes/settings-page.php:709
 #: includes/turnstile-forms.php:151
 msgid "Please enter both Site Key and Secret Key before testing."
 msgstr ""
@@ -131,7 +132,7 @@ msgid "Running"
 msgstr ""
 
 #: includes/bulk-jobs.php:1173
-#: init-user-engine.php:381
+#: init-user-engine.php:399
 msgid "Done"
 msgstr ""
 
@@ -169,6 +170,8 @@ msgid "Progress"
 msgstr ""
 
 #: includes/bulk-jobs.php:1217
+#: includes/privacy.php:496
+#: includes/privacy.php:589
 #: includes/redeem-codes-handler.php:529
 #: includes/tools/redeem-codes.php:268
 #: includes/tools/vip-codes.php:266
@@ -237,16 +240,16 @@ msgstr ""
 #: includes/cash.php:86
 #: includes/cash.php:218
 #: includes/referral.php:108
-#: includes/rest-api.php:1233
-#: includes/rest-api.php:1238
-#: includes/rest-api.php:1277
-#: includes/rest-api.php:1282
+#: includes/rest-api.php:1248
+#: includes/rest-api.php:1253
+#: includes/rest-api.php:1292
+#: includes/rest-api.php:1297
 msgid "Unauthorized"
 msgstr ""
 
 #: includes/cash.php:98
 #: includes/cash.php:230
-#: init-user-engine.php:455
+#: init-user-engine.php:473
 msgid "Exchange is currently disabled."
 msgstr ""
 
@@ -400,6 +403,10 @@ msgstr ""
 msgid "EXP bonus for completing all daily tasks"
 msgstr ""
 
+#: includes/dashboard-lazy.php:179
+msgid "Loading…"
+msgstr ""
+
 #. translators: %d: Number of days.
 #: includes/display-name-limit.php:226
 #, php-format
@@ -506,11 +513,11 @@ msgstr ""
 msgid "You earned +%1$d EXP and +%2$d %3$s for submitting a review. Keep it up!"
 msgstr ""
 
-#: includes/hooks.php:869
+#: includes/hooks.php:885
 msgid "Your VIP status has been removed"
 msgstr ""
 
-#: includes/hooks.php:870
+#: includes/hooks.php:886
 msgid "An administrator has cancelled your VIP membership. If you think this is a mistake, please contact support."
 msgstr ""
 
@@ -696,221 +703,571 @@ msgstr ""
 msgid "A plain page with a large heading and no decoration."
 msgstr ""
 
-#: includes/login-lock.php:285
+#: includes/login-lock.php:300
 msgid "This site is available to logged-in members only."
 msgstr ""
 
 #. translators: 1: Current year. 2: Site title.
-#: includes/login-lock.php:379
+#: includes/login-lock.php:395
 #, php-format
 msgid "© %1$s %2$s"
 msgstr ""
 
 #. translators: %s: Site title.
-#: includes/login-lock.php:650
+#: includes/login-lock.php:670
+#: includes/login-lock.php:994
 #, php-format
 msgid "Log in – %s"
 msgstr ""
 
-#: includes/login-lock.php:727
+#: includes/login-lock.php:757
 msgid "Preview: forms are not sent."
 msgstr ""
 
-#: includes/login-lock.php:841
+#: includes/login-lock.php:1214
 msgid "Choose an image"
 msgstr ""
 
-#: includes/login-lock.php:842
+#: includes/login-lock.php:1215
 msgid "Use this image"
 msgstr ""
 
-#: includes/login-lock.php:843
+#: includes/login-lock.php:1216
 msgid "Choose image"
 msgstr ""
 
-#: includes/login-lock.php:846
+#: includes/login-lock.php:1219
 msgid "Clear"
 msgstr ""
 
-#: includes/login-lock.php:871
+#: includes/login-lock.php:1244
 #: includes/settings-page.php:28
 #: includes/settings-page.php:29
 msgid "Login Lock Page"
 msgstr ""
 
-#: includes/login-lock.php:873
+#: includes/login-lock.php:1246
 msgid "What visitors see while Require Login to Access Site is on. Logo, title, tagline and notice are filled in automatically from your site; type your own text to replace them."
 msgstr ""
 
-#: includes/login-lock.php:913
-#: includes/login-lock.php:1005
+#: includes/login-lock.php:1286
+#: includes/login-lock.php:1402
 msgid "Logo"
 msgstr ""
 
-#: includes/login-lock.php:914
-#: includes/login-lock.php:1019
+#: includes/login-lock.php:1287
+#: includes/login-lock.php:1416
+#: includes/privacy.php:493
 #: includes/tools/send-notification.php:142
 msgid "Title"
 msgstr ""
 
-#: includes/login-lock.php:915
-#: includes/login-lock.php:1030
+#: includes/login-lock.php:1288
+#: includes/login-lock.php:1427
 msgid "Tagline"
 msgstr ""
 
-#: includes/login-lock.php:916
-#: includes/login-lock.php:1041
+#: includes/login-lock.php:1289
+#: includes/login-lock.php:1438
 msgid "Notice"
 msgstr ""
 
-#: includes/login-lock.php:917
+#: includes/login-lock.php:1290
 msgid "Copyright line"
 msgstr ""
 
-#: includes/login-lock.php:921
+#: includes/login-lock.php:1294
 msgid "Require Login to Access Site"
 msgstr ""
 
-#: includes/login-lock.php:929
+#: includes/login-lock.php:1302
 msgid "Require users to log in before viewing any page on the site."
 msgstr ""
 
-#: includes/login-lock.php:932
+#: includes/login-lock.php:1305
 msgid "Note — the entire site becomes private."
 msgstr ""
 
-#: includes/login-lock.php:933
+#: includes/login-lock.php:1306
 msgid "When enabled, this site is accessible to logged-in users only. Visitors who are not logged in will see the Login Lock Page (design options below) instead of any page content, until they sign in."
 msgstr ""
 
-#: includes/login-lock.php:940
-#: includes/login-lock.php:943
+#: includes/login-lock.php:1307
+msgid "AJAX and cron requests keep working. The REST API and feeds are closed to visitors too while Block Back Doors (below) is on."
+msgstr ""
+
+#: includes/login-lock.php:1313
+msgid "Block Back Doors"
+msgstr ""
+
+#: includes/login-lock.php:1319
+msgid "Block the REST API, feeds and other back doors for visitors"
+msgstr ""
+
+#: includes/login-lock.php:1321
+msgid "Visitors who are not logged in can no longer read your content through the REST API (/wp-json/), RSS and Atom feeds, oEmbed or XML-RPC pingbacks, and short links such as ?p=123 no longer reveal post addresses. On by default; turn it off only if something outside your site must read these without logging in."
+msgstr ""
+
+#: includes/login-lock.php:1322
+msgid "Login, registration and every feature of Init User Engine keep working. Logged-in members are not affected, and apps can still sign in with Application Passwords. Feed readers are not logged in, so members cannot follow the feeds in a reader either."
+msgstr ""
+
+#: includes/login-lock.php:1327
+msgid "Allowed REST Routes"
+msgstr ""
+
+#: includes/login-lock.php:1332
+msgid "One route per line. Visitors can still reach these routes and every route below them, e.g. the webhook of a payment service. The routes of Init User Engine are always allowed. Leave empty to allow nothing else."
+msgstr ""
+
+#: includes/login-lock.php:1337
+#: includes/login-lock.php:1340
 msgid "Design"
 msgstr ""
 
-#: includes/login-lock.php:963
+#: includes/login-lock.php:1360
 #: templates/login-lock.php:35
 msgid "Preview"
 msgstr ""
 
-#: includes/login-lock.php:970
+#: includes/login-lock.php:1367
 msgid "Preview opens in a new tab and shows the saved texts. Save your changes first to see them in the preview."
 msgstr ""
 
-#: includes/login-lock.php:975
+#: includes/login-lock.php:1372
 msgid "Color Scheme"
 msgstr ""
 
-#: includes/login-lock.php:978
+#: includes/login-lock.php:1375
 msgid "Auto (follow the visitor’s device)"
 msgstr ""
 
-#: includes/login-lock.php:979
+#: includes/login-lock.php:1376
 msgid "Light"
 msgstr ""
 
-#: includes/login-lock.php:980
+#: includes/login-lock.php:1377
 msgid "Dark"
 msgstr ""
 
-#: includes/login-lock.php:982
+#: includes/login-lock.php:1379
 msgid "Accent colors come from the Theme Color in Settings. Classic Window keeps the colors of the login window."
 msgstr ""
 
-#: includes/login-lock.php:987
-#: includes/login-lock.php:990
+#: includes/login-lock.php:1384
+#: includes/login-lock.php:1387
 msgid "Show"
 msgstr ""
 
-#: includes/login-lock.php:1000
+#: includes/login-lock.php:1397
 msgid "Classic Window shows the notice only."
 msgstr ""
 
-#: includes/login-lock.php:1009
+#: includes/login-lock.php:1406
 msgid "Leave empty for automatic: the Site Logo of your theme, then the Site Icon, then the first letter of the site title."
 msgstr ""
 
-#: includes/login-lock.php:1011
+#: includes/login-lock.php:1408
 msgid "Automatic logo found:"
 msgstr ""
 
-#: includes/login-lock.php:1025
+#: includes/login-lock.php:1422
 msgid "Leave empty to use the site title."
 msgstr ""
 
-#: includes/login-lock.php:1036
+#: includes/login-lock.php:1433
 msgid "Leave empty to use the tagline from Settings → General."
 msgstr ""
 
-#: includes/login-lock.php:1046
+#: includes/login-lock.php:1443
 msgid "Leave empty for the default text. Links, bold and italic are allowed, e.g. a link to your contact page."
 msgstr ""
 
-#: includes/login-lock.php:1051
+#: includes/login-lock.php:1448
 msgid "Background Image"
 msgstr ""
 
-#: includes/login-lock.php:1054
+#: includes/login-lock.php:1451
 msgid "Used by Split Screen and Glass. Leave empty for a gradient made from the Theme Color."
 msgstr ""
 
-#: includes/login-lock.php:1073
+#: includes/login-lock.php:1456
 msgid "Search Engines"
 msgstr ""
 
-#: includes/login-lock.php:1080
+#: includes/login-lock.php:1462
 msgid "Enable noindex"
 msgstr ""
 
-#: includes/login-lock.php:1083
+#: includes/login-lock.php:1464
 msgid "Asks search engines not to index the Login Lock Page. Off by default, so the page can still be indexed."
 msgstr ""
 
-#: includes/login-lock.php:1089
+#: includes/login-lock.php:1469
 msgid "Browser Cache"
 msgstr ""
 
-#: includes/login-lock.php:1096
+#: includes/login-lock.php:1475
 msgid "Enable nocache_headers"
 msgstr ""
 
-#: includes/login-lock.php:1099
+#: includes/login-lock.php:1477
 msgid "Sends no-cache headers so browsers and caching layers do not keep the Login Lock Page. Off by default, so the page can still be cached."
 msgstr ""
 
-#: includes/login-lock.php:1059
+#: includes/login-lock.php:1482
 msgid "Customize in Your Theme"
 msgstr ""
 
-#: includes/login-lock.php:1061
+#: includes/login-lock.php:1484
 msgid "Copy a file from the plugin’s templates folder into your theme to change it. The theme file is used instead of the plugin file:"
 msgstr ""
 
-#: includes/login-lock.php:1063
+#: includes/login-lock.php:1486
 msgid "the whole page"
 msgstr ""
 
-#: includes/login-lock.php:1064
+#: includes/login-lock.php:1487
 msgid "one design (classic, card, split, glass, minimal)"
 msgstr ""
 
-#: includes/login-lock.php:1065
+#: includes/login-lock.php:1488
 msgid "the form panel shared by the designs"
 msgstr ""
 
-#: includes/login-lock.php:1067
+#: includes/login-lock.php:1490
 msgid "Add your own design with the init_plugin_suite_user_engine_login_lock_styles filter, and change the texts with init_plugin_suite_user_engine_login_lock_data."
+msgstr ""
+
+#: includes/privacy.php:224
+msgid "Init User Engine: account, profile and VIP"
+msgstr ""
+
+#: includes/privacy.php:228
+msgid "Init User Engine: Coin and Cash history"
+msgstr ""
+
+#: includes/privacy.php:232
+msgid "Init User Engine: EXP history"
+msgstr ""
+
+#: includes/privacy.php:236
+msgid "Init User Engine: inbox"
+msgstr ""
+
+#: includes/privacy.php:240
+msgid "Init User Engine: gift and VIP codes"
+msgstr ""
+
+#: includes/privacy.php:281
+#: includes/privacy.php:450
+#: includes/settings-page.php:1081
+#: includes/user-metabox.php:158
+#: init-user-engine.php:469
+msgid "EXP"
+msgstr ""
+
+#: includes/privacy.php:282
+#: includes/user-metabox.php:154
+msgid "Level"
+msgstr ""
+
+#: includes/privacy.php:283
+#: init-user-engine.php:425
+msgid "VIP until"
+msgstr ""
+
+#: includes/privacy.php:284
+msgid "Check-in streak"
+msgstr ""
+
+#: includes/privacy.php:285
+msgid "Total check-ins"
+msgstr ""
+
+#: includes/privacy.php:286
+msgid "Last check-in"
+msgstr ""
+
+#: includes/privacy.php:287
+msgid "Last daily login bonus"
+msgstr ""
+
+#: includes/privacy.php:288
+#: includes/privacy.php:824
+msgid "Invited by"
+msgstr ""
+
+#: includes/privacy.php:289
+msgid "Display name last changed"
+msgstr ""
+
+#: includes/privacy.php:290
+msgid "Account blocked since"
+msgstr ""
+
+#: includes/privacy.php:291
+msgid "Avatar uploads blocked"
+msgstr ""
+
+#: includes/privacy.php:291
+#: includes/privacy.php:452
+msgid "Yes"
+msgstr ""
+
+#: includes/privacy.php:297
+msgid "Account and progress"
+msgstr ""
+
+#: includes/privacy.php:307
+msgid "Birthday"
+msgstr ""
+
+#: includes/privacy.php:308
+#: init-user-engine.php:521
+msgid "Gender"
+msgstr ""
+
+#: includes/privacy.php:309
+#: includes/rest-api.php:1413
+msgid "Website"
+msgstr ""
+
+#: includes/privacy.php:310
+msgid "Facebook"
+msgstr ""
+
+#: includes/privacy.php:311
+msgid "X (Twitter)"
+msgstr ""
+
+#: includes/privacy.php:312
+#: includes/settings-page.php:509
+msgid "Discord"
+msgstr ""
+
+#: includes/privacy.php:313
+#: includes/privacy.php:823
+msgid "Uploaded avatar"
+msgstr ""
+
+#: includes/privacy.php:319
+#: includes/privacy.php:822
+msgid "Profile"
+msgstr ""
+
+#: includes/privacy.php:335
+#: includes/privacy.php:392
+#: includes/privacy.php:449
+#: includes/privacy.php:492
+msgid "Date"
+msgstr ""
+
+#: includes/privacy.php:336
+msgid "Days"
+msgstr ""
+
+#: includes/privacy.php:336
+#: includes/user-metabox.php:190
+msgid "Lifetime"
+msgstr ""
+
+#: includes/privacy.php:337
+msgid "Price"
+msgstr ""
+
+#: includes/privacy.php:343
+#: includes/privacy.php:825
+msgid "VIP purchases"
+msgstr ""
+
+#: includes/privacy.php:388
+msgid "Coin and Cash history"
+msgstr ""
+
+#: includes/privacy.php:393
+msgid "Currency"
+msgstr ""
+
+#: includes/privacy.php:394
+#: includes/tools/topup.php:226
+#: init-user-engine.php:475
+msgid "Amount"
+msgstr ""
+
+#: includes/privacy.php:395
+msgid "Before VIP bonus"
+msgstr ""
+
+#: includes/privacy.php:396
+#: includes/privacy.php:452
+msgid "VIP bonus"
+msgstr ""
+
+#: includes/privacy.php:397
+#: includes/privacy.php:451
+msgid "Source"
+msgstr ""
+
+#: includes/privacy.php:445
+#: includes/privacy.php:827
+msgid "EXP history"
+msgstr ""
+
+#: includes/privacy.php:488
+#: includes/privacy.php:826
+#: includes/settings-page.php:1404
+#: init-user-engine.php:403
+#: templates/dashboard.php:90
+msgid "Inbox"
+msgstr ""
+
+#: includes/privacy.php:494
+msgid "Message"
+msgstr ""
+
+#: includes/privacy.php:495
+#: includes/privacy.php:563
+#: includes/privacy.php:586
+#: includes/redeem-codes-handler.php:522
+#: includes/tools/redeem-codes.php:263
+#: includes/tools/send-notification.php:194
+#: includes/tools/topup.php:301
+#: includes/tools/vip-codes.php:262
+#: includes/vip-codes-handler.php:550
+msgid "Type"
+msgstr ""
+
+#: includes/privacy.php:496
+msgid "Read"
+msgstr ""
+
+#: includes/privacy.php:496
+#: includes/tools/inbox-statistics.php:713
+#: includes/user-metabox.php:338
+#: init-user-engine.php:408
+msgid "Unread"
+msgstr ""
+
+#: includes/privacy.php:497
+msgid "Link"
+msgstr ""
+
+#: includes/privacy.php:536
+msgid "VIP code"
+msgstr ""
+
+#: includes/privacy.php:536
+msgid "Gift code"
+msgstr ""
+
+#. translators: %s: number of VIP days.
+#: includes/privacy.php:541
+#, php-format
+msgid "%s VIP days"
+msgstr ""
+
+#: includes/privacy.php:558
+#: includes/privacy.php:581
+msgid "Gift and VIP codes"
+msgstr ""
+
+#: includes/privacy.php:562
+#: includes/privacy.php:585
+#: includes/redeem-codes-handler.php:521
+#: includes/tools/redeem-codes.php:169
+#: includes/tools/redeem-codes.php:262
+#: includes/tools/redeem-codes.php:422
+#: includes/tools/vip-codes.php:168
+#: includes/tools/vip-codes.php:261
+#: includes/tools/vip-codes.php:416
+#: includes/vip-codes-handler.php:549
+msgid "Code"
+msgstr ""
+
+#: includes/privacy.php:564
+#: includes/privacy.php:587
+msgid "Reward"
+msgstr ""
+
+#: includes/privacy.php:565
+msgid "Used on"
+msgstr ""
+
+#: includes/privacy.php:588
+msgid "Given to"
+msgstr ""
+
+#: includes/privacy.php:588
+msgid "This member only"
+msgstr ""
+
+#: includes/privacy.php:590
+msgid "Valid until"
+msgstr ""
+
+#: includes/privacy.php:735
+msgid "Some Coin, Cash or EXP history was still waiting to be saved. Run the erasure again in a few minutes to remove it too."
+msgstr ""
+
+#: includes/privacy.php:797
+msgid "Coin and Cash history was kept by the site settings."
+msgstr ""
+
+#: includes/privacy.php:805
+msgid "Gift and VIP code redemptions keep only the member ID, so the same code cannot be used twice."
+msgstr ""
+
+#: includes/privacy.php:808
+msgid "Gift and VIP code redemptions were kept by the site settings."
+msgstr ""
+
+#: includes/privacy.php:816
+msgid "Coin, Cash, EXP, level, VIP time and check-in progress were kept so the account keeps working. Delete the account to remove them."
+msgstr ""
+
+#: includes/privacy.php:819
+msgid "Account restrictions (blocked account, avatar uploads banned) were kept."
+msgstr ""
+
+#. translators: %s: name of the data, e.g. "Inbox".
+#: includes/privacy.php:831
+#, php-format
+msgid "%s: kept by the site settings."
+msgstr ""
+
+#: includes/privacy.php:989
+msgid "Init User Engine stores the following data about logged-in members. Adjust the text to match the features you use."
+msgstr ""
+
+#: includes/privacy.php:990
+msgid "When you have an account, we store your Coin and Cash balance and history, EXP and level, VIP time and purchases, daily check-ins and rewards, the messages in your inbox, gift and VIP codes you used, who invited you, and the profile details you add (birthday, gender, website, social profiles and uploaded avatar)."
+msgstr ""
+
+#: includes/privacy.php:991
+msgid "You can ask us to export or erase this data. When it is erased, your profile details, avatar, inbox and EXP history are deleted, and your Coin and Cash history is kept without your name. Your balance, level and VIP time stay with your account until the account is deleted."
+msgstr ""
+
+#: includes/privacy.php:1031
+#: includes/privacy.php:1052
+msgid "Privacy Policy"
+msgstr ""
+
+#. translators: %s: link to the Privacy Policy page.
+#: includes/privacy.php:1091
+#, php-format
+msgid "I have read and agree to the %s"
 msgstr ""
 
 #. translators: 1: Field label (e.g. Bio). 2: Maximum number of characters.
 #: includes/profile-security.php:151
-#: init-user-engine.php:496
+#: init-user-engine.php:514
 #, php-format
 msgid "%1$s is too long (maximum %2$d characters)."
 msgstr ""
 
 #: includes/profile-security.php:197
-#: includes/rest-api.php:1294
+#: includes/rest-api.php:1309
 msgid "Invalid profile data."
 msgstr ""
 
@@ -931,8 +1288,8 @@ msgid "Too many attempts. Please wait a moment and try again."
 msgstr ""
 
 #: includes/profile-security.php:567
-#: includes/rest-api.php:479
-#: init-user-engine.php:153
+#: includes/rest-api.php:494
+#: init-user-engine.php:161
 msgid "Password must be at least 6 characters."
 msgstr ""
 
@@ -943,8 +1300,8 @@ msgid "Password is too long (maximum %d characters)."
 msgstr ""
 
 #: includes/profile-security.php:582
-#: includes/rest-api.php:483
-#: init-user-engine.php:154
+#: includes/rest-api.php:498
+#: init-user-engine.php:162
 msgid "Password must contain both letters and numbers."
 msgstr ""
 
@@ -957,7 +1314,7 @@ msgid "Too many wrong passwords. Please try again in 15 minutes, or use \"Lost p
 msgstr ""
 
 #: includes/profile-security.php:645
-#: init-user-engine.php:493
+#: init-user-engine.php:511
 msgid "Please enter your current password to set a new one."
 msgstr ""
 
@@ -989,30 +1346,30 @@ msgid "You have been assigned a redeem code: %s. You can use it in the Redeem se
 msgstr ""
 
 #: includes/redeem-codes-handler.php:287
-#: init-user-engine.php:535
+#: init-user-engine.php:553
 msgid "Please enter a redeem code."
 msgstr ""
 
 #: includes/redeem-codes-handler.php:314
-#: init-user-engine.php:529
+#: init-user-engine.php:547
 msgid "Invalid redeem code."
 msgstr ""
 
 #: includes/redeem-codes-handler.php:324
 #: includes/vip-codes-handler.php:322
-#: init-user-engine.php:531
+#: init-user-engine.php:549
 msgid "This code is not active yet."
 msgstr ""
 
 #: includes/redeem-codes-handler.php:332
 #: includes/vip-codes-handler.php:330
-#: init-user-engine.php:530
+#: init-user-engine.php:548
 msgid "This code has expired."
 msgstr ""
 
 #: includes/redeem-codes-handler.php:342
 #: includes/vip-codes-handler.php:340
-#: init-user-engine.php:534
+#: init-user-engine.php:552
 msgid "This code is assigned to another user."
 msgstr ""
 
@@ -1023,13 +1380,13 @@ msgstr ""
 
 #: includes/redeem-codes-handler.php:373
 #: includes/vip-codes-handler.php:403
-#: init-user-engine.php:533
+#: init-user-engine.php:551
 msgid "This code has already been used up."
 msgstr ""
 
 #: includes/redeem-codes-handler.php:394
 #: includes/vip-codes-handler.php:424
-#: init-user-engine.php:532
+#: init-user-engine.php:550
 msgid "This code has already been used."
 msgstr ""
 
@@ -1045,7 +1402,6 @@ msgstr ""
 msgid "Redeem Code Success"
 msgstr ""
 
-#. translators: %s: amount
 #: includes/redeem-codes-handler.php:470
 #, php-format
 msgid "You received: %s."
@@ -1054,33 +1410,13 @@ msgstr ""
 #: includes/redeem-codes-handler.php:471
 #: includes/redeem-codes-handler.php:488
 #: includes/vip-codes-handler.php:500
-#: init-user-engine.php:526
+#: init-user-engine.php:544
 msgid "Redeem successful!"
 msgstr ""
 
 #: includes/redeem-codes-handler.php:520
 #: includes/vip-codes-handler.php:548
 msgid "ID"
-msgstr ""
-
-#: includes/redeem-codes-handler.php:521
-#: includes/tools/redeem-codes.php:169
-#: includes/tools/redeem-codes.php:262
-#: includes/tools/redeem-codes.php:422
-#: includes/tools/vip-codes.php:168
-#: includes/tools/vip-codes.php:261
-#: includes/tools/vip-codes.php:416
-#: includes/vip-codes-handler.php:549
-msgid "Code"
-msgstr ""
-
-#: includes/redeem-codes-handler.php:522
-#: includes/tools/redeem-codes.php:263
-#: includes/tools/send-notification.php:194
-#: includes/tools/topup.php:301
-#: includes/tools/vip-codes.php:262
-#: includes/vip-codes-handler.php:550
-msgid "Type"
 msgstr ""
 
 #: includes/redeem-codes-handler.php:523
@@ -1378,149 +1714,181 @@ msgstr ""
 msgid "Bot submission detected."
 msgstr ""
 
-#: includes/rest-api.php:454
+#: includes/rest-api.php:459
+#: init-user-engine.php:163
+msgid "Please agree to the Privacy Policy to register."
+msgstr ""
+
+#: includes/rest-api.php:469
 msgid "Too many registration attempts. Please try again later."
 msgstr ""
 
-#: includes/rest-api.php:459
-#: init-user-engine.php:150
+#: includes/rest-api.php:474
+#: init-user-engine.php:158
 msgid "Username must be at least 3 characters."
 msgstr ""
 
-#: includes/rest-api.php:463
-#: init-user-engine.php:151
+#: includes/rest-api.php:478
+#: init-user-engine.php:159
 msgid "Username can only contain letters, numbers and underscores."
 msgstr ""
 
-#: includes/rest-api.php:467
-#: init-user-engine.php:152
+#: includes/rest-api.php:482
+#: init-user-engine.php:160
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/rest-api.php:471
+#: includes/rest-api.php:486
 msgid "Username already exists."
 msgstr ""
 
-#: includes/rest-api.php:475
+#: includes/rest-api.php:490
 msgid "Email already registered."
 msgstr ""
 
-#: includes/rest-api.php:531
-#: init-user-engine.php:149
+#: includes/rest-api.php:546
+#: init-user-engine.php:157
 msgid "Welcome! Logging you in…"
 msgstr ""
 
-#: includes/rest-api.php:532
+#: includes/rest-api.php:547
 msgid "Registration successful. You can now log in."
 msgstr ""
 
-#: includes/rest-api.php:540
-#: init-user-engine.php:155
+#: includes/rest-api.php:555
+#: init-user-engine.php:164
 msgid "Please complete the captcha."
 msgstr ""
 
-#: includes/rest-api.php:546
+#: includes/rest-api.php:561
 msgid "Invalid captcha token."
 msgstr ""
 
-#: includes/rest-api.php:553
+#: includes/rest-api.php:568
 msgid "Captcha has expired. Please try again."
 msgstr ""
 
-#: includes/rest-api.php:559
+#: includes/rest-api.php:574
 msgid "Too many captcha attempts. Please get a new one."
 msgstr ""
 
-#: includes/rest-api.php:568
+#: includes/rest-api.php:583
 msgid "Incorrect captcha answer. Please try again."
 msgstr ""
 
-#: includes/rest-api.php:575
+#: includes/rest-api.php:590
 msgid "Captcha validation failed. Please try again."
 msgstr ""
 
-#: includes/rest-api.php:608
+#: includes/rest-api.php:623
 msgid "Another check-in is in progress. Please wait a moment."
 msgstr ""
 
 #. translators: %d is streak days
-#: includes/rest-api.php:721
+#: includes/rest-api.php:736
 #, php-format
 msgid "You reached a %d-day check-in streak!"
 msgstr ""
 
-#: includes/rest-api.php:722
+#: includes/rest-api.php:737
 msgid "Your consistency is impressive! We just sent you a bonus reward."
 msgstr ""
 
-#: includes/rest-api.php:929
+#: includes/rest-api.php:944
 msgid "You are not allowed to upload an avatar."
 msgstr ""
 
-#: includes/rest-api.php:937
+#: includes/rest-api.php:952
 msgid "No file uploaded."
 msgstr ""
 
 #. translators: %s = max size in MB
 #. translators: %s = max upload size in MB
-#: includes/rest-api.php:960
-#: init-user-engine.php:477
+#: includes/rest-api.php:975
+#: init-user-engine.php:495
 #, php-format
 msgid "Image too large (max %sMB)"
 msgstr ""
 
-#: includes/rest-api.php:1056
+#: includes/rest-api.php:1071
 msgid "Could not save original file."
 msgstr ""
 
-#: includes/rest-api.php:1185
+#: includes/rest-api.php:1200
 msgid "Avatar removal is locked for review."
 msgstr ""
 
-#: includes/rest-api.php:1198
+#: includes/rest-api.php:1213
 msgid "You are not allowed to remove the avatar."
 msgstr ""
 
-#: includes/rest-api.php:1310
+#: includes/rest-api.php:1325
 msgid "Spam detected."
 msgstr ""
 
-#: includes/rest-api.php:1326
-#: includes/rest-api.php:1351
-#: init-user-engine.php:510
-#: init-user-engine.php:512
+#: includes/rest-api.php:1341
+#: includes/rest-api.php:1366
+#: init-user-engine.php:528
+#: init-user-engine.php:530
 msgid "Please enter a valid date of birth."
 msgstr ""
 
-#: includes/rest-api.php:1338
-#: init-user-engine.php:511
+#: includes/rest-api.php:1353
+#: init-user-engine.php:529
 msgid "Date of birth cannot be in the future."
 msgstr ""
 
-#: includes/rest-api.php:1373
-#: includes/settings-page.php:454
-#: includes/settings-page.php:486
-#: init-user-engine.php:485
+#: includes/rest-api.php:1388
+#: includes/settings-page.php:475
+#: includes/settings-page.php:507
+#: init-user-engine.php:503
 msgid "Display Name"
 msgstr ""
 
-#: includes/rest-api.php:1381
-#: includes/settings-page.php:487
-#: init-user-engine.php:487
+#: includes/rest-api.php:1396
+#: includes/settings-page.php:508
+#: init-user-engine.php:505
 msgid "Bio"
 msgstr ""
 
-#: includes/rest-api.php:1398
-msgid "Website"
-msgstr ""
-
-#: includes/rest-api.php:1414
+#: includes/rest-api.php:1429
 msgid "Please choose a valid gender."
 msgstr ""
 
-#: includes/rest-api.php:1471
-#: init-user-engine.php:516
+#: includes/rest-api.php:1486
+#: init-user-engine.php:534
 msgid "Could not update profile."
+msgstr ""
+
+#: includes/secret-question.php:363
+msgid "Secret question is not enabled."
+msgstr ""
+
+#: includes/secret-question.php:436
+msgid "Too many incorrect answers. Please try again later."
+msgstr ""
+
+#: includes/secret-question.php:447
+#: includes/secret-question.php:503
+#: init-user-engine.php:169
+msgid "Please answer the secret question."
+msgstr ""
+
+#: includes/secret-question.php:455
+msgid "Invalid secret question. Please try again."
+msgstr ""
+
+#: includes/secret-question.php:466
+#: includes/secret-question.php:494
+msgid "The secret question has expired. Please answer the new one."
+msgstr ""
+
+#: includes/secret-question.php:475
+msgid "Too many incorrect answers. Please answer a new question."
+msgstr ""
+
+#: includes/secret-question.php:526
+msgid "Incorrect answer. Please try again."
 msgstr ""
 
 #: includes/settings-page.php:8
@@ -1529,7 +1897,7 @@ msgstr ""
 
 #: includes/settings-page.php:18
 #: includes/settings-page.php:19
-#: init-user-engine.php:557
+#: init-user-engine.php:575
 msgid "Settings"
 msgstr ""
 
@@ -1565,781 +1933,835 @@ msgstr ""
 msgid "VIP Codes"
 msgstr ""
 
-#: includes/settings-page.php:261
+#: includes/settings-page.php:265
 msgid "Init User Engine Settings"
 msgstr ""
 
-#: includes/settings-page.php:270
+#: includes/settings-page.php:274
 msgid "General"
 msgstr ""
 
-#: includes/settings-page.php:274
+#: includes/settings-page.php:278
 msgid "Theme Color"
 msgstr ""
 
-#: includes/settings-page.php:278
+#: includes/settings-page.php:282
 msgid "Used as the main highlight color in user modals."
 msgstr ""
 
-#: includes/settings-page.php:283
+#: includes/settings-page.php:287
 msgid "Coin Label"
 msgstr ""
 
-#: includes/settings-page.php:287
+#: includes/settings-page.php:291
 msgid "Singular label used to represent the virtual currency (e.g., Xu, Coin)."
 msgstr ""
 
-#: includes/settings-page.php:292
+#: includes/settings-page.php:296
 msgid "Cash Label"
 msgstr ""
 
-#: includes/settings-page.php:296
+#: includes/settings-page.php:300
 msgid "Label for premium currency or real-money equivalent (e.g., Cash, Kim cương)."
 msgstr ""
 
-#: includes/settings-page.php:301
+#: includes/settings-page.php:305
 msgid "Exchange Rate: Cash → Coin"
 msgstr ""
 
-#: includes/settings-page.php:307
+#: includes/settings-page.php:311
 msgid "Coin received for 1 Cash. Set to 0 to disable conversion."
 msgstr ""
 
-#: includes/settings-page.php:313
+#: includes/settings-page.php:317
 msgid "Exchange Rate: Coin → Cash"
 msgstr ""
 
-#: includes/settings-page.php:319
+#: includes/settings-page.php:323
 msgid "Cash received for 1 Coin. Set to 0 to disable conversion."
 msgstr ""
 
-#: includes/settings-page.php:325
+#: includes/settings-page.php:329
 msgid "DANGER — Exchange Misconfiguration Risk"
 msgstr ""
 
-#: includes/settings-page.php:329
+#: includes/settings-page.php:333
 msgid "If both exchange directions are enabled simultaneously, users may exploit rate differences to generate infinite Coin/Cash."
 msgstr ""
 
-#: includes/settings-page.php:332
+#: includes/settings-page.php:336
 msgid "VIP bonus percentages are excluded from exchange transactions. However, enabling both directions simultaneously may still allow users to exploit rate differences."
 msgstr ""
 
-#: includes/settings-page.php:335
+#: includes/settings-page.php:339
 msgid "Recommendation: enable only one direction, or ensure the product of both rates is strictly less than 1."
 msgstr ""
 
-#: includes/settings-page.php:343
+#: includes/settings-page.php:347
 msgid "Hide Admin Bar (Subscriber)"
 msgstr ""
 
-#: includes/settings-page.php:351
+#: includes/settings-page.php:355
 msgid "Hide admin bar on frontend for users with Subscriber role."
 msgstr ""
 
-#: includes/settings-page.php:357
+#: includes/settings-page.php:361
 msgid "Block wp-admin (Subscriber)"
 msgstr ""
 
-#: includes/settings-page.php:365
+#: includes/settings-page.php:369
 msgid "Send users with Subscriber role to the homepage when they open wp-admin."
 msgstr ""
 
-#: includes/settings-page.php:367
+#: includes/settings-page.php:371
 msgid "Applies to users who cannot edit posts. AJAX, REST API and admin-post.php requests keep working, so front-end features are not affected. Members edit their profile from the front-end dashboard instead."
 msgstr ""
 
-#: includes/settings-page.php:372
+#: includes/settings-page.php:376
 msgid "Disable Captcha"
 msgstr ""
 
-#: includes/settings-page.php:380
+#: includes/settings-page.php:384
 msgid "Turn off captcha validation during registration."
 msgstr ""
 
-#: includes/settings-page.php:385
+#: includes/settings-page.php:389
 msgid "DANGER — Captcha will be COMPLETELY DISABLED."
 msgstr ""
 
-#: includes/settings-page.php:389
+#: includes/settings-page.php:393
 msgid "This removes all captcha protections including Cloudflare Turnstile. FOR TESTING ONLY — NEVER enable on production sites."
 msgstr ""
 
-#: includes/settings-page.php:394
+#: includes/settings-page.php:398
 msgid "Use only if you fully trust your traffic or have strong external protection services (e.g., Cloudflare WAF or Rate Limit)."
 msgstr ""
 
-#: includes/settings-page.php:400
+#: includes/settings-page.php:404
 msgid "Disable New Registrations"
 msgstr ""
 
-#: includes/settings-page.php:408
+#: includes/settings-page.php:412
 msgid "Temporarily close all new user registrations."
 msgstr ""
 
-#: includes/settings-page.php:411
+#: includes/settings-page.php:415
 msgid "When enabled, the Init User Engine will stop accepting new sign-ups through its system. This does not affect other plugins or WordPress default registration."
 msgstr ""
 
-#: includes/settings-page.php:412
+#: includes/settings-page.php:416
 msgid "Perfect for maintenance periods or when you want to keep the community invite-only."
 msgstr ""
 
-#: includes/settings-page.php:418
+#: includes/settings-page.php:422
 msgid "Login After Register"
 msgstr ""
 
-#: includes/settings-page.php:426
+#: includes/settings-page.php:430
 msgid "Automatically log new users in right after they successfully register."
 msgstr ""
 
-#: includes/settings-page.php:429
+#: includes/settings-page.php:433
 msgid "When enabled, users skip the login step entirely and land on the site already signed in after creating their account."
 msgstr ""
 
-#: includes/settings-page.php:430
+#: includes/settings-page.php:434
 msgid "Disabled by default, so registration and login remain two separate, explicit steps."
 msgstr ""
 
-#: includes/settings-page.php:436
+#: includes/settings-page.php:440
 msgid "Lost Password in Modal"
 msgstr ""
 
-#: includes/settings-page.php:444
+#: includes/settings-page.php:448
 msgid "Show the \"Forgot password?\" form right inside the login modal."
 msgstr ""
 
-#: includes/settings-page.php:447
+#: includes/settings-page.php:451
 msgid "Uses the native WordPress password reset flow, so your site must be able to send emails. Disable it if your site has not set up email sending yet — the link will then go to the default wp-login.php page."
 msgstr ""
 
-#: includes/settings-page.php:448
+#: includes/settings-page.php:452
 msgid "If a Custom Lost Password URL is set below, that URL always takes priority."
 msgstr ""
 
 #: includes/settings-page.php:458
-msgid "Display Name Change Limit (days)"
-msgstr ""
-
-#: includes/settings-page.php:464
-msgid "days"
+msgid "Lazy Mini Dashboard"
 msgstr ""
 
 #: includes/settings-page.php:466
+msgid "Load the mini dashboard only when a member opens it."
+msgstr ""
+
+#: includes/settings-page.php:469
+msgid "Pages print only the avatar, so they are lighter and faster to build. The dashboard is fetched when the member clicks, hovers or focuses the avatar, and uses your theme's dashboard template if it has one. The online reward countdown keeps running without opening it."
+msgstr ""
+
+#: includes/settings-page.php:479
+msgid "Display Name Change Limit (days)"
+msgstr ""
+
+#: includes/settings-page.php:485
+msgid "days"
+msgstr ""
+
+#: includes/settings-page.php:487
 msgid "Members can change their display name only once in this many days (for example 7, like TikTok). Set to 0 to allow unlimited changes."
 msgstr ""
 
-#: includes/settings-page.php:467
+#: includes/settings-page.php:488
 msgid "Applies everywhere a member can change their own display name: the Edit Profile modal, the WordPress profile page (wp-admin/profile.php), the REST API and WooCommerce Account details."
 msgstr ""
 
-#: includes/settings-page.php:468
+#: includes/settings-page.php:489
 msgid "Administrators (users who can edit other users) are not limited, and can still change any member’s display name from Users → Edit user without starting the member’s waiting period."
 msgstr ""
 
-#: includes/settings-page.php:475
+#: includes/settings-page.php:496
 msgid "Profile Field Limits"
 msgstr ""
 
-#: includes/settings-page.php:477
+#: includes/settings-page.php:498
 msgid "Maximum number of characters members can enter in the Edit Profile modal. When a field is too long, nothing is saved and the member sees which field to shorten."
 msgstr ""
 
-#: includes/settings-page.php:488
-msgid "Discord"
-msgstr ""
-
-#: includes/settings-page.php:489
+#: includes/settings-page.php:510
 msgid "Links (Facebook, Twitter, Website)"
 msgstr ""
 
-#: includes/settings-page.php:502
+#: includes/settings-page.php:523
 msgid "characters"
 msgstr ""
 
 #. translators: 1: Default number of characters. 2: Highest allowed number of characters.
-#: includes/settings-page.php:507
+#: includes/settings-page.php:528
 #, php-format
 msgid "Default: %1$s. Allowed: 1 to %2$s."
 msgstr ""
 
-#: includes/settings-page.php:518
+#: includes/settings-page.php:539
 msgid "Avatar"
 msgstr ""
 
-#: includes/settings-page.php:522
+#: includes/settings-page.php:543
 msgid "Avatar Upload Policy"
 msgstr ""
 
-#: includes/settings-page.php:529
+#: includes/settings-page.php:550
 msgid "Default (do not disable)"
 msgstr ""
 
-#: includes/settings-page.php:535
+#: includes/settings-page.php:556
 msgid "Disable avatar upload (everyone)"
 msgstr ""
 
-#: includes/settings-page.php:541
+#: includes/settings-page.php:562
 msgid "Allow only VIPs to upload avatar"
 msgstr ""
 
-#: includes/settings-page.php:544
+#: includes/settings-page.php:565
 msgid "Control site-wide avatar upload permission."
 msgstr ""
 
-#: includes/settings-page.php:550
+#: includes/settings-page.php:571
 msgid "Keep Original Avatar (GIF) for VIPs"
 msgstr ""
 
-#: includes/settings-page.php:558
+#: includes/settings-page.php:579
 msgid "Allow VIP users to keep the original uploaded GIF avatar (no cropping)."
 msgstr ""
 
-#: includes/settings-page.php:562
+#: includes/settings-page.php:583
 msgid "Only applies to GIF files. Other image formats (PNG/JPG/WebP) will still be cropped and resized."
 msgstr ""
 
-#: includes/settings-page.php:566
+#: includes/settings-page.php:587
 msgid "Warning: GIF avatars can be large and may affect performance. Enable only if you understand the risks."
 msgstr ""
 
-#: includes/settings-page.php:572
-#: includes/settings-page.php:583
+#: includes/settings-page.php:593
+#: includes/settings-page.php:604
 msgid "Avatar Sizes (px)"
 msgstr ""
 
-#: includes/settings-page.php:577
+#: includes/settings-page.php:598
 msgid "Small"
 msgstr ""
 
-#: includes/settings-page.php:578
+#: includes/settings-page.php:599
 msgid "Medium"
 msgstr ""
 
-#: includes/settings-page.php:579
+#: includes/settings-page.php:600
 msgid "Large"
 msgstr ""
 
 #. translators: 1: Lowest size in pixels. 2: Highest size in pixels.
-#: includes/settings-page.php:601
+#: includes/settings-page.php:622
 #, php-format
 msgid "Each new avatar is cropped to a square and saved in these 3 sizes. Default: 50, 80, 150. Allowed: %1$s to %2$s px."
 msgstr ""
 
-#: includes/settings-page.php:608
+#: includes/settings-page.php:629
 msgid "Only new uploads use the new sizes: the original image is not kept, so existing avatars cannot be cut again. Each avatar is shown with the closest size that is not smaller than needed."
 msgstr ""
 
-#: includes/settings-page.php:614
+#: includes/settings-page.php:635
 msgid "Max Avatar Upload Size (MB)"
 msgstr ""
 
-#: includes/settings-page.php:620
+#: includes/settings-page.php:641
 msgid "Limit for avatar file size in megabytes. Set to 0 to disable the limit."
 msgstr ""
 
-#: includes/settings-page.php:626
+#: includes/settings-page.php:647
 msgid "Disable Gravatar Completely"
 msgstr ""
 
-#: includes/settings-page.php:634
+#: includes/settings-page.php:655
 msgid "Disable all Gravatar calls and use a local default SVG instead."
 msgstr ""
 
-#: includes/settings-page.php:636
+#: includes/settings-page.php:657
 msgid "Improves performance by preventing external requests to gravatar.com."
 msgstr ""
 
-#: includes/settings-page.php:642
+#: includes/settings-page.php:663
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/settings-page.php:644
+#: includes/settings-page.php:665
 msgid "When both keys are provided, Cloudflare Turnstile will automatically replace the default captcha system on the registration form."
 msgstr ""
 
-#: includes/settings-page.php:650
+#: includes/settings-page.php:671
 msgid "Site Key"
 msgstr ""
 
-#: includes/settings-page.php:657
+#: includes/settings-page.php:678
 msgid "Public site key from your Cloudflare Turnstile dashboard. Required to render the widget on the frontend."
 msgstr ""
 
-#: includes/settings-page.php:663
+#: includes/settings-page.php:684
 msgid "Secret Key"
 msgstr ""
 
-#: includes/settings-page.php:670
+#: includes/settings-page.php:691
 msgid "Private secret key used for server-side verification of Turnstile responses."
 msgstr ""
 
-#: includes/settings-page.php:676
-#: includes/settings-page.php:686
-#: includes/settings-page.php:690
+#: includes/settings-page.php:697
+#: includes/settings-page.php:707
+#: includes/settings-page.php:711
 msgid "Test API"
 msgstr ""
 
-#: includes/settings-page.php:687
+#: includes/settings-page.php:708
 msgid "Testing…"
 msgstr ""
 
-#: includes/settings-page.php:689
+#: includes/settings-page.php:710
 msgid "Request failed. Please try again."
 msgstr ""
 
-#: includes/settings-page.php:694
+#: includes/settings-page.php:715
 msgid "Sends a request to Cloudflare to verify the Secret Key above, using the values currently in these fields (no need to save first). This only confirms the Secret Key — the Site Key is confirmed once the widget actually renders in the browser."
 msgstr ""
 
-#: includes/settings-page.php:695
+#: includes/settings-page.php:716
 msgid "The button is enabled once both fields above have a value."
 msgstr ""
 
-#: includes/settings-page.php:701
+#: includes/settings-page.php:722
 msgid "Theme"
 msgstr ""
 
-#: includes/settings-page.php:707
+#: includes/settings-page.php:728
 msgid "Auto (match system/OS preference)"
 msgstr ""
 
-#: includes/settings-page.php:708
+#: includes/settings-page.php:729
 msgid "Light mode"
 msgstr ""
 
-#: includes/settings-page.php:709
+#: includes/settings-page.php:730
 msgid "Dark mode"
 msgstr ""
 
-#: includes/settings-page.php:722
+#: includes/settings-page.php:743
 msgid "Choose the visual style of the captcha widget (auto, light, or dark)."
 msgstr ""
 
-#: includes/settings-page.php:729
-msgid "Protect Default WordPress Forms"
+#: includes/settings-page.php:756
+msgid "Secret Question"
 msgstr ""
 
-#: includes/settings-page.php:731
-msgid "Extend the Cloudflare Turnstile widget configured above to the native WordPress login, registration, and lost password forms (e.g. wp-login.php). Requires both Site Key and Secret Key to be set, and Disable Captcha to be off."
+#: includes/settings-page.php:758
+msgid "Ask visitors your own question(s) on the registration form. It replaces the built-in math captcha; when Cloudflare Turnstile is set up, Turnstile stays and the question is added. The Disable Captcha switch does not turn it off."
 msgstr ""
 
-#: includes/settings-page.php:737
-msgid "Login Form"
+#: includes/settings-page.php:764
+msgid "Enable Secret Question"
 msgstr ""
 
-#: includes/settings-page.php:745
-msgid "Protect the default WordPress login form (wp-login.php and the login modal)."
+#: includes/settings-page.php:772
+msgid "Ask a secret question when someone registers."
 msgstr ""
 
-#: includes/settings-page.php:751
-msgid "Registration Form"
+#: includes/settings-page.php:774
+msgid "Needs at least one valid question below. Without one, the registration form keeps working as before."
 msgstr ""
 
-#: includes/settings-page.php:759
-msgid "Protect WordPress's native registration form (wp-login.php?action=register)."
-msgstr ""
-
-#: includes/settings-page.php:762
-msgid "Only relevant if \"Anyone can register\" is enabled under Settings → General. Separate from this plugin's own registration form and endpoint."
-msgstr ""
-
-#: includes/settings-page.php:768
-msgid "Lost Password Form"
-msgstr ""
-
-#: includes/settings-page.php:776
-msgid "Protect the \"Lost your password?\" form."
+#: includes/settings-page.php:779
+msgid "Answer Mode"
 msgstr ""
 
 #: includes/settings-page.php:782
-msgid "Custom Links"
+msgid "All questions – the visitor answers every question"
 msgstr ""
 
-#: includes/settings-page.php:786
-msgid "Custom Register URL"
+#: includes/settings-page.php:783
+msgid "Rotate – one random question, the visitor answers only that one"
 msgstr ""
 
-#: includes/settings-page.php:790
-msgid "Redirect here when user clicks \"Register\". Leave blank to use default wp-login.php?action=register."
+#: includes/settings-page.php:789
+msgid "Questions"
 msgstr ""
 
 #: includes/settings-page.php:795
-msgid "Custom Lost Password URL"
+msgid "One question per line, written as:"
 msgstr ""
 
-#: includes/settings-page.php:799
-msgid "Redirect here when user clicks \"Lost password\". Takes priority over the Lost Password in Modal option. Leave blank to use the modal form (or the default wp-login.php?action=lostpassword when that option is off)."
+#: includes/settings-page.php:797
+msgid "Add more accepted answers after more | signs. Capital letters, extra spaces and accents are ignored."
 msgstr ""
 
+#. translators: %d: Number of valid questions.
 #: includes/settings-page.php:804
-msgid "Check-in Reward"
+#, php-format
+msgid "%d valid question found."
+msgid_plural "%d valid questions found."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Comma-separated line numbers.
+#: includes/settings-page.php:815
+#, php-format
+msgid "Ignored lines (missing question or answer, or repeated question): %s"
 msgstr ""
 
-#: includes/settings-page.php:808
-#: includes/settings-page.php:904
-msgid "Coin Reward"
-msgstr ""
-
-#: includes/settings-page.php:812
-msgid "Coin awarded each time the user checks in daily."
-msgstr ""
-
-#: includes/settings-page.php:817
-#: includes/settings-page.php:913
-msgid "EXP Reward"
-msgstr ""
-
-#: includes/settings-page.php:821
-msgid "EXP gained from daily check-in."
-msgstr ""
-
-#: includes/settings-page.php:826
-#: includes/settings-page.php:921
-msgid "Cash Reward"
+#: includes/settings-page.php:828
+msgid "Protect Default WordPress Forms"
 msgstr ""
 
 #: includes/settings-page.php:830
-msgid "Cash rewarded upon check-in (rarely used, mostly 0)."
+msgid "Extend the Cloudflare Turnstile widget configured above to the native WordPress login, registration, and lost password forms (e.g. wp-login.php). Requires both Site Key and Secret Key to be set, and Disable Captcha to be off."
 msgstr ""
 
-#: includes/settings-page.php:835
-msgid "Streak Recovery"
+#: includes/settings-page.php:836
+msgid "Login Form"
 msgstr ""
 
-#: includes/settings-page.php:839
-msgid "Missed Days Allowed"
+#: includes/settings-page.php:844
+msgid "Protect the default WordPress login form (wp-login.php and the login modal)."
 msgstr ""
 
-#: includes/settings-page.php:843
-msgid "How many missed check-in days a member can cover to keep their streak. 0 = disabled (any missed day resets the streak)."
+#: includes/settings-page.php:850
+msgid "Registration Form"
 msgstr ""
 
-#: includes/settings-page.php:848
-msgid "Coin Cost per Missed Day"
-msgstr ""
-
-#: includes/settings-page.php:852
-msgid "Coin deducted for each missed day when a member keeps their streak. 0 = free."
-msgstr ""
-
-#: includes/settings-page.php:857
-msgid "Comment Reward"
+#: includes/settings-page.php:858
+msgid "Protect WordPress's native registration form (wp-login.php?action=register)."
 msgstr ""
 
 #: includes/settings-page.php:861
-msgid "EXP per Comment"
+msgid "Only relevant if \"Anyone can register\" is enabled under Settings → General. Separate from this plugin's own registration form and endpoint."
 msgstr ""
 
-#: includes/settings-page.php:866
-msgid "EXP awarded for each valid comment."
+#: includes/settings-page.php:867
+msgid "Lost Password Form"
 msgstr ""
 
-#: includes/settings-page.php:871
-msgid "Coin per Comment"
-msgstr ""
-
-#: includes/settings-page.php:876
-msgid "Coin awarded for each valid comment."
+#: includes/settings-page.php:875
+msgid "Protect the \"Lost your password?\" form."
 msgstr ""
 
 #: includes/settings-page.php:881
-msgid "Daily Comment Cap"
+msgid "Custom Links"
 msgstr ""
 
-#: includes/settings-page.php:886
-msgid "Maximum number of comments per day eligible for rewards. 0 = unlimited. System uses daily check-in as reset anchor."
+#: includes/settings-page.php:885
+msgid "Custom Register URL"
 msgstr ""
 
-#: includes/settings-page.php:891
-msgid "Online Reward"
+#: includes/settings-page.php:889
+msgid "Redirect here when user clicks \"Register\". Leave blank to use default wp-login.php?action=register."
 msgstr ""
 
-#: includes/settings-page.php:895
-msgid "Minutes Required"
+#: includes/settings-page.php:894
+msgid "Custom Lost Password URL"
 msgstr ""
 
-#: includes/settings-page.php:899
-msgid "Minimum minutes user must stay online to receive reward."
+#: includes/settings-page.php:898
+msgid "Redirect here when user clicks \"Lost password\". Takes priority over the Lost Password in Modal option. Leave blank to use the modal form (or the default wp-login.php?action=lostpassword when that option is off)."
 msgstr ""
 
-#: includes/settings-page.php:908
-msgid "Coin rewarded when online duration is met."
+#: includes/settings-page.php:903
+msgid "Check-in Reward"
 msgstr ""
 
-#: includes/settings-page.php:917
-msgid "EXP rewarded after being online for required time."
+#: includes/settings-page.php:907
+#: includes/settings-page.php:1003
+msgid "Coin Reward"
+msgstr ""
+
+#: includes/settings-page.php:911
+msgid "Coin awarded each time the user checks in daily."
+msgstr ""
+
+#: includes/settings-page.php:916
+#: includes/settings-page.php:1012
+msgid "EXP Reward"
+msgstr ""
+
+#: includes/settings-page.php:920
+msgid "EXP gained from daily check-in."
 msgstr ""
 
 #: includes/settings-page.php:925
+#: includes/settings-page.php:1020
+msgid "Cash Reward"
+msgstr ""
+
+#: includes/settings-page.php:929
+msgid "Cash rewarded upon check-in (rarely used, mostly 0)."
+msgstr ""
+
+#: includes/settings-page.php:934
+msgid "Streak Recovery"
+msgstr ""
+
+#: includes/settings-page.php:938
+msgid "Missed Days Allowed"
+msgstr ""
+
+#: includes/settings-page.php:942
+msgid "How many missed check-in days a member can cover to keep their streak. 0 = disabled (any missed day resets the streak)."
+msgstr ""
+
+#: includes/settings-page.php:947
+msgid "Coin Cost per Missed Day"
+msgstr ""
+
+#: includes/settings-page.php:951
+msgid "Coin deducted for each missed day when a member keeps their streak. 0 = free."
+msgstr ""
+
+#: includes/settings-page.php:956
+msgid "Comment Reward"
+msgstr ""
+
+#: includes/settings-page.php:960
+msgid "EXP per Comment"
+msgstr ""
+
+#: includes/settings-page.php:965
+msgid "EXP awarded for each valid comment."
+msgstr ""
+
+#: includes/settings-page.php:970
+msgid "Coin per Comment"
+msgstr ""
+
+#: includes/settings-page.php:975
+msgid "Coin awarded for each valid comment."
+msgstr ""
+
+#: includes/settings-page.php:980
+msgid "Daily Comment Cap"
+msgstr ""
+
+#: includes/settings-page.php:985
+msgid "Maximum number of comments per day eligible for rewards. 0 = unlimited. System uses daily check-in as reset anchor."
+msgstr ""
+
+#: includes/settings-page.php:990
+msgid "Online Reward"
+msgstr ""
+
+#: includes/settings-page.php:994
+msgid "Minutes Required"
+msgstr ""
+
+#: includes/settings-page.php:998
+msgid "Minimum minutes user must stay online to receive reward."
+msgstr ""
+
+#: includes/settings-page.php:1007
+msgid "Coin rewarded when online duration is met."
+msgstr ""
+
+#: includes/settings-page.php:1016
+msgid "EXP rewarded after being online for required time."
+msgstr ""
+
+#: includes/settings-page.php:1024
 msgid "Cash rewarded for being active online."
 msgstr ""
 
-#: includes/settings-page.php:930
-#: init-user-engine.php:372
+#: includes/settings-page.php:1029
+#: init-user-engine.php:390
 #: templates/dashboard.php:101
 msgid "Daily Tasks"
 msgstr ""
 
-#: includes/settings-page.php:934
+#: includes/settings-page.php:1033
 msgid "Enable Claimable Tasks"
 msgstr ""
 
-#: includes/settings-page.php:942
+#: includes/settings-page.php:1041
 msgid "Add tasks with a progress bar and a reward members claim from the Daily Tasks window."
 msgstr ""
 
-#: includes/settings-page.php:944
+#: includes/settings-page.php:1043
 msgid "Progress resets every day (site time zone). Check-in and Online Reward stay in the list as automatic tasks. Themes and plugins can add their own tasks with the init_plugin_suite_user_engine_daily_task_definitions filter."
 msgstr ""
 
-#: includes/settings-page.php:950
+#: includes/settings-page.php:1049
 msgid "Comment Task"
 msgstr ""
 
-#: includes/settings-page.php:951
+#: includes/settings-page.php:1050
 msgid "Comments needed per day. 0 = off."
 msgstr ""
 
-#: includes/settings-page.php:955
+#: includes/settings-page.php:1054
 msgid "Read Task"
 msgstr ""
 
-#: includes/settings-page.php:956
+#: includes/settings-page.php:1055
 msgid "Different posts to open per day. 0 = off."
 msgstr ""
 
-#: includes/settings-page.php:960
+#: includes/settings-page.php:1059
 msgid "All-done Bonus"
 msgstr ""
 
-#: includes/settings-page.php:973
+#: includes/settings-page.php:1072
 msgid "Goal"
 msgstr ""
 
-#: includes/settings-page.php:982
-#: includes/user-metabox.php:158
-#: init-user-engine.php:451
-msgid "EXP"
-msgstr ""
-
-#: includes/settings-page.php:997
+#: includes/settings-page.php:1096
 msgid "Paid once a member has checked in, claimed the online reward and claimed every other task today. All 0 = off."
 msgstr ""
 
-#: includes/settings-page.php:1001
+#: includes/settings-page.php:1100
 msgid "Paid on top of the Comment Reward above."
 msgstr ""
 
-#: includes/settings-page.php:1003
+#: includes/settings-page.php:1102
 msgid "Counts posts of the \"post\" type (filter: init_plugin_suite_user_engine_daily_task_read_post_types)."
 msgstr ""
 
-#: includes/settings-page.php:1013
+#: includes/settings-page.php:1112
 msgid "Toast Notifications"
 msgstr ""
 
-#: includes/settings-page.php:1017
+#: includes/settings-page.php:1116
 msgid "Position"
 msgstr ""
 
-#: includes/settings-page.php:1031
+#: includes/settings-page.php:1130
 msgid "Where short messages (rewards, errors, copied links…) appear. Left and right are swapped on right-to-left languages. On phones they span the screen width."
 msgstr ""
 
-#: includes/settings-page.php:1036
+#: includes/settings-page.php:1135
 msgid "Duration"
 msgstr ""
 
-#: includes/settings-page.php:1041
+#: includes/settings-page.php:1140
 msgid "seconds"
 msgstr ""
 
-#: includes/settings-page.php:1042
+#: includes/settings-page.php:1141
 msgid "How long a message stays. The timer pauses while the pointer is over it."
 msgstr ""
 
-#: includes/settings-page.php:1047
+#: includes/settings-page.php:1146
 msgid "VIP"
 msgstr ""
 
-#: includes/settings-page.php:1051
+#: includes/settings-page.php:1150
 msgid "VIP Payment Currency"
 msgstr ""
 
-#: includes/settings-page.php:1056
+#: includes/settings-page.php:1155
 #: includes/tools/redeem-codes.php:265
 #: includes/tools/topup.php:239
 #: includes/user-metabox.php:134
 msgid "Coin"
 msgstr ""
 
-#: includes/settings-page.php:1057
+#: includes/settings-page.php:1156
 #: includes/tools/redeem-codes.php:266
 #: includes/tools/topup.php:243
 #: includes/user-metabox.php:138
 msgid "Cash"
 msgstr ""
 
-#: includes/settings-page.php:1058
+#: includes/settings-page.php:1157
 msgid "Both (allow user to choose)"
 msgstr ""
 
-#: includes/settings-page.php:1073
+#: includes/settings-page.php:1172
 msgid "Select which currency users can use to purchase VIP packages."
 msgstr ""
 
-#: includes/settings-page.php:1079
+#: includes/settings-page.php:1178
 msgid "Disable VIP Stacking"
 msgstr ""
 
-#: includes/settings-page.php:1086
+#: includes/settings-page.php:1185
 msgid "Prevent users from purchasing/activating VIP again while their current VIP is still active."
 msgstr ""
 
-#: includes/settings-page.php:1089
+#: includes/settings-page.php:1188
 msgid "When enabled, a user must wait until their current VIP expires before they can buy or redeem another VIP package/code. When disabled (default), new VIP time is added on top of the remaining time."
 msgstr ""
 
-#: includes/settings-page.php:1095
+#: includes/settings-page.php:1194
 msgid "Disable VIP Purchase"
 msgstr ""
 
-#: includes/settings-page.php:1102
+#: includes/settings-page.php:1201
 msgid "Completely turn off VIP purchasing/activation for all users."
 msgstr ""
 
-#: includes/settings-page.php:1105
+#: includes/settings-page.php:1204
 msgid "When enabled, the VIP purchase UI is hidden and the purchase/redeem endpoints are blocked. Existing active VIP members are not affected."
 msgstr ""
 
-#: includes/settings-page.php:1111
+#: includes/settings-page.php:1210
 msgid "VIP Pricing (by Coin)"
 msgstr ""
 
-#: includes/settings-page.php:1143
+#: includes/settings-page.php:1242
 msgid "Set to 0 to disable this VIP package."
 msgstr ""
 
-#: includes/settings-page.php:1149
+#: includes/settings-page.php:1248
 msgid "VIP Pricing (by Cash)"
 msgstr ""
 
-#: includes/settings-page.php:1181
+#: includes/settings-page.php:1280
 msgid "Set to 0 to disable this VIP package for Cash."
 msgstr ""
 
-#: includes/settings-page.php:1190
+#: includes/settings-page.php:1289
 msgid "VIP Bonus"
 msgstr ""
 
-#: includes/settings-page.php:1194
+#: includes/settings-page.php:1293
 msgid "Bonus Coin (%)"
 msgstr ""
 
-#: includes/settings-page.php:1198
+#: includes/settings-page.php:1297
 msgid "Extra Coin gained when VIP, in percent."
 msgstr ""
 
-#: includes/settings-page.php:1199
-#: includes/settings-page.php:1213
+#: includes/settings-page.php:1298
+#: includes/settings-page.php:1312
 msgid "This bonus does not apply to Cash/Coin exchange."
 msgstr ""
 
-#: includes/settings-page.php:1204
+#: includes/settings-page.php:1303
 msgid "Bonus Cash (%)"
 msgstr ""
 
-#: includes/settings-page.php:1210
+#: includes/settings-page.php:1309
 msgid "Extra Cash gained when VIP, in percent."
 msgstr ""
 
-#: includes/settings-page.php:1219
+#: includes/settings-page.php:1318
 msgid "Bonus EXP (%)"
 msgstr ""
 
-#: includes/settings-page.php:1223
+#: includes/settings-page.php:1322
 msgid "Extra EXP gained when VIP, in percent."
 msgstr ""
 
-#: includes/settings-page.php:1228
+#: includes/settings-page.php:1327
 msgid "Referral Reward"
 msgstr ""
 
-#: includes/settings-page.php:1232
+#: includes/settings-page.php:1331
 msgid "Coin for Referrer"
 msgstr ""
 
-#: includes/settings-page.php:1235
+#: includes/settings-page.php:1334
 msgid "Coin reward given to the person who shared their referral link."
 msgstr ""
 
-#: includes/settings-page.php:1240
+#: includes/settings-page.php:1339
 msgid "EXP for Referrer"
 msgstr ""
 
-#: includes/settings-page.php:1243
+#: includes/settings-page.php:1342
 msgid "EXP granted to referrer when someone registers through their link."
 msgstr ""
 
-#: includes/settings-page.php:1248
+#: includes/settings-page.php:1347
 msgid "Cash for Referrer"
 msgstr ""
 
-#: includes/settings-page.php:1251
+#: includes/settings-page.php:1350
 msgid "Cash awarded to the referrer."
 msgstr ""
 
-#: includes/settings-page.php:1256
+#: includes/settings-page.php:1355
 msgid "Coin for New User"
 msgstr ""
 
-#: includes/settings-page.php:1259
+#: includes/settings-page.php:1358
 msgid "Coin bonus for new user who signs up via referral."
 msgstr ""
 
-#: includes/settings-page.php:1264
+#: includes/settings-page.php:1363
 msgid "EXP for New User"
 msgstr ""
 
-#: includes/settings-page.php:1267
+#: includes/settings-page.php:1366
 msgid "EXP bonus for the new referred user."
 msgstr ""
 
-#: includes/settings-page.php:1272
+#: includes/settings-page.php:1371
 msgid "Cash for New User"
 msgstr ""
 
-#: includes/settings-page.php:1275
+#: includes/settings-page.php:1374
 msgid "Cash given to new user (rarely used)."
 msgstr ""
 
-#: includes/settings-page.php:1305
-#: init-user-engine.php:385
-#: templates/dashboard.php:90
-msgid "Inbox"
-msgstr ""
-
-#: includes/settings-page.php:1308
+#: includes/settings-page.php:1407
 msgid "Delete Read Messages After (days)"
 msgstr ""
 
-#: includes/settings-page.php:1313
+#: includes/settings-page.php:1412
 msgid "Automatically delete messages that have been read and were received more than this many days ago. 0 = never delete."
 msgstr ""
 
-#: includes/settings-page.php:1314
+#: includes/settings-page.php:1413
 msgid "Unread messages, pinned messages and messages carrying a redeem code or VIP code assigned to the member are always kept. Runs once a day in the background, in small batches."
 msgstr ""
 
 #. translators: %s: number of messages deleted so far
-#: includes/settings-page.php:1321
+#: includes/settings-page.php:1420
 #, php-format
 msgid "Cleanup in progress: %s messages deleted so far."
 msgstr ""
 
 #. translators: 1: human-readable time difference, e.g. "2 hours", 2: number of messages deleted
-#: includes/settings-page.php:1333
+#: includes/settings-page.php:1432
 #, php-format
 msgid "Last cleanup: %1$s ago, %2$s messages deleted."
 msgstr ""
@@ -2357,10 +2779,10 @@ msgstr ""
 #. translators: %s = currency label (e.g. Coin, Cash)
 #: includes/streak-restore.php:190
 #: includes/wallet.php:656
-#: init-user-engine.php:363
-#: init-user-engine.php:428
-#: init-user-engine.php:469
-#: init-user-engine.php:470
+#: init-user-engine.php:381
+#: init-user-engine.php:446
+#: init-user-engine.php:487
+#: init-user-engine.php:488
 #, php-format
 msgid "Not enough %s."
 msgstr ""
@@ -2614,12 +3036,6 @@ msgstr ""
 msgid "View Full Statistics"
 msgstr ""
 
-#: includes/tools/inbox-statistics.php:713
-#: includes/user-metabox.php:338
-#: init-user-engine.php:390
-msgid "Unread"
-msgstr ""
-
 #: includes/tools/inbox-statistics.php:717
 msgid "Today"
 msgstr ""
@@ -2806,7 +3222,7 @@ msgstr ""
 
 #: includes/tools/redeem-codes.php:383
 #: includes/tools/vip-codes.php:378
-#: init-user-engine.php:398
+#: init-user-engine.php:416
 msgid "Delete"
 msgstr ""
 
@@ -2852,7 +3268,7 @@ msgstr ""
 
 #: includes/tools/redeem-codes.php:462
 #: includes/tools/vip-codes.php:456
-#: init-user-engine.php:452
+#: init-user-engine.php:470
 msgid "Unknown"
 msgstr ""
 
@@ -2995,11 +3411,6 @@ msgstr ""
 #: includes/tools/topup.php:211
 #, php-format
 msgid "Top-up queued for %s members. It runs in the background in small batches; progress is shown below."
-msgstr ""
-
-#: includes/tools/topup.php:226
-#: init-user-engine.php:457
-msgid "Amount"
 msgstr ""
 
 #: includes/tools/topup.php:229
@@ -3183,10 +3594,6 @@ msgstr ""
 msgid "Snapshot"
 msgstr ""
 
-#: includes/user-metabox.php:154
-msgid "Level"
-msgstr ""
-
 #: includes/user-metabox.php:166
 msgid "VIP Purchases"
 msgstr ""
@@ -3205,10 +3612,6 @@ msgstr ""
 
 #: includes/user-metabox.php:189
 msgid "Current state:"
-msgstr ""
-
-#: includes/user-metabox.php:190
-msgid "Lifetime"
 msgstr ""
 
 #: includes/user-metabox.php:190
@@ -3408,7 +3811,7 @@ msgid "Captcha expired or already used. Please refresh and try again."
 msgstr ""
 
 #: includes/utils.php:527
-#: init-user-engine.php:177
+#: init-user-engine.php:194
 msgid "Captcha verification failed. Please try again."
 msgstr ""
 
@@ -3444,56 +3847,55 @@ msgstr ""
 msgid "VIP Code Redeemed"
 msgstr ""
 
-#. translators: %d: number of VIP days added
 #: includes/vip-codes-handler.php:499
 #, php-format
 msgid "You received %d day(s) of VIP membership."
 msgstr ""
 
 #: includes/vip-codes-handler.php:517
-#: init-user-engine.php:542
+#: init-user-engine.php:560
 msgid "VIP code redeemed successfully!"
 msgstr ""
 
-#: includes/vip.php:123
+#: includes/vip.php:208
 msgid "Invalid VIP package."
 msgstr ""
 
 #. translators: %s is the coin label (e.g., Coin, Xu).
 #. translators: %s is the cash label (e.g., Cash, Kim cương).
-#: includes/vip.php:137
-#: includes/vip.php:141
+#: includes/vip.php:222
+#: includes/vip.php:226
 #, php-format
 msgid "VIP can only be purchased with %s."
 msgstr ""
 
-#: includes/vip.php:144
+#: includes/vip.php:229
 msgid "Invalid currency selected."
 msgstr ""
 
-#: includes/vip.php:156
+#: includes/vip.php:236
 msgid "This VIP package is disabled."
 msgstr ""
 
 #. translators: %1$s = days/lifetime, %2$s = formatted price, %3$s = currency label.
-#: includes/vip.php:191
+#: includes/vip.php:271
 #, php-format
 msgid "You have successfully purchased VIP for %1$s days using %2$s %3$s. Enjoy your exclusive benefits!"
 msgstr ""
 
-#: includes/vip.php:192
+#: includes/vip.php:272
 msgid "lifetime"
 msgstr ""
 
-#: includes/vip.php:199
+#: includes/vip.php:279
 msgid "VIP Purchase Successful"
 msgstr ""
 
-#: includes/vip.php:232
+#: includes/vip.php:312
 msgid "You must be logged in to purchase VIP."
 msgstr ""
 
-#: includes/vip.php:236
+#: includes/vip.php:316
 msgid "Invalid VIP package selected."
 msgstr ""
 
@@ -3608,660 +4010,696 @@ msgstr ""
 msgid "Write buffered logs now"
 msgstr ""
 
-#: init-user-engine.php:140
-#: init-user-engine.php:199
+#: init-user-engine.php:151
+#: init-user-engine.php:216
 #: templates/login-lock/form.php:24
 msgid "Login"
 msgstr ""
 
-#: init-user-engine.php:144
-#: templates/register-form.php:62
+#: init-user-engine.php:152
+#: templates/register-form.php:75
 msgid "Register"
 msgstr ""
 
-#: init-user-engine.php:145
+#: init-user-engine.php:153
 msgid "Back to login"
 msgstr ""
 
-#: init-user-engine.php:146
+#: init-user-engine.php:154
 #: templates/login-form.php:50
 #: templates/login-form.php:54
 msgid "Create a new account"
 msgstr ""
 
-#: init-user-engine.php:147
+#: init-user-engine.php:155
 msgid "Registering..."
 msgstr ""
 
-#: init-user-engine.php:148
+#: init-user-engine.php:156
 msgid "Welcome! You can now log in."
 msgstr ""
 
-#: init-user-engine.php:156
+#: init-user-engine.php:165
+#: templates/register-form.php:59
+msgid "Secret question"
+msgstr ""
+
+#: init-user-engine.php:166
+msgid "Secret questions"
+msgstr ""
+
+#: init-user-engine.php:167
+#: templates/register-form.php:49
+#: templates/register-form.php:61
+msgid "Loading..."
+msgstr ""
+
+#: init-user-engine.php:168
+#: templates/register-form.php:51
+msgid "Type your answer here"
+msgstr ""
+
+#: init-user-engine.php:170
+msgid "Please answer all the secret questions."
+msgstr ""
+
+#: init-user-engine.php:171
+msgid "The secret question has not loaded yet. Please wait..."
+msgstr ""
+
+#: init-user-engine.php:172
+msgid "The secret question has expired. Loading a new one..."
+msgstr ""
+
+#: init-user-engine.php:173
+msgid "Could not load the secret question. Please refresh the page."
+msgstr ""
+
+#: init-user-engine.php:174
 msgid "Captcha not loaded. Please wait..."
 msgstr ""
 
-#: init-user-engine.php:158
+#: init-user-engine.php:175
 msgid "Captcha expired. Loading new one..."
 msgstr ""
 
-#: init-user-engine.php:159
+#: init-user-engine.php:176
 msgid "Too many attempts. Please wait before trying again."
 msgstr ""
 
-#: init-user-engine.php:160
+#: init-user-engine.php:177
 msgid "Registration failed"
 msgstr ""
 
-#: init-user-engine.php:161
+#: init-user-engine.php:178
 #: templates/lostpassword-form.php:25
 msgid "Username or Email Address"
 msgstr ""
 
-#: init-user-engine.php:162
+#: init-user-engine.php:179
 #: templates/register-form.php:17
 msgid "Password"
 msgstr ""
 
-#: init-user-engine.php:163
+#: init-user-engine.php:180
 msgid "This username does not exist."
 msgstr ""
 
-#: init-user-engine.php:164
+#: init-user-engine.php:181
 msgid "This email address is not registered."
 msgstr ""
 
-#: init-user-engine.php:165
+#: init-user-engine.php:182
 msgid "Incorrect password. Please try again."
 msgstr ""
 
-#: init-user-engine.php:166
+#: init-user-engine.php:183
 msgid "Please enter your username or email address."
 msgstr ""
 
-#: init-user-engine.php:167
+#: init-user-engine.php:184
 msgid "Please enter your password."
 msgstr ""
 
-#: init-user-engine.php:169
+#: init-user-engine.php:186
 msgid "Incorrect username or password. Please try again."
 msgstr ""
 
-#: init-user-engine.php:170
+#: init-user-engine.php:187
 msgid "Lost Password"
 msgstr ""
 
-#: init-user-engine.php:171
-#: init-user-engine.php:461
-#: init-user-engine.php:524
+#: init-user-engine.php:188
+#: init-user-engine.php:479
+#: init-user-engine.php:542
 msgid "Processing..."
 msgstr ""
 
-#: init-user-engine.php:172
+#: init-user-engine.php:189
 msgid "Check your email for the confirmation link to reset your password."
 msgstr ""
 
-#: init-user-engine.php:173
+#: init-user-engine.php:190
 msgid "Please enter a username or email address."
 msgstr ""
 
-#: init-user-engine.php:174
+#: init-user-engine.php:191
 msgid "There is no account with that username or email address."
 msgstr ""
 
-#: init-user-engine.php:175
+#: init-user-engine.php:192
 msgid "The email could not be sent. Please contact the site administrator."
 msgstr ""
 
-#: init-user-engine.php:176
+#: init-user-engine.php:193
 msgid "Password reset is not allowed for this account."
 msgstr ""
 
-#: init-user-engine.php:178
+#: init-user-engine.php:195
 msgid "Could not process your request. Please try again."
 msgstr ""
 
-#: init-user-engine.php:341
+#: init-user-engine.php:356
+msgid "Could not load your dashboard."
+msgstr ""
+
+#: init-user-engine.php:357
+msgid "Try again"
+msgstr ""
+
+#: init-user-engine.php:359
 msgid "Checked in"
 msgstr ""
 
-#: init-user-engine.php:342
+#: init-user-engine.php:360
 msgid "Checked in successfully!"
 msgstr ""
 
-#: init-user-engine.php:343
+#: init-user-engine.php:361
 msgid "You received your reward!"
 msgstr ""
 
-#: init-user-engine.php:344
+#: init-user-engine.php:362
 msgid "Still too early to claim!"
 msgstr ""
 
-#: init-user-engine.php:345
+#: init-user-engine.php:363
 msgid "Checking in..."
 msgstr ""
 
-#: init-user-engine.php:347
+#: init-user-engine.php:365
 msgid "Keep Your Streak"
 msgstr ""
 
 #. translators: %s = currency label (e.g. Coin, Xu)
-#: init-user-engine.php:350
+#: init-user-engine.php:368
 #, php-format
 msgid "You missed a few days. Spend %s to keep your streak going, or check in now and start over."
 msgstr ""
 
-#: init-user-engine.php:353
+#: init-user-engine.php:371
 msgid "Current streak"
 msgstr ""
 
-#: init-user-engine.php:354
+#: init-user-engine.php:372
 msgid "Missed days"
 msgstr ""
 
-#: init-user-engine.php:355
+#: init-user-engine.php:373
 msgid "Cost"
 msgstr ""
 
-#: init-user-engine.php:356
+#: init-user-engine.php:374
 msgid "Your balance"
 msgstr ""
 
-#: init-user-engine.php:357
+#: init-user-engine.php:375
 msgid "Free"
 msgstr ""
 
-#: init-user-engine.php:358
+#: init-user-engine.php:376
 msgid "Keep Streak"
 msgstr ""
 
-#: init-user-engine.php:359
+#: init-user-engine.php:377
 msgid "Reset Streak & Check In"
 msgstr ""
 
-#: init-user-engine.php:360
+#: init-user-engine.php:378
 msgid "Choosing to reset still checks you in today, but your streak restarts from 1."
 msgstr ""
 
-#: init-user-engine.php:366
+#: init-user-engine.php:384
 msgid "Streak kept and checked in successfully!"
 msgstr ""
 
-#: init-user-engine.php:368
-#: init-user-engine.php:401
+#: init-user-engine.php:386
+#: init-user-engine.php:419
 msgid "All messages marked as read."
 msgstr ""
 
-#: init-user-engine.php:369
-#: init-user-engine.php:402
+#: init-user-engine.php:387
+#: init-user-engine.php:420
 msgid "All messages deleted."
 msgstr ""
 
-#: init-user-engine.php:370
+#: init-user-engine.php:388
 msgid "Error!"
 msgstr ""
 
-#: init-user-engine.php:371
+#: init-user-engine.php:389
 #: templates/dashboard.php:111
 msgid "Transaction History"
 msgstr ""
 
-#: init-user-engine.php:373
+#: init-user-engine.php:391
 msgid "No daily tasks found."
 msgstr ""
 
-#: init-user-engine.php:374
+#: init-user-engine.php:392
 msgid "Failed to load daily tasks."
 msgstr ""
 
 #. translators: %1$d: tasks done, %2$d: total tasks. Keep the placeholders.
-#: init-user-engine.php:376
+#: init-user-engine.php:394
 #, php-format
 msgid "%1$d/%2$d done today"
 msgstr ""
 
-#: init-user-engine.php:377
+#: init-user-engine.php:395
 msgid "Tasks reset at midnight."
 msgstr ""
 
-#: init-user-engine.php:378
+#: init-user-engine.php:396
 msgid "Claim"
 msgstr ""
 
-#: init-user-engine.php:379
+#: init-user-engine.php:397
 msgid "Claim all"
 msgstr ""
 
-#: init-user-engine.php:380
+#: init-user-engine.php:398
 msgid "Claimed"
 msgstr ""
 
-#: init-user-engine.php:382
+#: init-user-engine.php:400
 msgid "Auto"
 msgstr ""
 
-#: init-user-engine.php:383
+#: init-user-engine.php:401
 msgid "Go"
 msgstr ""
 
-#: init-user-engine.php:384
+#: init-user-engine.php:402
 msgid "Reward claimed!"
 msgstr ""
 
-#: init-user-engine.php:386
+#: init-user-engine.php:404
 msgid "No messages in your inbox."
 msgstr ""
 
-#: init-user-engine.php:387
+#: init-user-engine.php:405
 msgid "No messages in this category."
 msgstr ""
 
-#: init-user-engine.php:388
+#: init-user-engine.php:406
 msgid "View all messages"
 msgstr ""
 
-#: init-user-engine.php:389
+#: init-user-engine.php:407
 msgid "All"
 msgstr ""
 
-#: init-user-engine.php:391
+#: init-user-engine.php:409
 msgid "System"
 msgstr ""
 
-#: init-user-engine.php:392
+#: init-user-engine.php:410
 msgid "Rewards"
 msgstr ""
 
-#: init-user-engine.php:393
+#: init-user-engine.php:411
 msgid "Activity"
 msgstr ""
 
-#: init-user-engine.php:394
-#: init-user-engine.php:507
+#: init-user-engine.php:412
+#: init-user-engine.php:525
 msgid "Other"
 msgstr ""
 
-#: init-user-engine.php:395
+#: init-user-engine.php:413
 msgid "Mark All as Read"
 msgstr ""
 
-#: init-user-engine.php:396
+#: init-user-engine.php:414
 msgid "Delete All"
 msgstr ""
 
-#: init-user-engine.php:397
+#: init-user-engine.php:415
 msgid "Mark as Read"
 msgstr ""
 
-#: init-user-engine.php:399
+#: init-user-engine.php:417
 msgid "No title"
 msgstr ""
 
-#: init-user-engine.php:400
+#: init-user-engine.php:418
 msgid "Failed to load inbox."
 msgstr ""
 
-#: init-user-engine.php:403
+#: init-user-engine.php:421
 msgid "Click again to confirm"
 msgstr ""
 
-#: init-user-engine.php:405
+#: init-user-engine.php:423
 #: templates/dashboard.php:83
 msgid "VIP Membership"
 msgstr ""
 
-#: init-user-engine.php:406
+#: init-user-engine.php:424
 msgid "Current status:"
 msgstr ""
 
-#: init-user-engine.php:407
-msgid "VIP until"
-msgstr ""
-
-#: init-user-engine.php:408
+#: init-user-engine.php:426
 msgid "Not a VIP"
 msgstr ""
 
-#: init-user-engine.php:410
+#: init-user-engine.php:428
 msgid "VIP 7 days"
 msgstr ""
 
-#: init-user-engine.php:411
+#: init-user-engine.php:429
 msgid "VIP 30 days"
 msgstr ""
 
-#: init-user-engine.php:412
+#: init-user-engine.php:430
 msgid "VIP 90 days"
 msgstr ""
 
-#: init-user-engine.php:413
+#: init-user-engine.php:431
 msgid "VIP 180 days"
 msgstr ""
 
-#: init-user-engine.php:414
+#: init-user-engine.php:432
 msgid "VIP 360 days"
 msgstr ""
 
-#: init-user-engine.php:415
+#: init-user-engine.php:433
 msgid "VIP Lifetime"
 msgstr ""
 
-#: init-user-engine.php:417
+#: init-user-engine.php:435
 msgid "Note:"
 msgstr ""
 
-#: init-user-engine.php:418
+#: init-user-engine.php:436
 msgid "VIP will be extended if purchased again before expiration."
 msgstr ""
 
-#: init-user-engine.php:420
+#: init-user-engine.php:438
 msgid "Buy Now"
 msgstr ""
 
-#: init-user-engine.php:421
+#: init-user-engine.php:439
 msgid "VIP purchased successfully!"
 msgstr ""
 
-#: init-user-engine.php:422
+#: init-user-engine.php:440
 msgid "Could not purchase VIP package."
 msgstr ""
 
-#: init-user-engine.php:423
+#: init-user-engine.php:441
 msgid "An error occurred during VIP purchase."
 msgstr ""
 
-#: init-user-engine.php:424
+#: init-user-engine.php:442
 msgid "Unavailable"
 msgstr ""
 
 #. translators: %s = currency label (e.g. Coin, Cash)
-#: init-user-engine.php:426
-#: init-user-engine.php:427
+#: init-user-engine.php:444
+#: init-user-engine.php:445
 #, php-format
 msgid "Pay with %s"
 msgstr ""
 
-#: init-user-engine.php:430
+#: init-user-engine.php:448
 msgid "Already VIP"
 msgstr ""
 
-#: init-user-engine.php:431
+#: init-user-engine.php:449
 msgid "VIP activation is currently disabled by the site admin."
 msgstr ""
 
-#: init-user-engine.php:432
+#: init-user-engine.php:450
 msgid "You already have an active VIP. Please wait until it expires before activating it again."
 msgstr ""
 
-#: init-user-engine.php:434
+#: init-user-engine.php:452
 msgid "Invite Friends"
 msgstr ""
 
-#: init-user-engine.php:435
+#: init-user-engine.php:453
 msgid "Invite your friends and earn rewards"
 msgstr ""
 
-#: init-user-engine.php:436
+#: init-user-engine.php:454
 msgid "Your Referral Code"
 msgstr ""
 
-#: init-user-engine.php:437
+#: init-user-engine.php:455
 msgid "Copy Link"
 msgstr ""
 
-#: init-user-engine.php:438
+#: init-user-engine.php:456
 msgid "Copied!"
 msgstr ""
 
-#: init-user-engine.php:439
+#: init-user-engine.php:457
 msgid "Share via"
 msgstr ""
 
-#: init-user-engine.php:440
+#: init-user-engine.php:458
 msgid "You and your friend will receive bonus when they register."
 msgstr ""
 
-#: init-user-engine.php:441
+#: init-user-engine.php:459
 msgid "Referral Benefits"
 msgstr ""
 
-#: init-user-engine.php:442
+#: init-user-engine.php:460
 msgid "You get:"
 msgstr ""
 
-#: init-user-engine.php:443
+#: init-user-engine.php:461
 msgid "Your friend gets:"
 msgstr ""
 
-#: init-user-engine.php:444
+#: init-user-engine.php:462
 msgid "Your Referral History"
 msgstr ""
 
-#: init-user-engine.php:445
+#: init-user-engine.php:463
 msgid "No referral data yet."
 msgstr ""
 
-#: init-user-engine.php:446
+#: init-user-engine.php:464
 msgid "Could not load referral history."
 msgstr ""
 
-#: init-user-engine.php:448
+#: init-user-engine.php:466
 msgid "No EXP activity yet."
 msgstr ""
 
-#: init-user-engine.php:449
+#: init-user-engine.php:467
 msgid "Experience Log"
 msgstr ""
 
-#: init-user-engine.php:450
+#: init-user-engine.php:468
 msgid "Failed to load experience log."
 msgstr ""
 
-#: init-user-engine.php:454
+#: init-user-engine.php:472
 #: templates/dashboard.php:118
 msgid "Exchange"
 msgstr ""
 
-#: init-user-engine.php:456
+#: init-user-engine.php:474
 msgid "Rate"
 msgstr ""
 
-#: init-user-engine.php:458
+#: init-user-engine.php:476
 msgid "You will receive"
 msgstr ""
 
-#: init-user-engine.php:459
+#: init-user-engine.php:477
 msgid "Max"
 msgstr ""
 
-#: init-user-engine.php:460
+#: init-user-engine.php:478
 msgid "Convert"
 msgstr ""
 
-#: init-user-engine.php:462
+#: init-user-engine.php:480
 msgid "Enter a valid amount."
 msgstr ""
 
-#: init-user-engine.php:463
+#: init-user-engine.php:481
 msgid "Exchanged successfully!"
 msgstr ""
 
-#: init-user-engine.php:464
+#: init-user-engine.php:482
 msgid "Exchange failed."
 msgstr ""
 
-#: init-user-engine.php:465
+#: init-user-engine.php:483
 msgid "Conversion is irreversible. Please review before confirming."
 msgstr ""
 
 #. translators: %1$s = source currency label, %2$s = target currency label
-#: init-user-engine.php:467
-#: init-user-engine.php:468
+#: init-user-engine.php:485
+#: init-user-engine.php:486
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
-#: init-user-engine.php:472
+#: init-user-engine.php:490
 msgid "Upload Avatar"
 msgstr ""
 
-#: init-user-engine.php:473
+#: init-user-engine.php:491
 msgid "Drop image here or click to upload"
 msgstr ""
 
-#: init-user-engine.php:474
+#: init-user-engine.php:492
 msgid "Save Avatar"
 msgstr ""
 
-#: init-user-engine.php:475
+#: init-user-engine.php:493
 msgid "Uploading..."
 msgstr ""
 
-#: init-user-engine.php:476
+#: init-user-engine.php:494
 msgid "Please select a valid image."
 msgstr ""
 
 #. translators: %s = max upload size in MB
-#: init-user-engine.php:478
+#: init-user-engine.php:496
 msgid "Upload failed. Please try again."
 msgstr ""
 
-#: init-user-engine.php:479
+#: init-user-engine.php:497
 msgid "Remove Avatar"
 msgstr ""
 
-#: init-user-engine.php:480
+#: init-user-engine.php:498
 msgid "Are you sure you want to remove your avatar?"
 msgstr ""
 
-#: init-user-engine.php:481
+#: init-user-engine.php:499
 msgid "Removing..."
 msgstr ""
 
-#: init-user-engine.php:482
+#: init-user-engine.php:500
 msgid "Failed to remove avatar. Please try again."
 msgstr ""
 
-#: init-user-engine.php:484
+#: init-user-engine.php:502
 #: templates/dashboard.php:145
 msgid "Edit Profile"
 msgstr ""
 
-#: init-user-engine.php:486
+#: init-user-engine.php:504
 msgid "Your public display name"
 msgstr ""
 
-#: init-user-engine.php:488
+#: init-user-engine.php:506
 msgid "Short self introduction"
 msgstr ""
 
-#: init-user-engine.php:489
+#: init-user-engine.php:507
 msgid "New Password"
 msgstr ""
 
-#: init-user-engine.php:490
+#: init-user-engine.php:508
 msgid "Leave blank to keep current password"
 msgstr ""
 
-#: init-user-engine.php:491
+#: init-user-engine.php:509
 msgid "Current Password"
 msgstr ""
 
-#: init-user-engine.php:492
+#: init-user-engine.php:510
 msgid "Required to set a new password"
 msgstr ""
 
-#: init-user-engine.php:494
+#: init-user-engine.php:512
 msgid "Profile updated. Your password was changed and your other devices were signed out."
 msgstr ""
 
-#: init-user-engine.php:498
+#: init-user-engine.php:516
 msgid "https://facebook.com/yourprofile"
 msgstr ""
 
-#: init-user-engine.php:499
+#: init-user-engine.php:517
 msgid "https://twitter.com/yourhandle"
 msgstr ""
 
-#: init-user-engine.php:500
+#: init-user-engine.php:518
 msgid "Your Discord username or invite"
 msgstr ""
 
-#: init-user-engine.php:501
+#: init-user-engine.php:519
 msgid "https://yourwebsite.com"
 msgstr ""
 
-#: init-user-engine.php:503
-msgid "Gender"
-msgstr ""
-
-#: init-user-engine.php:504
+#: init-user-engine.php:522
 msgid "Prefer not to say"
 msgstr ""
 
-#: init-user-engine.php:505
+#: init-user-engine.php:523
 msgid "Male"
 msgstr ""
 
-#: init-user-engine.php:506
+#: init-user-engine.php:524
 msgid "Female"
 msgstr ""
 
-#: init-user-engine.php:509
+#: init-user-engine.php:527
 msgid "Date of Birth"
 msgstr ""
 
-#: init-user-engine.php:514
+#: init-user-engine.php:532
 msgid "Save"
 msgstr ""
 
-#: init-user-engine.php:515
+#: init-user-engine.php:533
 msgid "Profile updated successfully!"
 msgstr ""
 
-#: init-user-engine.php:517
+#: init-user-engine.php:535
 msgid "Could not load profile data."
 msgstr ""
 
-#: init-user-engine.php:518
+#: init-user-engine.php:536
 msgid "An error occurred while updating."
 msgstr ""
 
-#: init-user-engine.php:520
+#: init-user-engine.php:538
 msgid "Redeem now"
 msgstr ""
 
-#: init-user-engine.php:521
+#: init-user-engine.php:539
 #: templates/dashboard.php:131
 msgid "Redeem Code"
 msgstr ""
 
-#: init-user-engine.php:522
+#: init-user-engine.php:540
 msgid "Enter redeem code..."
 msgstr ""
 
-#: init-user-engine.php:523
+#: init-user-engine.php:541
 msgid "Redeem"
 msgstr ""
 
-#: init-user-engine.php:527
+#: init-user-engine.php:545
 msgid "You will receive:"
 msgstr ""
 
-#: init-user-engine.php:537
+#: init-user-engine.php:555
 msgid "Failed to redeem code."
 msgstr ""
 
-#: init-user-engine.php:539
+#: init-user-engine.php:557
 #: templates/dashboard.php:138
 msgid "Redeem VIP Code"
 msgstr ""
 
-#: init-user-engine.php:540
+#: init-user-engine.php:558
 msgid "Enter VIP code..."
 msgstr ""
 
-#: init-user-engine.php:541
+#: init-user-engine.php:559
 msgid "You will receive VIP membership days."
 msgstr ""
 
@@ -4319,414 +4757,6 @@ msgstr ""
 msgid "Make it strong"
 msgstr ""
 
-#: templates/register-form.php:45
-msgid "Captcha"
-msgstr ""
-
-#: templates/register-form.php:46
-msgid "Loading..."
-msgstr ""
-
 #: templates/register-form.php:48
-msgid "Type your answer here"
-msgstr ""
-
-#: includes/dashboard-lazy.php:170
-msgid "Loading…"
-msgstr ""
-
-#: init-user-engine.php:345
-msgid "Could not load your dashboard."
-msgstr ""
-
-#: init-user-engine.php:346
-msgid "Try again"
-msgstr ""
-
-#: includes/settings-page.php:455
-msgid "Lazy Mini Dashboard"
-msgstr ""
-
-#: includes/settings-page.php:463
-msgid "Load the mini dashboard only when a member opens it."
-msgstr ""
-
-#: includes/settings-page.php:466
-msgid "Pages print only the avatar, so they are lighter and faster to build. The dashboard is fetched when the member clicks, hovers or focuses the avatar, and uses your theme's dashboard template if it has one. The online reward countdown keeps running without opening it."
-msgstr ""
-
-#: includes/privacy.php:224
-msgid "Init User Engine: account, profile and VIP"
-msgstr ""
-
-#: includes/privacy.php:228
-msgid "Init User Engine: Coin and Cash history"
-msgstr ""
-
-#: includes/privacy.php:232
-msgid "Init User Engine: EXP history"
-msgstr ""
-
-#: includes/privacy.php:236
-msgid "Init User Engine: inbox"
-msgstr ""
-
-#: includes/privacy.php:240
-msgid "Init User Engine: gift and VIP codes"
-msgstr ""
-
-#: includes/privacy.php:284
-msgid "Check-in streak"
-msgstr ""
-
-#: includes/privacy.php:285
-msgid "Total check-ins"
-msgstr ""
-
-#: includes/privacy.php:286
-msgid "Last check-in"
-msgstr ""
-
-#: includes/privacy.php:287
-msgid "Last daily login bonus"
-msgstr ""
-
-#: includes/privacy.php:288
-#: includes/privacy.php:824
-msgid "Invited by"
-msgstr ""
-
-#: includes/privacy.php:289
-msgid "Display name last changed"
-msgstr ""
-
-#: includes/privacy.php:290
-msgid "Account blocked since"
-msgstr ""
-
-#: includes/privacy.php:291
-msgid "Avatar uploads blocked"
-msgstr ""
-
-#: includes/privacy.php:291
-#: includes/privacy.php:452
-msgid "Yes"
-msgstr ""
-
-#: includes/privacy.php:297
-msgid "Account and progress"
-msgstr ""
-
-#: includes/privacy.php:307
-msgid "Birthday"
-msgstr ""
-
-#: includes/privacy.php:310
-msgid "Facebook"
-msgstr ""
-
-#: includes/privacy.php:311
-msgid "X (Twitter)"
-msgstr ""
-
-#: includes/privacy.php:313
-#: includes/privacy.php:823
-msgid "Uploaded avatar"
-msgstr ""
-
-#: includes/privacy.php:319
-#: includes/privacy.php:822
-msgid "Profile"
-msgstr ""
-
-#: includes/privacy.php:335
-#: includes/privacy.php:392
-#: includes/privacy.php:449
-#: includes/privacy.php:492
-msgid "Date"
-msgstr ""
-
-#: includes/privacy.php:336
-msgid "Days"
-msgstr ""
-
-#: includes/privacy.php:337
-msgid "Price"
-msgstr ""
-
-#: includes/privacy.php:343
-#: includes/privacy.php:825
-msgid "VIP purchases"
-msgstr ""
-
-#: includes/privacy.php:388
-msgid "Coin and Cash history"
-msgstr ""
-
-#: includes/privacy.php:393
-msgid "Currency"
-msgstr ""
-
-#: includes/privacy.php:395
-msgid "Before VIP bonus"
-msgstr ""
-
-#: includes/privacy.php:396
-#: includes/privacy.php:452
-msgid "VIP bonus"
-msgstr ""
-
-#: includes/privacy.php:397
-#: includes/privacy.php:451
-msgid "Source"
-msgstr ""
-
-#: includes/privacy.php:445
-#: includes/privacy.php:827
-msgid "EXP history"
-msgstr ""
-
-#: includes/privacy.php:494
-msgid "Message"
-msgstr ""
-
-#: includes/privacy.php:496
-msgid "Read"
-msgstr ""
-
-#: includes/privacy.php:497
-msgid "Link"
-msgstr ""
-
-#: includes/privacy.php:536
-msgid "VIP code"
-msgstr ""
-
-#: includes/privacy.php:536
-msgid "Gift code"
-msgstr ""
-
-#. translators: %s: number of VIP days.
-#: includes/privacy.php:541
-#, php-format
-msgid "%s VIP days"
-msgstr ""
-
-#: includes/privacy.php:558
-#: includes/privacy.php:581
-msgid "Gift and VIP codes"
-msgstr ""
-
-#: includes/privacy.php:564
-#: includes/privacy.php:587
-msgid "Reward"
-msgstr ""
-
-#: includes/privacy.php:565
-msgid "Used on"
-msgstr ""
-
-#: includes/privacy.php:588
-msgid "Given to"
-msgstr ""
-
-#: includes/privacy.php:588
-msgid "This member only"
-msgstr ""
-
-#: includes/privacy.php:590
-msgid "Valid until"
-msgstr ""
-
-#: includes/privacy.php:735
-msgid "Some Coin, Cash or EXP history was still waiting to be saved. Run the erasure again in a few minutes to remove it too."
-msgstr ""
-
-#: includes/privacy.php:797
-msgid "Coin and Cash history was kept by the site settings."
-msgstr ""
-
-#: includes/privacy.php:805
-msgid "Gift and VIP code redemptions keep only the member ID, so the same code cannot be used twice."
-msgstr ""
-
-#: includes/privacy.php:808
-msgid "Gift and VIP code redemptions were kept by the site settings."
-msgstr ""
-
-#: includes/privacy.php:816
-msgid "Coin, Cash, EXP, level, VIP time and check-in progress were kept so the account keeps working. Delete the account to remove them."
-msgstr ""
-
-#: includes/privacy.php:819
-msgid "Account restrictions (blocked account, avatar uploads banned) were kept."
-msgstr ""
-
-#. translators: %s: name of the data, e.g. "Inbox".
-#: includes/privacy.php:831
-#, php-format
-msgid "%s: kept by the site settings."
-msgstr ""
-
-#: includes/privacy.php:989
-msgid "Init User Engine stores the following data about logged-in members. Adjust the text to match the features you use."
-msgstr ""
-
-#: includes/privacy.php:990
-msgid "When you have an account, we store your Coin and Cash balance and history, EXP and level, VIP time and purchases, daily check-ins and rewards, the messages in your inbox, gift and VIP codes you used, who invited you, and the profile details you add (birthday, gender, website, social profiles and uploaded avatar)."
-msgstr ""
-
-#: includes/privacy.php:991
-msgid "You can ask us to export or erase this data. When it is erased, your profile details, avatar, inbox and EXP history are deleted, and your Coin and Cash history is kept without your name. Your balance, level and VIP time stay with your account until the account is deleted."
-msgstr ""
-
-#: includes/privacy.php:1016
-#: includes/privacy.php:1036
-msgid "Privacy Policy"
-msgstr ""
-
-#. translators: %s: link to the Privacy Policy page.
-#: includes/privacy.php:1056
-#, php-format
-msgid "I have read and agree to the %s"
-msgstr ""
-
-#: init-user-engine.php:157
-#: includes/rest-api.php:444
-msgid "Please agree to the Privacy Policy to register."
-msgstr ""
-
-#: init-user-engine.php templates/register-form.php
-msgid "Secret question"
-msgstr ""
-
-#: init-user-engine.php
-msgid "Secret questions"
-msgstr ""
-
-#: init-user-engine.php includes/secret-question.php
-msgid "Please answer the secret question."
-msgstr ""
-
-#: init-user-engine.php
-msgid "Please answer all the secret questions."
-msgstr ""
-
-#: init-user-engine.php
-msgid "The secret question has not loaded yet. Please wait..."
-msgstr ""
-
-#: init-user-engine.php
-msgid "The secret question has expired. Loading a new one..."
-msgstr ""
-
-#: init-user-engine.php
-msgid "Could not load the secret question. Please refresh the page."
-msgstr ""
-
-#: includes/secret-question.php
-msgid "Secret question is not enabled."
-msgstr ""
-
-#: includes/secret-question.php
-msgid "Too many incorrect answers. Please try again later."
-msgstr ""
-
-#: includes/secret-question.php
-msgid "Invalid secret question. Please try again."
-msgstr ""
-
-#: includes/secret-question.php
-msgid "The secret question has expired. Please answer the new one."
-msgstr ""
-
-#: includes/secret-question.php
-msgid "Too many incorrect answers. Please answer a new question."
-msgstr ""
-
-#: includes/secret-question.php
-msgid "Incorrect answer. Please try again."
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Secret Question"
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Ask visitors your own question(s) on the registration form. It replaces the built-in math captcha; when Cloudflare Turnstile is set up, Turnstile stays and the question is added. The Disable Captcha switch does not turn it off."
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Enable Secret Question"
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Ask a secret question when someone registers."
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Needs at least one valid question below. Without one, the registration form keeps working as before."
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Answer Mode"
-msgstr ""
-
-#: includes/settings-page.php
-msgid "All questions – the visitor answers every question"
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Rotate – one random question, the visitor answers only that one"
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Questions"
-msgstr ""
-
-#: includes/settings-page.php
-msgid "One question per line, written as:"
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Add more accepted answers after more | signs. Capital letters, extra spaces and accents are ignored."
-msgstr ""
-
-#: includes/settings-page.php
-msgid "Ignored lines (missing question or answer, or repeated question): %s"
-msgstr ""
-
-#. translators: %d: Number of valid questions.
-#: includes/settings-page.php
-msgid "%d valid question found."
-msgid_plural "%d valid questions found."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/login-lock.php:1307
-msgid "AJAX and cron requests keep working. The REST API and feeds are closed to visitors too while Block Back Doors (below) is on."
-msgstr ""
-
-#: includes/login-lock.php:1313
-msgid "Block Back Doors"
-msgstr ""
-
-#: includes/login-lock.php:1319
-msgid "Block the REST API, feeds and other back doors for visitors"
-msgstr ""
-
-#: includes/login-lock.php:1321
-msgid "Visitors who are not logged in can no longer read your content through the REST API (/wp-json/), RSS and Atom feeds, oEmbed or XML-RPC pingbacks, and short links such as ?p=123 no longer reveal post addresses. On by default; turn it off only if something outside your site must read these without logging in."
-msgstr ""
-
-#: includes/login-lock.php:1322
-msgid "Login, registration and every feature of Init User Engine keep working. Logged-in members are not affected, and apps can still sign in with Application Passwords. Feed readers are not logged in, so members cannot follow the feeds in a reader either."
-msgstr ""
-
-#: includes/login-lock.php:1327
-msgid "Allowed REST Routes"
-msgstr ""
-
-#: includes/login-lock.php:1332
-msgid "One route per line. Visitors can still reach these routes and every route below them, e.g. the webhook of a payment service. The routes of Init User Engine are always allowed. Leave empty to allow nothing else."
+msgid "Captcha"
 msgstr ""

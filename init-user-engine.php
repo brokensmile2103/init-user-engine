@@ -3,7 +3,7 @@
  * Plugin Name: Init User Engine
  * Plugin URI: https://inithtml.com/plugin/init-user-engine/
  * Description: Lightweight, gamified user engine with EXP, wallet, check-in, VIP, inbox, and referral – powered by REST API and Vanilla JS.
- * Version: 1.8.8
+ * Version: 1.8.9
  * Author: Init HTML
  * Author URI: https://inithtml.com/
  * Text Domain: init-user-engine
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
 // Constant Definitions
 // =======================
 
-define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.8' );
+define( 'INIT_PLUGIN_SUITE_IUE_VERSION',        '1.8.9' );
 define( 'INIT_PLUGIN_SUITE_IUE_SLUG',           'init-user-engine' );
 define( 'INIT_PLUGIN_SUITE_IUE_OPTION',         'init_plugin_suite_user_engine_settings' );
 define( 'INIT_PLUGIN_SUITE_IUE_NAMESPACE',      'inituser/v1' );
@@ -51,6 +51,7 @@ require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'dashboard-lazy.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'rest-api.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'log.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'daily-tasks.php';
+require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'checkin-status.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'toast.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'write-behind.php';
 require_once INIT_PLUGIN_SUITE_IUE_INCLUDES_PATH . 'inbox.php';
@@ -299,6 +300,15 @@ function init_plugin_suite_user_engine_enqueue_loggedin_assets() {
         $avatar_max_upload_mb = max( 0, (float) $settings['avatar_max_upload_mb'] );
     }
 
+    // 1.8.9: the VIP window and the purchase read the same prices (includes/vip.php).
+    $vip_price_data = static function ( $currency, $prefix ) {
+        $out = [];
+        foreach ( init_plugin_suite_user_engine_get_vip_prices( $currency ) as $id => $price ) {
+            $out[ $prefix . $id ] = $price;
+        }
+        return $out;
+    };
+
     $localized_data = [
         'rest_url'             => esc_url_raw( rest_url( INIT_PLUGIN_SUITE_IUE_NAMESPACE ) ),
         'nonce'                => wp_create_nonce( 'wp_rest' ),
@@ -326,24 +336,10 @@ function init_plugin_suite_user_engine_enqueue_loggedin_assets() {
         'vip_stacking_disabled' => function_exists( 'init_plugin_suite_user_engine_is_vip_stacking_disabled' )
             ? init_plugin_suite_user_engine_is_vip_stacking_disabled()
             : false,
-        'vip_prices'     => apply_filters( 'init_plugin_suite_user_engine_vip_prices', [
-            'vip_price_1' => absint( $settings['vip_price_1'] ?? 7000 ),
-            'vip_price_2' => absint( $settings['vip_price_2'] ?? 30000 ),
-            'vip_price_3' => absint( $settings['vip_price_3'] ?? 90000 ),
-            'vip_price_4' => absint( $settings['vip_price_4'] ?? 180000 ),
-            'vip_price_5' => absint( $settings['vip_price_5'] ?? 360000 ),
-            'vip_price_6' => absint( $settings['vip_price_6'] ?? 999999 ),
-        ] ),
+        'vip_prices'     => $vip_price_data( 'coin', 'vip_price_' ),
 
         'vip_payment_currency' => $settings['vip_payment_currency'] ?? 'coin',
-        'vip_cash_prices'      => apply_filters( 'init_plugin_suite_user_engine_vip_cash_prices', [
-            'vip_cash_price_1' => absint( $settings['vip_cash_price_1'] ?? 0 ),
-            'vip_cash_price_2' => absint( $settings['vip_cash_price_2'] ?? 0 ),
-            'vip_cash_price_3' => absint( $settings['vip_cash_price_3'] ?? 0 ),
-            'vip_cash_price_4' => absint( $settings['vip_cash_price_4'] ?? 0 ),
-            'vip_cash_price_5' => absint( $settings['vip_cash_price_5'] ?? 0 ),
-            'vip_cash_price_6' => absint( $settings['vip_cash_price_6'] ?? 0 ),
-        ] ),
+        'vip_cash_prices'      => $vip_price_data( 'cash', 'vip_cash_price_' ),
 
         'referral_code'    => init_plugin_suite_user_engine_encode_user_id( $user_id ),
         'referral_rewards' => apply_filters( 'init_plugin_suite_user_engine_referral_rewards', [

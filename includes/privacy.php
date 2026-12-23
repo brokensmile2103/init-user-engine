@@ -1005,16 +1005,32 @@ function init_plugin_suite_user_engine_privacy_policy_content() {
  * @return array{url:string,title:string}|null Null when there is no published page or the checkbox is turned off.
  */
 function init_plugin_suite_user_engine_register_privacy_policy() {
-	$url = function_exists( 'get_privacy_policy_url' ) ? get_privacy_policy_url() : '';
+	$page_id = (int) get_option( 'wp_page_for_privacy_policy' );
+	$policy  = null;
 
-	$policy = null;
-	if ( '' !== $url ) {
-		$page_id = (int) get_option( 'wp_page_for_privacy_policy' );
-		$title   = $page_id ? trim( wp_strip_all_tags( get_the_title( $page_id ) ) ) : '';
-		$policy  = [
-			'url'   => $url,
-			'title' => '' !== $title ? $title : __( 'Privacy Policy', 'init-user-engine' ),
-		];
+	if ( $page_id ) {
+		// 1.8.9: the register form is on every page a visitor opens. The address and title of the page are
+		// kept in an autoloaded option, so visitors no longer cost a database query for them.
+		$cache = get_option( 'iue_privacy_page_cache' );
+		$key   = md5( $page_id . '|' . home_url( '/' ) . '|' . get_option( 'permalink_structure' ) . '|' . determine_locale() );
+
+		if ( ! is_array( $cache ) || ! isset( $cache[ $key ] ) ) {
+			$cache = is_array( $cache ) && count( $cache ) < 20 ? $cache : array();
+			$url   = get_privacy_policy_url();
+
+			$cache[ $key ] = '' === $url ? array() : array(
+				'url'   => $url,
+				'title' => trim( wp_strip_all_tags( get_the_title( $page_id ) ) ),
+			);
+			update_option( 'iue_privacy_page_cache', $cache, true );
+		}
+
+		if ( ! empty( $cache[ $key ]['url'] ) ) {
+			$policy = $cache[ $key ];
+			if ( '' === $policy['title'] ) {
+				$policy['title'] = __( 'Privacy Policy', 'init-user-engine' );
+			}
+		}
 	}
 
 	/**
@@ -1036,6 +1052,25 @@ function init_plugin_suite_user_engine_register_privacy_policy() {
 		'title' => isset( $policy['title'] ) && '' !== (string) $policy['title'] ? (string) $policy['title'] : __( 'Privacy Policy', 'init-user-engine' ),
 	];
 }
+
+/**
+ * Forget the saved address and title when a page changes.
+ *
+ * @since 1.8.9
+ *
+ * @param int $post_id Post ID.
+ * @return void
+ */
+function init_plugin_suite_user_engine_forget_privacy_page( $post_id = 0 ) {
+	if ( $post_id && 'page' !== get_post_type( $post_id ) ) {
+		return;
+	}
+	if ( false !== get_option( 'iue_privacy_page_cache' ) ) {
+		delete_option( 'iue_privacy_page_cache' );
+	}
+}
+add_action( 'clean_post_cache', 'init_plugin_suite_user_engine_forget_privacy_page' );
+add_action( 'update_option_wp_page_for_privacy_policy', 'init_plugin_suite_user_engine_forget_privacy_page', 10, 0 );
 
 /**
  * Label of the consent checkbox, with the link to the policy page (HTML, escaped).

@@ -77,6 +77,98 @@ function init_plugin_suite_user_engine_check_vip_activation_allowed( $user_id ) 
 }
 
 /**
+ * Prices of the VIP packages, exactly as shown to members.
+ *
+ * Used by the VIP window, by the purchase itself and by apps, so the price shown is always
+ * the price charged. Before 1.8.9 a site that had never saved its settings showed the default
+ * prices but refused the purchase, and prices changed by the filters were only shown.
+ *
+ * @since 1.8.9
+ *
+ * @param string $currency 'coin' or 'cash'.
+ * @return int[] Package ID (1-6) => price. 0 means the package is not sold in this currency.
+ */
+function init_plugin_suite_user_engine_get_vip_prices( $currency = 'coin' ) {
+	$options  = (array) get_option( INIT_PLUGIN_SUITE_IUE_OPTION, array() );
+	$is_cash  = 'cash' === $currency;
+	$prefix   = $is_cash ? 'vip_cash_price_' : 'vip_price_';
+	$defaults = $is_cash
+		? array_fill( 1, 6, 0 )
+		: array(
+			1 => 7000,
+			2 => 30000,
+			3 => 90000,
+			4 => 180000,
+			5 => 360000,
+			6 => 999999,
+		);
+
+	$prices = array();
+	foreach ( $defaults as $id => $default ) {
+		$prices[ $prefix . $id ] = absint( $options[ $prefix . $id ] ?? $default );
+	}
+
+	/** These filters are documented in init-user-engine.php */
+	$prices = $is_cash
+		? (array) apply_filters( 'init_plugin_suite_user_engine_vip_cash_prices', $prices )
+		: (array) apply_filters( 'init_plugin_suite_user_engine_vip_prices', $prices );
+
+	$out = array();
+	foreach ( array_keys( $defaults ) as $id ) {
+		$out[ $id ] = absint( $prices[ $prefix . $id ] ?? 0 );
+	}
+	return $out;
+}
+
+/**
+ * Days of each VIP package.
+ *
+ * @since 1.8.9
+ *
+ * @return int[] Package ID => days. 99999 means lifetime.
+ */
+function init_plugin_suite_user_engine_get_vip_package_days() {
+	return array(
+		1 => 7,
+		2 => 30,
+		3 => 90,
+		4 => 180,
+		5 => 360,
+		6 => 99999, // Lifetime.
+	);
+}
+
+/**
+ * VIP packages on sale, for apps and custom screens.
+ *
+ * @since 1.8.9
+ *
+ * @return array[] Each: id, days, lifetime, coin (price or 0), cash (price or 0).
+ */
+function init_plugin_suite_user_engine_get_vip_packages() {
+	$options = (array) get_option( INIT_PLUGIN_SUITE_IUE_OPTION, array() );
+	$allowed = $options['vip_payment_currency'] ?? 'coin';
+	$coin    = 'cash' === $allowed ? array() : init_plugin_suite_user_engine_get_vip_prices( 'coin' );
+	$cash    = 'coin' === $allowed ? array() : init_plugin_suite_user_engine_get_vip_prices( 'cash' );
+	$out     = array();
+
+	foreach ( init_plugin_suite_user_engine_get_vip_package_days() as $id => $days ) {
+		$prices = array(
+			'coin' => $coin[ $id ] ?? 0,
+			'cash' => $cash[ $id ] ?? 0,
+		);
+		if ( $prices['coin'] + $prices['cash'] > 0 ) {
+			$out[] = array(
+				'id'       => $id,
+				'days'     => $days,
+				'lifetime' => $days >= 9999,
+			) + $prices;
+		}
+	}
+	return $out;
+}
+
+/**
  * Purchase a VIP package (supports coin / cash / both).
  *
  * @since 1.6.8 Runs under the per-user lock and charges atomically, so parallel
@@ -110,14 +202,7 @@ function init_plugin_suite_user_engine_purchase_vip( $user_id, $package_id, $cur
  * @return true|WP_Error
  */
 function init_plugin_suite_user_engine_do_purchase_vip( $user_id, $package_id, $currency = 'coin' ) {
-	$vip_days = [
-		1 => 7,
-		2 => 30,
-		3 => 90,
-		4 => 180,
-		5 => 360,
-		6 => 99999, // Lifetime
-	];
+	$vip_days = init_plugin_suite_user_engine_get_vip_package_days();
 
 	if ( ! isset( $vip_days[ $package_id ] ) ) {
 		return new WP_Error( 'invalid_package', __( 'Invalid VIP package.', 'init-user-engine' ) );
@@ -144,13 +229,8 @@ function init_plugin_suite_user_engine_do_purchase_vip( $user_id, $package_id, $
 		return new WP_Error( 'invalid_currency', __( 'Invalid currency selected.', 'init-user-engine' ), [ 'status' => 400 ] );
 	}
 
-	// Get price.
-	if ( $currency === 'cash' ) {
-		$price_key = 'vip_cash_price_' . $package_id;
-	} else {
-		$price_key = 'vip_price_' . $package_id;
-	}
-	$price = absint( $options[ $price_key ] ?? 0 );
+	// Get price (1.8.9: the same price the member was shown).
+	$price = init_plugin_suite_user_engine_get_vip_prices( 'cash' === $currency ? 'cash' : 'coin' )[ $package_id ];
 
 	if ( $price < 1 ) {
 		return new WP_Error( 'vip_disabled', __( 'This VIP package is disabled.', 'init-user-engine' ) );

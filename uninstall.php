@@ -54,6 +54,7 @@ wp_clear_scheduled_hook( 'init_plugin_suite_user_engine_write_behind_flush' );
 delete_option( 'iue_inbox_autodelete_state' );
 delete_option( 'iue_inbox_autodelete_last' );
 delete_option( 'iue_dashboard_stats_snapshot' );
+delete_option( 'iue_privacy_page_cache' ); // 1.8.9.
 delete_transient( 'iue_inbox_autodelete_lock' );
 wp_clear_scheduled_hook( 'init_plugin_suite_user_engine_inbox_auto_delete' );
 wp_clear_scheduled_hook( 'init_plugin_suite_user_engine_inbox_auto_delete_resume' );

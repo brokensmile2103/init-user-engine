@@ -4,7 +4,7 @@ Tags: user, level, check-in, referral, vip
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.8
+Stable tag: 1.8.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -273,6 +273,12 @@ You can search users, customize message type, link, priority, and even set expir
 
 == Changelog ==
 
+= 1.8.9 – December 23, 2026 =
+- Fixed: a site that had never saved its settings showed the default VIP prices but refused every purchase with "This VIP package is disabled". The VIP window and the purchase now read the same prices
+- Changed: prices returned by the filters `init_plugin_suite_user_engine_vip_prices` and `init_plugin_suite_user_engine_vip_cash_prices` are now also the prices charged. Before, they only changed what members saw. If you use these filters, check that they return the price you want to charge
+- Improved: visitors no longer cost a database query on every page for the Privacy Policy checkbox of the register form (sites without Redis or Memcached). The saved address and title are refreshed when a page is changed
+- New (developers): functions for apps and custom screens – `init_plugin_suite_user_engine_get_vip_packages()`, `init_plugin_suite_user_engine_get_vip_prices( $currency )`, `init_plugin_suite_user_engine_get_checkin_status( $user_id )` and `init_plugin_suite_user_engine_get_online_minutes( $user_id )`
+
 = 1.8.8 – December 21, 2026 =
 - Changed: the interface icons now come from one set, **Material Symbols** by Google (Apache License 2.0): dashboard, daily tasks, inbox, toasts, login window, Login Lock Page and the default avatar. The icons used before came from several sources
 - Changed: the admin menu icon is now "user-circle" from Teenyicons (MIT License)
@@ -320,7 +326,7 @@ You can search users, customize message type, link, priority, and even set expir
 - Erasing deletes the profile details, uploaded avatar, "invited by", VIP purchase list, inbox and EXP history; Coin/Cash history is kept without the member so site totals stay right; code redemptions keep only the member ID so a code cannot be used twice. Balance, level, VIP time and check-in progress stay with the account (WordPress lists them as kept) until the account is deleted
 - New: suggested text for your privacy policy (Settings → Privacy → Policy Guide)
 - Improved: deleting an account now also removes the member's login and display name saved with the gift / VIP codes they used
-- Fixed: with the Lazy Mini Dashboard, themes or templates that find the current page from `$wp->request` (such as older Init Manga versions) highlight the right menu item again
+- Fixed: with the Lazy Mini Dashboard, themes or templates that find the current page from `$wp->request` highlight the right menu item again
 - New (developers): filter `init_plugin_suite_user_engine_privacy_erase_mode` (delete / anonymize / retain for each part), filter `init_plugin_suite_user_engine_privacy_per_page`, action `init_plugin_suite_user_engine_personal_data_erased`
 - Translations: POT file updated, Vietnamese translation updated
 
